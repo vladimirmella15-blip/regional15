@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import Image from 'next/image'
 import MagneticButton from '@/components/shared/MagneticButton'
 import LetterReveal from '@/components/shared/LetterReveal'
-import { formatearFechaItem, ordenarPorFecha } from '@/lib/galeria'
+import { fechaDeItem, formatearFechaItem, ordenarPorFecha } from '@/lib/galeria'
 import { PERIODO_ACTUAL } from '@/lib/matricula'
 import { videos } from '@/data/videos'
 
@@ -106,7 +106,7 @@ const slidesData = [
   },
 ]
 
-const SLIDE_LIMIT = 8
+const SLIDE_LIMIT = 12
 const INTERVAL_MS = 6500
 
 interface HeroSliderProps {
@@ -161,17 +161,17 @@ function HeroVideo({ slide, active }: { slide: SlideData; active: boolean }) {
 }
 
 export default function HeroSlider({ stats, noticias, galeria }: HeroSliderProps) {
-  // Carrusel: primero las fotos más recientes de la galería y luego una
-  // diapositiva por noticia. Antes se usaban todas las fotos de la misma
-  // noticia, así que el mismo título se repetía varias veces.
+  // Carrusel: se mezclan fotos de la galería, videos y noticias, y se ordenan
+  // por fecha. Lo último que se sube es lo primero que se ve. Antes se usaban
+  // todas las fotos de la misma noticia, así que el mismo título se repetía
+  // varias veces.
   const slides = useMemo<SlideData[]>(() => {
     const normalizarSrc = (src: string) =>
       src.startsWith('/') || src.startsWith('http') ? src : '/' + src
 
-    // Primero los videos más recientes, para que se vean en el hero.
+    // Se incluyen todos y el orden final lo decide la fecha de cada contenido.
     const fromVideos: SlideData[] = ordenarPorFecha(videos)
       .filter(video => video.src)
-      .slice(0, 2)
       .map(video => ({
         src: video.poster || video.src,
         video: normalizarSrc(video.src),
@@ -192,10 +192,10 @@ export default function HeroSlider({ stats, noticias, galeria }: HeroSliderProps
           text: fecha
             ? `Lo más reciente de la Regional 15 · ${fecha}`
             : 'Lo más reciente de la Regional 15.',
+          fecha: item.fecha || item.created_at,
         }
       })
-      .filter(Boolean)
-      .slice(0, 4) as SlideData[]
+      .filter(Boolean) as SlideData[]
 
     const fromNews: SlideData[] = []
     if (noticias) {
@@ -219,7 +219,16 @@ export default function HeroSlider({ stats, noticias, galeria }: HeroSliderProps
         vistos.add(clave)
         return true
       })
+      .map((slide, index) => ({
+        slide,
+        index,
+        // La regla del sitio: lo último que se sube es lo primero que se ve,
+        // sin importar si es foto, video o noticia.
+        tiempo: fechaDeItem(slide)?.getTime() ?? 0,
+      }))
+      .sort((a, b) => b.tiempo - a.tiempo || a.index - b.index)
       .slice(0, SLIDE_LIMIT)
+      .map(({ slide }) => slide)
 
     return combinadas.length > 0 ? combinadas : slidesData
   }, [noticias, galeria])

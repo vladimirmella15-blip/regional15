@@ -2160,6 +2160,60 @@
   ],
   "galeria": [
     {
+      "id": "gal-2026-11-28-prece-1",
+      "imagen": "assets/img/prece_2026_1.jpg",
+      "titulo": "La Regional 15 conquista la Medalla de Bronce en el PRECE 2026",
+      "fecha": "2026-11-28"
+    },
+    {
+      "id": "gal-2026-11-28-prece-2",
+      "imagen": "assets/img/prece_2026_2.jpg",
+      "titulo": "Imposición de la Medalla de Bronce al director regional Eddy Chávez Placencio",
+      "fecha": "2026-11-28"
+    },
+    {
+      "id": "gal-2026-11-28-prece-3",
+      "imagen": "assets/img/prece_2026_3.jpg",
+      "titulo": "Equipo de la Regional 15 celebra la Medalla de Bronce del PRECE 2026",
+      "fecha": "2026-11-28"
+    },
+    {
+      "id": "gal-2026-11-28-prece-4",
+      "imagen": "assets/img/prece_2026_4.jpg",
+      "titulo": "Reconocimiento especial entregado a la Regional 15 en el PRECE 2026",
+      "fecha": "2026-11-28"
+    },
+    {
+      "id": "gal-2026-11-28-prece-5",
+      "imagen": "assets/img/prece_2026_5.jpg",
+      "titulo": "Colaboradores de la Regional 15 durante la entrega de la Medalla de Bronce",
+      "fecha": "2026-11-28"
+    },
+    {
+      "id": "gal-2026-11-28-prece-6",
+      "imagen": "assets/img/prece_2026_6.jpg",
+      "titulo": "El director regional Eddy Chávez Placencio con la Medalla de Bronce del PRECE 2026",
+      "fecha": "2026-11-28"
+    },
+    {
+      "id": "gal-2026-11-28-prece-7",
+      "imagen": "assets/img/prece_2026_7.jpg",
+      "titulo": "Medalla de Bronce del Premio Nacional a la Calidad Educativa PRECE 2026",
+      "fecha": "2026-11-28"
+    },
+    {
+      "id": "gal-2026-11-28-prece-8",
+      "imagen": "assets/img/prece_2026_8.jpg",
+      "titulo": "Colaboradora de la Regional 15 con la Medalla de Bronce del PRECE 2026",
+      "fecha": "2026-11-28"
+    },
+    {
+      "id": "gal-2026-11-28-prece-9",
+      "imagen": "assets/img/prece_2026_9.jpg",
+      "titulo": "Familiares y colaboradores acompañando a la Regional 15 en el PRECE 2026",
+      "fecha": "2026-11-28"
+    },
+    {
       "id": "gal-2026-11-16-liderazgo",
       "imagen": "assets/img/liderazgo_con_proposito_2026_11_16.png",
       "titulo": "Liderazgo con propósito: mensaje del director Eddy Chávez Placencio",
