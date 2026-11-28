@@ -1,6 +1,56 @@
 {
   "noticias": [
     {
+      "id": "noticia-49",
+      "fecha": "Noviembre 2026",
+      "categoria": "PRECE 2026",
+      "titulo": "¡Bicampeones! Regional 15 conquista por segundo año consecutivo la Medalla de Bronce en el Premio Nacional a la Calidad Educativa",
+      "descripcion": "La Regional 15 del MINERD conquista, por segundo año consecutivo, la Medalla de Bronce en el Premio Nacional a la Calidad Educativa, convirtiéndose en la única Dirección Regional del país en recibir esta distinción.",
+      "contenido_completo": "¡Bicampeones! Regional 15 conquista por segundo año consecutivo la Medalla de Bronce en el Premio Nacional a la Calidad Educativa\n\nLa Regional 15 del MINERD conquista, por segundo año consecutivo, la Medalla de Bronce en el Premio Nacional a la Calidad Educativa, convirtiéndose en la única Dirección Regional del país en recibir esta distinción.\n\nEl director regional, Eddy Chávez Placencio, destacó que este logro es fruto del trabajo en equipo, el compromiso y la dedicación de todos los colaboradores de la Regional 15, sus seis distritos educativos y centros educativos.\n\nEste reconocimiento reafirma nuestro compromiso con la innovación, la automatización, la excelencia y la mejora continua del servicio educativo.\n\n¡Un logro de todos! ¡Todos somos Regional 15! 🏅\n\n#Regional15 #PRECE2026 #CalidadEducativa #TodosSomosRegional15 #EducaciónDominicana",
+      "imagen": "assets/img/prece_2026_1.jpg",
+      "galeria": [
+        {
+          "src": "assets/img/prece_2026_1.jpg",
+          "caption": "La Regional 15 conquista la Medalla de Bronce en el PRECE 2026"
+        },
+        {
+          "src": "assets/img/prece_2026_2.jpg",
+          "caption": "Momento en que se impone la Medalla de Bronce al director regional Eddy Chávez Placencio"
+        },
+        {
+          "src": "assets/img/prece_2026_3.jpg",
+          "caption": "Equipo de la Regional 15 celebra la Medalla de Bronce del PRECE 2026"
+        },
+        {
+          "src": "assets/img/prece_2026_4.jpg",
+          "caption": "Reconocimiento especial entregado a la Regional 15 en el PRECE 2026"
+        },
+        {
+          "src": "assets/img/prece_2026_5.jpg",
+          "caption": "Colaboradores de la Regional 15 durante la entrega de la Medalla de Bronce"
+        },
+        {
+          "src": "assets/img/prece_2026_6.jpg",
+          "caption": "El director regional Eddy Chávez Placencio con la Medalla de Bronce del PRECE 2026"
+        },
+        {
+          "src": "assets/img/prece_2026_7.jpg",
+          "caption": "Medalla de Bronce del Premio Nacional a la Calidad Educativa PRECE 2026"
+        },
+        {
+          "src": "assets/img/prece_2026_8.jpg",
+          "caption": "Colaboradora de la Regional 15 con la Medalla de Bronce del PRECE 2026"
+        },
+        {
+          "src": "assets/img/prece_2026_9.jpg",
+          "caption": "Familiares y colaboradores acompañando a la Regional 15 en el PRECE 2026"
+        }
+      ],
+      "enlace": "",
+      "texto_enlace": "",
+      "autor": "Regional 15 MINERD"
+    },
+    {
       "id": "noticia-48",
       "fecha": "Noviembre 2026",
       "categoria": "Día de la Familia",
@@ -2592,6 +2642,7 @@
       "anio_escolar": 2026
     },
     "ticker": [
+      "🏅 La Regional 15 conquista por segundo año consecutivo la Medalla de Bronce en el Premio Nacional a la Calidad Educativa | ¡Un logro de todos! ¡Todos somos Regional 15!",
       "Lo más reciente de la Regional 15 ya está en nuestra galería: fotos y videos nuevos, primero lo último que se sube",
       "Asamblea de Directores del Distrito 15-05: diálogo y compromiso con la calidad educativa",
       "Inauguración del Complejo Educativo y Deportivo Pedro Martínez y de la Escuela Minerva Guzmán",
