@@ -323,8 +323,8 @@ export default function HeroSlider({ stats, noticias, galeria }: HeroSliderProps
             <div className="hero-art-bio hero-art-bio-navidad">
               <p>
                 <strong className="hero-art-bio-greeting">¡Feliz Navidad!</strong>{' '}
-                Transformando la educación y creando oportunidades. Somos la Regional de Educación 15 del MINERD.
-                ¡Paz, amor y esperanza para todos!
+                Somos la Dirección Regional 15 Santo Domingo de Educación. Que la paz, el amor y la esperanza llenen
+                sus hogares y nos inspiren a seguir transformando vidas y creando oportunidades.
               </p>
             </div>
 
