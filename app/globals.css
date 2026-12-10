@@ -8317,11 +8317,28 @@ footer {
   z-index: 998;
 }
 
+.christmas-topbar {
+  position: relative;
+  height: 34px;
+  overflow: hidden;
+  z-index: 1000;
+  background:
+    radial-gradient(circle at 18% 130%, rgba(240, 165, 0, 0.22), transparent 46%),
+    radial-gradient(circle at 82% -30%, rgba(26, 124, 201, 0.4), transparent 52%),
+    linear-gradient(90deg, #001f45 0%, #003876 48%, #002a5c 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.christmas-topbar .christmas-wire path {
+  stroke: #2f9e5f;
+  filter: drop-shadow(0 0 4px rgba(47, 158, 95, 0.75));
+}
+
 .christmas-lights {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -26px;
+  top: 0;
   height: 30px;
   z-index: 3;
   pointer-events: none;
@@ -8400,7 +8417,6 @@ footer {
 }
 
 @media (max-width: 600px) {
-  .christmas-lights { bottom: -22px; }
   .christmas-bulb:nth-of-type(even) { display: none; }
   .christmas-bulb { transform: translate(-50%, 0) scale(0.9); }
 }
@@ -8414,7 +8430,7 @@ footer {
 
 @media print {
   .snowfall,
-  .christmas-lights {
+  .christmas-topbar {
     display: none !important;
   }
 }

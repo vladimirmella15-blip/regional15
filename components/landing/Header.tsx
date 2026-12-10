@@ -4,7 +4,6 @@
 import React, { useState, useEffect } from 'react'
 import Image from 'next/image'
 import SearchBar from '@/components/SearchBar'
-import { ChristmasLights } from '@/components/shared/ChristmasDecorations'
 
 interface HeaderProps {
   mobileOpen: boolean
@@ -272,7 +271,6 @@ export default function Header({
             </button>
           </div>
         </div>
-        <ChristmasLights />
       </header>
 
       {/* ── MOBILE NAV ── */}

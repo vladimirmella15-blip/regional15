@@ -7,7 +7,7 @@ import Footer from '@/components/landing/Footer'
 import AccessibilityWidget from '@/components/shared/AccessibilityWidget'
 import ChatBot from '@/components/ChatBot'
 import EncuestaModal from '@/components/landing/EncuestaModal'
-import { Snowfall } from '@/components/shared/ChristmasDecorations'
+import { Snowfall, ChristmasTopBar } from '@/components/shared/ChristmasDecorations'
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -56,6 +56,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
 
   return (
     <>
+      <ChristmasTopBar />
       <a className="skip-link" href="#main-content">
         Saltar al contenido
       </a>
