@@ -7,6 +7,7 @@ import LetterReveal from '@/components/shared/LetterReveal'
 import { fechaDeItem, formatearFechaItem, ordenarPorFecha } from '@/lib/galeria'
 import { PERIODO_ACTUAL } from '@/lib/matricula'
 import { videos } from '@/data/videos'
+import ChristmasTree from '@/components/landing/ChristmasTree'
 
 const slidesData = [
   {
@@ -429,6 +430,7 @@ export default function HeroSlider({ stats, noticias, galeria }: HeroSliderProps
               </div>
             )}
           </div>
+          <ChristmasTree />
         </div>
       </div>
     </section>

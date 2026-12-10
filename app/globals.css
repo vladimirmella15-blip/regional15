@@ -8434,3 +8434,185 @@ footer {
     display: none !important;
   }
 }
+
+/* ============================================
+   ARBOL DE NAVIDAD DEL HERO
+   ============================================ */
+
+.hero-tree {
+  position: absolute;
+  left: 26px;
+  top: 70px;
+  width: clamp(155px, 15vw, 210px);
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.22));
+}
+
+.hero-tree svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.hero-tree .tree-fill {
+  fill: url(#xmasTreeFill);
+  opacity: 0;
+  animation: xmasTreeFillIn 1.1s ease 1.7s forwards;
+}
+
+.hero-tree .tree-line {
+  fill: none;
+  stroke: #0e6b3e;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: xmasTreeDraw 1.8s cubic-bezier(0.25, 0.7, 0.3, 1) forwards;
+}
+
+.hero-tree .tier-2 .tree-line { animation-delay: 0.3s; }
+.hero-tree .tier-3 .tree-line { animation-delay: 0.6s; }
+
+.hero-tree .tree-trunk path {
+  fill: none;
+  stroke: #7a4b2a;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: xmasTreeDraw 1s ease 0.8s forwards;
+}
+
+.hero-tree .tree-ornament {
+  opacity: 0.85;
+  animation: xmasOrnament 2.6s ease-in-out infinite;
+}
+
+.hero-tree .tree-spark {
+  opacity: 0.35;
+  animation: xmasSpark 3.2s ease-in-out infinite;
+}
+
+.hero-tree .tree-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 0 7px rgba(240, 165, 0, 0.65));
+  animation: xmasStar 2.6s ease-in-out infinite;
+}
+
+.hero-tree .tree-comet {
+  filter: drop-shadow(0 0 6px rgba(255, 233, 163, 0.9));
+}
+
+.hero-tree .tree-message {
+  font-family: 'Outfit', sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  fill: #003876;
+  opacity: 0;
+  animation: xmasTextIn 0.8s ease 2.4s forwards;
+}
+
+.hero-tree .tree-signature {
+  font-family: 'Outfit', sans-serif;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 2.6px;
+  fill: #c89568;
+  opacity: 0;
+  animation: xmasTextIn 0.8s ease 2.7s forwards;
+}
+
+@keyframes xmasTreeDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes xmasTreeFillIn {
+  to { opacity: 1; }
+}
+
+@keyframes xmasOrnament {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+@keyframes xmasSpark {
+  0%, 100% { opacity: 0.2; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-9px); }
+}
+
+@keyframes xmasStar {
+  0%, 100% { transform: scale(0.92); }
+  50% { transform: scale(1.08); }
+}
+
+@keyframes xmasTextIn {
+  to { opacity: 1; }
+}
+
+@media (max-width: 900px) {
+  .hero-tree {
+    left: 64px;
+    top: 52px;
+    width: 145px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-tree {
+    left: 60px;
+    top: 50px;
+    width: 118px;
+  }
+}
+
+@media (max-width: 400px) {
+  .hero-tree {
+    left: 56px;
+    width: 104px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-tree {
+    left: 56px;
+    top: 44px;
+    width: 104px;
+  }
+  .hero-tree .tree-message,
+  .hero-tree .tree-signature {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-tree .tree-fill,
+  .hero-tree .tree-message,
+  .hero-tree .tree-signature {
+    opacity: 1;
+    animation: none;
+  }
+  .hero-tree .tree-line,
+  .hero-tree .tree-trunk path {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+  .hero-tree .tree-ornament,
+  .hero-tree .tree-spark,
+  .hero-tree .tree-star {
+    animation: none;
+  }
+  .hero-tree .tree-comet {
+    display: none;
+  }
+}
+
+@media print {
+  .hero-tree {
+    display: none !important;
+  }
+}
