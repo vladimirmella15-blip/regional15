@@ -16,6 +16,15 @@ export interface VideoItem {
 
 export const videos: VideoItem[] = [
   {
+    id: 'vid-rally-regional-ecologico-2026',
+    src: '/assets/videos/rally-regional-ecologico-2026.mp4',
+    poster: '/assets/videos/posters/rally-regional-ecologico-2026.jpg',
+    titulo: '5.º Rally Regional Ecológico y Cultural: la aventura del conocimiento está en marcha',
+    descripcion: 'Estudiantes de la Regional 15 recorren las estaciones del rally, superan retos y ponen a prueba sus conocimientos sobre las especies endémicas e introducidas y la riqueza ecológica y cultural del país.',
+    fecha: '2026-12-10',
+    orientacion: 'vertical',
+  },
+  {
     id: 'vid-dia-de-la-familia-2026',
     src: '/assets/videos/dia-de-la-familia.mp4',
     poster: '/assets/videos/posters/dia-de-la-familia.jpg',

@@ -1,6 +1,20 @@
 {
   "noticias": [
     {
+      "id": "noticia-50",
+      "fecha": "Diciembre 2026",
+      "categoria": "Rally Ecológico y Cultural",
+      "titulo": "¡La emoción y el aprendizaje se viven en el 5.º Rally Regional Ecológico y Cultural!",
+      "descripcion": "Nuestros estudiantes ya están en acción en el 5.º Rally Regional Ecológico y Cultural, recorriendo las estaciones, superando retos y poniendo a prueba sus conocimientos sobre las especies endémicas e introducidas y la riqueza ecológica y cultural de nuestro país.",
+      "contenido_completo": "🌿🏃‍♂️ ¡La emoción y el aprendizaje se viven en el 5.º Rally Regional Ecológico y Cultural de la Regional 15!\n\nNuestros estudiantes ya están en acción, recorriendo las diferentes estaciones, superando retos y poniendo a prueba sus conocimientos sobre nuestras especies endémicas e introducidas, así como la riqueza ecológica y cultural de nuestro país.\n\nCada estación representa una oportunidad para aprender, descubrir, compartir y fortalecer el compromiso con la protección de nuestro medioambiente.\n\n¡La aventura del conocimiento está en marcha! 🌎💚\n\n¡Todos Somos Regional 15!",
+      "imagen": "assets/videos/posters/rally-regional-ecologico-2026.jpg",
+      "video": "assets/videos/rally-regional-ecologico-2026.mp4",
+      "galeria": [],
+      "enlace": "",
+      "texto_enlace": "",
+      "autor": "Regional 15 MINERD"
+    },
+    {
       "id": "noticia-49",
       "fecha": "Noviembre 2026",
       "categoria": "PRECE 2026",
@@ -2677,7 +2691,7 @@
     }
   ],
   "config": {
-    "ultima_actualizacion": "2026-11-16",
+    "ultima_actualizacion": "2026-12-10",
     "google_analytics_id": "",
     "stats": {
       "distritos": 6,
