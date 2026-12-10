@@ -310,6 +310,7 @@ export default function HeroSlider({ stats, noticias, galeria }: HeroSliderProps
       <div className="hero-art-inner">
         {/* LEFT COLUMN - ARTISTIC CONTENT */}
         <div className="hero-art-main">
+          <ChristmasTree />
           <div className={`hero-art-headings${interacted ? ' interacted' : ''}${expanded ? ' expanded' : ''}`}>
             <p className="hero-art-byline">Portal Oficial · Regional 15 de Educación MINERD</p>
 
@@ -430,7 +431,6 @@ export default function HeroSlider({ stats, noticias, galeria }: HeroSliderProps
               </div>
             )}
           </div>
-          <ChristmasTree />
         </div>
       </div>
     </section>
