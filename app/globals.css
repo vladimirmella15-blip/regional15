@@ -7004,7 +7004,7 @@ footer {
 }
 
 
-/* ---- GALER�A DE VIDEOS (Momentos en Video) ---- */
+/* ---- GALERÍA DE VIDEOS (Momentos en Video) ---- */
 .video-gallery-section { background: var(--bg-body); }
 .video-player-container {
   display: grid;
@@ -7701,7 +7701,7 @@ footer {
   border-radius: 0 8px 8px 0;
 }
 
-/* -- Mapa: cercanos a m� y ficha del centro -------------------------------- */
+/* -- Mapa: cercanos a mí y ficha del centro -------------------------------- */
 .mapa-cerca-btn {
   display: inline-flex;
   align-items: center;
@@ -8589,5 +8589,35 @@ footer {
 @media print {
   .hero-tree {
     display: none !important;
+  }
+}
+
+/* ---- MENSAJE NAVIDEÑO EN EL HERO ---- */
+
+.hero-art-bio-navidad {
+  width: 74%;
+  max-width: 510px;
+  margin-top: -18px;
+  padding: 9px 14px;
+  border-left: 3px solid var(--gold);
+  border-radius: 0 10px 10px 0;
+  background: linear-gradient(90deg, rgba(240, 165, 0, 0.1), rgba(240, 165, 0, 0) 78%);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.hero-art-bio-greeting {
+  font-style: normal;
+  font-weight: 800;
+  color: var(--red-dark);
+  letter-spacing: 0.2px;
+}
+
+@media (max-width: 900px) {
+  .hero-art-bio-navidad {
+    width: 90%;
+    margin-top: 0;
+    font-size: 0.98rem;
+    line-height: 1.55;
   }
 }

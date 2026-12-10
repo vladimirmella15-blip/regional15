@@ -320,11 +320,12 @@ export default function HeroSlider({ stats, noticias, galeria }: HeroSliderProps
               <LetterReveal as="h1" className="hero-art-h-l" text="Regional 15" accent="15" delay={580} />
             </div>
 
-            <div className="hero-art-bio">
+            <div className="hero-art-bio hero-art-bio-navidad">
               <p>
-                Transformando la educación, creando oportunidades. Somos la Regional de Educación 15 del MINERD,
-                con 6 distritos educativos, más de 1,400 centros y{' '}
-                {PERIODO_ACTUAL.total.toLocaleString('es-DO')} estudiantes (año escolar {PERIODO_ACTUAL.periodo}).
+                <strong className="hero-art-bio-greeting">¡Feliz Navidad!</strong>{' '}
+                Transformando la educación y creando oportunidades. Somos la Regional 15 del MINERD: 6 distritos
+                educativos, más de 1,400 centros y {PERIODO_ACTUAL.total.toLocaleString('es-DO')} estudiantes
+                ({PERIODO_ACTUAL.periodo}). ¡Paz, amor y esperanza para todos!
               </p>
             </div>
 
