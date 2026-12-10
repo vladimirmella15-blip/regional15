@@ -323,9 +323,8 @@ export default function HeroSlider({ stats, noticias, galeria }: HeroSliderProps
             <div className="hero-art-bio hero-art-bio-navidad">
               <p>
                 <strong className="hero-art-bio-greeting">¡Feliz Navidad!</strong>{' '}
-                Transformando la educación y creando oportunidades. Somos la Regional 15 del MINERD: 6 distritos
-                educativos, más de 1,400 centros y {PERIODO_ACTUAL.total.toLocaleString('es-DO')} estudiantes
-                ({PERIODO_ACTUAL.periodo}). ¡Paz, amor y esperanza para todos!
+                Transformando la educación y creando oportunidades. Somos la Regional de Educación 15 del MINERD.
+                ¡Paz, amor y esperanza para todos!
               </p>
             </div>
 
