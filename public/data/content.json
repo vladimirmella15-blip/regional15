@@ -1,6 +1,44 @@
 {
   "noticias": [
     {
+      "id": "noticia-51",
+      "fecha": "Diciembre 2026",
+      "categoria": "Reunión Institucional",
+      "titulo": "Reunión con Directores Distritales | Regional 15",
+      "descripcion": "La Dirección Regional 15 sostuvo un encuentro con los directores de los seis Distritos Educativos, encabezado por su director, Eddy Chávez, para fortalecer la articulación institucional, dar seguimiento a los procesos educativos y coordinar acciones que mejoren la calidad de la educación.",
+      "contenido_completo": "Reunión con Directores Distritales | Regional 15\n\nLa Dirección Regional 15 sostuvo un encuentro con los directores de los seis Distritos Educativos, encabezado por su director, Eddy Chávez, con el propósito de fortalecer la articulación institucional, dar seguimiento a los procesos educativos y coordinar acciones que contribuyan al mejoramiento de la calidad de la educación.\n\nDurante la reunión se abordaron temas de interés y se reafirmó el compromiso de continuar trabajando en equipo por una gestión educativa eficiente y orientada a resultados.\n\n¡En la Regional 15 seguimos trabajando por una educación de calidad!",
+      "imagen": "assets/img/reunion-directores-distritales-1.jpg",
+      "galeria": [
+        {
+          "src": "assets/img/reunion-directores-distritales-1.jpg",
+          "caption": "Encuentro del director regional Eddy Chávez con los directores distritales"
+        },
+        {
+          "src": "assets/img/reunion-directores-distritales-2.jpg",
+          "caption": "Directores de los seis Distritos Educativos durante la reunión de articulación institucional"
+        },
+        {
+          "src": "assets/img/reunion-directores-distritales-3.jpg",
+          "caption": "Seguimiento a los procesos educativos y coordinación de acciones"
+        },
+        {
+          "src": "assets/img/reunion-directores-distritales-4.jpg",
+          "caption": "Compromiso con una gestión educativa eficiente y orientada a resultados"
+        },
+        {
+          "src": "assets/img/reunion-directores-distritales-5.jpg",
+          "caption": "Trabajo en equipo por la calidad educativa de la Regional 15"
+        },
+        {
+          "src": "assets/img/reunion-directores-distritales-6.jpg",
+          "caption": "Directores distritales y equipo de la Regional 15"
+        }
+      ],
+      "enlace": "",
+      "texto_enlace": "",
+      "autor": "Regional 15 MINERD"
+    },
+    {
       "id": "noticia-50",
       "fecha": "Diciembre 2026",
       "categoria": "Rally Ecológico y Cultural",
@@ -2710,6 +2748,7 @@
       "anio_escolar": 2026
     },
     "ticker": [
+      "Reunión con Directores Distritales: la Regional 15 fortalece la articulación institucional y el seguimiento a los procesos educativos",
       "🏅 La Regional 15 conquista por segundo año consecutivo la Medalla de Bronce en el Premio Nacional a la Calidad Educativa | ¡Un logro de todos! ¡Todos somos Regional 15!",
       "Lo más reciente de la Regional 15 ya está en nuestra galería: fotos y videos nuevos, primero lo último que se sube",
       "Asamblea de Directores del Distrito 15-05: diálogo y compromiso con la calidad educativa",
