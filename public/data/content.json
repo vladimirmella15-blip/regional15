@@ -1,6 +1,48 @@
 {
   "noticias": [
     {
+      "id": "noticia-52",
+      "fecha": "Diciembre 2026",
+      "categoria": "Talento 2036",
+      "titulo": "¡La Regional 15 se suma al compromiso de Educación y Desarrollo del Talento Dominicano al 2036!",
+      "descripcion": "En el marco de Meta RD 2036, el ministro de Educación, Luis Miguel De Camps, junto al MESCyT, INFOTEP, CONEP y otras instituciones, firmó la declaración conjunta que reafirma el compromiso de articular una agenda de Educación y Desarrollo del Talento Dominicano al 2036.",
+      "contenido_completo": "En el marco de Meta RD 2036, el ministro de Educación, Luis Miguel De Camps, junto al MESCyT, INFOTEP, CONEP y otras instituciones, firmó la declaración conjunta que reafirma el compromiso de articular una agenda de Educación y Desarrollo del Talento Dominicano al 2036.\n\nEste compromiso fortalece la colaboración entre los sectores público y privado para impulsar la calidad de los aprendizajes, la formación docente, la innovación y el desarrollo del talento humano, en consonancia con las necesidades del país.\n\nUna visión compartida que apuesta por la continuidad de los esfuerzos y el desarrollo de las capacidades que necesita la República Dominicana para avanzar hacia el 2036. 🇩🇴",
+      "imagen": "assets/img/talento-2036-1.jpg",
+      "galeria": [
+        {
+          "src": "assets/img/talento-2036-1.jpg",
+          "caption": "Firma de la declaración conjunta de Educación y Desarrollo del Talento Dominicano al 2036"
+        },
+        {
+          "src": "assets/img/talento-2036-2.jpg",
+          "caption": "El ministro Luis Miguel De Camps junto a representantes de MESCyT, INFOTEP, CONEP y otras instituciones"
+        },
+        {
+          "src": "assets/img/talento-2036-3.jpg",
+          "caption": "Compromiso entre los sectores público y privado por la calidad de los aprendizajes"
+        },
+        {
+          "src": "assets/img/talento-2036-4.jpg",
+          "caption": "Autoridades durante el acto de firma de la declaración de Talento 2036"
+        },
+        {
+          "src": "assets/img/talento-2036-5.jpg",
+          "caption": "Representantes de las instituciones participantes en el acuerdo"
+        },
+        {
+          "src": "assets/img/talento-2036-6.jpg",
+          "caption": "Momento de la firma de la declaración conjunta"
+        },
+        {
+          "src": "assets/img/talento-2036-7.jpg",
+          "caption": "Una visión compartida para el desarrollo del talento dominicano al 2036"
+        }
+      ],
+      "enlace": "",
+      "texto_enlace": "",
+      "autor": "Regional 15 MINERD"
+    },
+    {
       "id": "noticia-51",
       "fecha": "Diciembre 2026",
       "categoria": "Reunión Institucional",
@@ -2729,7 +2771,7 @@
     }
   ],
   "config": {
-    "ultima_actualizacion": "2026-12-10",
+    "ultima_actualizacion": "2026-12-11",
     "google_analytics_id": "",
     "stats": {
       "distritos": 6,
@@ -2748,6 +2790,7 @@
       "anio_escolar": 2026
     },
     "ticker": [
+      "Educación y Desarrollo del Talento Dominicano al 2036: la Regional 15 presente en la firma de la declaración conjunta",
       "Reunión con Directores Distritales: la Regional 15 fortalece la articulación institucional y el seguimiento a los procesos educativos",
       "🏅 La Regional 15 conquista por segundo año consecutivo la Medalla de Bronce en el Premio Nacional a la Calidad Educativa | ¡Un logro de todos! ¡Todos somos Regional 15!",
       "Lo más reciente de la Regional 15 ya está en nuestra galería: fotos y videos nuevos, primero lo último que se sube",
