@@ -320,13 +320,11 @@ export default function HeroSlider({ stats, noticias, galeria }: HeroSliderProps
               <LetterReveal as="h1" className="hero-art-h-l" text="Regional 15" accent="15" delay={580} />
             </div>
 
-            <div className="hero-art-bio hero-art-bio-navidad">
-              <p>
-                <strong className="hero-art-bio-greeting">¡Feliz Navidad!</strong>{' '}
-                Somos la Dirección Regional 15 Santo Domingo de Educación. Que la paz, el amor y la esperanza llenen
-                sus hogares y nos inspiren a seguir transformando vidas y creando oportunidades.
-              </p>
-            </div>
+            <p className="hero-art-bio">
+              <strong>¡Feliz Navidad!</strong>{' '}
+              Somos la Dirección Regional 15 Santo Domingo de Educación. Que la paz, el amor y la esperanza llenen
+              sus hogares y nos inspiren a seguir transformando vidas y creando oportunidades.
+            </p>
 
             <a href="#saber-mas" className="hero-art-link" onClick={(e) => { e.preventDefault(); toggleMore() }}>
               {expanded ? 'Cerrar' : 'Saber más'}

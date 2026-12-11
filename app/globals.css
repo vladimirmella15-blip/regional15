@@ -8589,33 +8589,3 @@ footer {
     display: none !important;
   }
 }
-
-/* ---- MENSAJE NAVIDEÑO EN EL HERO ---- */
-
-.hero-art-bio-navidad {
-  width: 78%;
-  max-width: 520px;
-  margin-top: -18px;
-  padding: 8px 14px;
-  border-left: 3px solid var(--gold);
-  border-radius: 0 10px 10px 0;
-  background: linear-gradient(90deg, rgba(240, 165, 0, 0.1), rgba(240, 165, 0, 0) 78%);
-  font-size: 0.96rem;
-  line-height: 1.5;
-}
-
-.hero-art-bio-greeting {
-  font-style: normal;
-  font-weight: 800;
-  color: var(--red-dark);
-  letter-spacing: 0.2px;
-}
-
-@media (max-width: 900px) {
-  .hero-art-bio-navidad {
-    width: 90%;
-    margin-top: 0;
-    font-size: 0.98rem;
-    line-height: 1.55;
-  }
-}
