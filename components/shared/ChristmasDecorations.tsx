@@ -63,6 +63,7 @@ export function Snowfall() {
     let height = 0
     let frame = 0
     let lastTime = 0
+    let lastFrameTime = 0
     let running = true
 
     const makeFlake = (): Flake => {
@@ -115,15 +116,9 @@ export function Snowfall() {
 
       // Caja
       context.fillStyle = gift.color
-      context.shadowColor = 'rgba(0, 0, 0, 0.22)'
-      context.shadowBlur = 6
-      context.shadowOffsetY = 3
       context.fillRect(-w / 2, -h / 2, w, h)
 
       // Tapa
-      context.shadowColor = 'transparent'
-      context.shadowBlur = 0
-      context.shadowOffsetY = 0
       context.fillStyle = 'rgba(0, 0, 0, 0.12)'
       context.fillRect(-w / 2, -h / 2, w, h * 0.22)
 
@@ -164,8 +159,6 @@ export function Snowfall() {
       context.lineCap = 'round'
       context.lineJoin = 'round'
       context.lineWidth = Math.max(0.7, radius * 0.16)
-      context.shadowColor = 'rgba(255,255,255,0.8)'
-      context.shadowBlur = radius > 3.8 ? radius * 2.2 : 0
 
       if (flake.design === 'dot' || radius < 2.8) {
         context.beginPath()
@@ -265,7 +258,10 @@ export function Snowfall() {
     }
 
     function loop(time: number) {
-      paint(time, true)
+      if (time - lastFrameTime >= 1000 / 30) {
+        lastFrameTime = time
+        paint(time, true)
+      }
       if (running) frame = requestAnimationFrame(loop)
     }
 
@@ -276,11 +272,12 @@ export function Snowfall() {
         return
       }
       lastTime = performance.now()
+      lastFrameTime = 0
       frame = requestAnimationFrame(loop)
     }
 
     function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
       width = window.innerWidth
       height = window.innerHeight
       canvasEl.width = Math.floor(width * dpr)
@@ -289,10 +286,10 @@ export function Snowfall() {
       canvasEl.style.height = `${height}px`
       context.setTransform(dpr, 0, 0, dpr, 0, 0)
 
-      const count = Math.round(Math.min(220, Math.max(80, (width * height) / 9000)))
+      const count = Math.round(Math.min(100, Math.max(35, (width * height) / 18000)))
       flakes = Array.from({ length: count }, makeFlake)
 
-      const giftCount = Math.round(Math.min(14, Math.max(4, width / 130)))
+      const giftCount = Math.round(Math.min(8, Math.max(3, width / 220)))
       gifts = Array.from({ length: giftCount }, makeGift)
 
       start()

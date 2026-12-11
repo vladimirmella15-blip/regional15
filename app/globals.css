@@ -8395,7 +8395,7 @@ footer {
   background:
     radial-gradient(circle at 32% 25%, rgba(255, 255, 255, 0.95) 0 18%, transparent 45%),
     var(--bulb-color);
-  box-shadow: 0 0 6px var(--bulb-color);
+  box-shadow: 0 0 4px var(--bulb-color);
   animation: christmasBulb 2.8s ease-in-out infinite;
   animation-delay: var(--bulb-delay);
 }
@@ -8403,11 +8403,9 @@ footer {
 @keyframes christmasBulb {
   0%, 100% {
     opacity: 0.8;
-    box-shadow: 0 0 4px var(--bulb-color);
   }
   50% {
     opacity: 1;
-    box-shadow: 0 0 11px var(--bulb-color), 0 0 20px var(--bulb-color);
   }
 }
 
