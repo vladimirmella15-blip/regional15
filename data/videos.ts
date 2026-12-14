@@ -16,6 +16,15 @@ export interface VideoItem {
 
 export const videos: VideoItem[] = [
   {
+    id: 'vid-jornada-limpieza-playas-2026',
+    src: '/assets/videos/jornada-limpieza-playas-2026.mp4',
+    poster: '/assets/videos/posters/jornada-limpieza-playas-2026.jpg',
+    titulo: 'Jornada de limpieza de playas: la Regional 15 predica con el ejemplo',
+    descripcion: 'El director regional Eddy Chávez, junto a técnicos y personal administrativo, participó en la jornada de limpieza de playas para promover la conciencia ambiental y la responsabilidad social.',
+    fecha: '2026-12-14',
+    orientacion: 'vertical',
+  },
+  {
     id: 'vid-rally-regional-ecologico-2026',
     src: '/assets/videos/rally-regional-ecologico-2026.mp4',
     poster: '/assets/videos/posters/rally-regional-ecologico-2026.jpg',

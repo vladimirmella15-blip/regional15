@@ -1,6 +1,20 @@
 {
   "noticias": [
     {
+      "id": "noticia-53",
+      "fecha": "Diciembre 2026",
+      "categoria": "Medio Ambiente",
+      "titulo": "🌊🌱 La Regional 15 se suma a la jornada de limpieza de playas",
+      "descripcion": "La Regional 15 se suma a la jornada de limpieza de playas, promoviendo la conciencia ambiental y la responsabilidad social.",
+      "contenido_completo": "🌊🌱 La Regional 15 se suma a la jornada de limpieza de playas, promoviendo la conciencia ambiental y la responsabilidad social.\n\nNuestro director regional, Eddy Chávez, junto a técnicos y personal administrativo de la Regional 15, participó activamente en esta iniciativa, contribuyendo al cuidado del medioambiente y a la preservación de nuestros espacios naturales.\n\nComo institución educativa, entendemos que fomentar una cultura de respeto, compromiso y protección del medioambiente es parte de nuestra responsabilidad, y hoy lo demostramos con acciones. ¡La educación también se construye con el ejemplo!\n\n💚 ¡Todo somos Regional 15!",
+      "imagen": "assets/videos/posters/jornada-limpieza-playas-2026.jpg",
+      "video": "assets/videos/jornada-limpieza-playas-2026.mp4",
+      "galeria": [],
+      "enlace": "",
+      "texto_enlace": "",
+      "autor": "Regional 15 MINERD"
+    },
+    {
       "id": "noticia-52",
       "fecha": "Diciembre 2026",
       "categoria": "Talento 2036",
