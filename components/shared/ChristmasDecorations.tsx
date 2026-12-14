@@ -17,7 +17,7 @@ interface Flake {
   alpha: number
   rotation: number
   spin: number
-  design: 'dot' | 'star' | 'crystal'
+  design: FlakeDesign
 }
 
 interface Gift {
@@ -34,6 +34,8 @@ interface Gift {
   alpha: number
 }
 
+type FlakeDesign = 'dot' | 'star' | 'crystal'
+
 const GIFT_PALETTE = [
   { box: '#d62839', ribbon: '#ffe8b0' },
   { box: '#1d7a46', ribbon: '#ffd166' },
@@ -42,6 +44,97 @@ const GIFT_PALETTE = [
   { box: '#7c3aed', ribbon: '#ffe8b0' },
   { box: '#e76f51', ribbon: '#ffffff' },
 ]
+
+/*
+ * Los copos se pre-renderizan una sola vez en sprites fuera de pantalla.
+ * Dibujar un sprite con drawImage() es mucho más barato que reconstruir
+ * docenas de trazos por copo en cada frame, que es lo que hacía que la
+ * navegación se sintiera pesada.
+ */
+const SPRITE_SIZE = 64
+const SPRITE_RADIUS = 26
+const SPRITE_STROKE = 4.2
+const spriteCache: Partial<Record<FlakeDesign, HTMLCanvasElement | null>> = {}
+
+function createSprite(design: FlakeDesign): HTMLCanvasElement | null {
+  const sprite = document.createElement('canvas')
+  sprite.width = SPRITE_SIZE
+  sprite.height = SPRITE_SIZE
+
+  const g = sprite.getContext('2d')
+  if (!g) return null
+
+  g.translate(SPRITE_SIZE / 2, SPRITE_SIZE / 2)
+  g.fillStyle = '#ffffff'
+  g.strokeStyle = '#ffffff'
+  g.lineCap = 'round'
+  g.lineJoin = 'round'
+  g.lineWidth = SPRITE_STROKE
+
+  const radius = SPRITE_RADIUS
+  const arm = (index: number) => (index * Math.PI) / 3
+
+  if (design === 'dot') {
+    g.beginPath()
+    g.arc(0, 0, radius, 0, Math.PI * 2)
+    g.fill()
+  } else if (design === 'star') {
+    for (let i = 0; i < 6; i++) {
+      const angle = arm(i)
+      g.beginPath()
+      g.moveTo(0, 0)
+      g.lineTo(Math.cos(angle) * radius, Math.sin(angle) * radius)
+      g.stroke()
+
+      const branchX = Math.cos(angle) * radius * 0.58
+      const branchY = Math.sin(angle) * radius * 0.58
+      for (const offset of [-0.55, 0.55]) {
+        g.beginPath()
+        g.moveTo(branchX, branchY)
+        g.lineTo(
+          branchX + Math.cos(angle + offset) * radius * 0.32,
+          branchY + Math.sin(angle + offset) * radius * 0.32
+        )
+        g.stroke()
+      }
+    }
+    g.beginPath()
+    g.arc(0, 0, radius * 0.13, 0, Math.PI * 2)
+    g.fill()
+  } else {
+    // Cristal: hexágono con radios internos.
+    g.beginPath()
+    for (let side = 0; side < 6; side++) {
+      const angle = arm(side)
+      const x = Math.cos(angle) * radius * 0.62
+      const y = Math.sin(angle) * radius * 0.62
+      if (side === 0) g.moveTo(x, y)
+      else g.lineTo(x, y)
+    }
+    g.closePath()
+    g.stroke()
+
+    for (let i = 0; i < 6; i++) {
+      const angle = arm(i)
+      g.beginPath()
+      g.moveTo(Math.cos(angle) * radius * 0.24, Math.sin(angle) * radius * 0.24)
+      g.lineTo(Math.cos(angle) * radius, Math.sin(angle) * radius)
+      g.stroke()
+    }
+    g.beginPath()
+    g.arc(0, 0, radius * 0.12, 0, Math.PI * 2)
+    g.fill()
+  }
+
+  return sprite
+}
+
+function getSprite(design: FlakeDesign): HTMLCanvasElement | null {
+  if (!(design in spriteCache)) {
+    spriteCache[design] = createSprite(design)
+  }
+  return spriteCache[design] ?? null
+}
 
 export function Snowfall() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -64,11 +157,15 @@ export function Snowfall() {
     let frame = 0
     let lastTime = 0
     let lastFrameTime = 0
+    let resizeTimer = 0
     let running = true
+
+    // 24 fps es más que suficiente para nieve y libera el hilo principal.
+    const frameInterval = 1000 / 24
 
     const makeFlake = (): Flake => {
       const roll = Math.random()
-      const design = roll < 0.32 ? 'dot' : roll < 0.68 ? 'star' : 'crystal'
+      const design: FlakeDesign = roll < 0.32 ? 'dot' : roll < 0.68 ? 'star' : 'crystal'
       const radius = Math.random() > 0.82
         ? 7 + Math.random() * 3
         : 2.5 + Math.random() * 4
@@ -146,78 +243,25 @@ export function Snowfall() {
     }
 
     function drawFlake(flake: Flake, time: number, animate: boolean) {
-      const twinkle = animate ? 0.65 + 0.35 * Math.sin(time / 650 + flake.phase) : 0.9
-      const alpha = flake.alpha * twinkle
       const radius = flake.radius
-      const color = `rgba(255,255,255,${alpha})`
+      const twinkle = animate ? 0.65 + 0.35 * Math.sin(time / 650 + flake.phase) : 0.9
+      const design: FlakeDesign = radius < 4 ? 'dot' : flake.design
+      const sprite = getSprite(design)
+
+      if (!sprite) return
+
+      const size = radius * (SPRITE_SIZE / SPRITE_RADIUS)
 
       context.save()
       context.translate(flake.x, flake.y)
       context.rotate(flake.rotation + (animate ? (time / 1000) * flake.spin : 0))
-      context.strokeStyle = color
-      context.fillStyle = color
-      context.lineCap = 'round'
-      context.lineJoin = 'round'
-      context.lineWidth = Math.max(0.7, radius * 0.16)
-
-      if (flake.design === 'dot' || radius < 2.8) {
-        context.beginPath()
-        context.arc(0, 0, radius, 0, Math.PI * 2)
-        context.fill()
-      } else if (flake.design === 'star') {
-        for (let arm = 0; arm < 6; arm++) {
-          const angle = (arm * Math.PI) / 3
-          context.beginPath()
-          context.moveTo(0, 0)
-          context.lineTo(Math.cos(angle) * radius, Math.sin(angle) * radius)
-          context.stroke()
-
-          const branchX = Math.cos(angle) * radius * 0.58
-          const branchY = Math.sin(angle) * radius * 0.58
-          for (const offset of [-0.55, 0.55]) {
-            context.beginPath()
-            context.moveTo(branchX, branchY)
-            context.lineTo(
-              branchX + Math.cos(angle + offset) * radius * 0.32,
-              branchY + Math.sin(angle + offset) * radius * 0.32
-            )
-            context.stroke()
-          }
-        }
-        context.beginPath()
-        context.arc(0, 0, radius * 0.13, 0, Math.PI * 2)
-        context.fill()
-      } else {
-        // Cristal: hexágono con radios internos.
-        context.beginPath()
-        for (let side = 0; side < 6; side++) {
-          const angle = (side * Math.PI) / 3
-          const x = Math.cos(angle) * radius * 0.62
-          const y = Math.sin(angle) * radius * 0.62
-          if (side === 0) context.moveTo(x, y)
-          else context.lineTo(x, y)
-        }
-        context.closePath()
-        context.stroke()
-
-        for (let arm = 0; arm < 6; arm++) {
-          const angle = (arm * Math.PI) / 3
-          context.beginPath()
-          context.moveTo(Math.cos(angle) * radius * 0.24, Math.sin(angle) * radius * 0.24)
-          context.lineTo(Math.cos(angle) * radius, Math.sin(angle) * radius)
-          context.stroke()
-        }
-        context.beginPath()
-        context.arc(0, 0, radius * 0.12, 0, Math.PI * 2)
-        context.fill()
-      }
-
+      context.globalAlpha = flake.alpha * twinkle
+      context.drawImage(sprite, -size / 2, -size / 2, size, size)
       context.restore()
     }
 
     function paint(time: number, animate: boolean) {
-      if (!ctx) return
-      ctx.clearRect(0, 0, width, height)
+      context.clearRect(0, 0, width, height)
 
       const delta = animate ? Math.min(0.05, (time - lastTime) / 1000 || 0) : 0
       lastTime = time
@@ -253,12 +297,10 @@ export function Snowfall() {
 
         drawFlake(flake, time, animate)
       }
-
-      ctx.shadowBlur = 0
     }
 
     function loop(time: number) {
-      if (time - lastFrameTime >= 1000 / 30) {
+      if (time - lastFrameTime >= frameInterval) {
         lastFrameTime = time
         paint(time, true)
       }
@@ -277,7 +319,8 @@ export function Snowfall() {
     }
 
     function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
+      // El dispositivo de menor densidad es irrelevante: la nieve es suave.
+      const dpr = 1
       width = window.innerWidth
       height = window.innerHeight
       canvasEl.width = Math.floor(width * dpr)
@@ -286,13 +329,21 @@ export function Snowfall() {
       canvasEl.style.height = `${height}px`
       context.setTransform(dpr, 0, 0, dpr, 0, 0)
 
-      const count = Math.round(Math.min(100, Math.max(35, (width * height) / 18000)))
+      // Menos partículas, pero con distribución suficiente para que se vea
+      // nevando en cualquier resolución.
+      const count = Math.round(Math.min(56, Math.max(20, (width * height) / 26000)))
       flakes = Array.from({ length: count }, makeFlake)
 
-      const giftCount = Math.round(Math.min(8, Math.max(3, width / 220)))
+      const giftCount = Math.round(Math.min(5, Math.max(2, width / 360)))
       gifts = Array.from({ length: giftCount }, makeGift)
 
       start()
+    }
+
+    function handleResize() {
+      // Debounce: redimensionar recreaba todas las partículas en cada evento.
+      window.clearTimeout(resizeTimer)
+      resizeTimer = window.setTimeout(resize, 160)
     }
 
     function handleVisibility() {
@@ -310,14 +361,15 @@ export function Snowfall() {
     }
 
     resize()
-    window.addEventListener('resize', resize)
+    window.addEventListener('resize', handleResize)
     document.addEventListener('visibilitychange', handleVisibility)
     motionQuery.addEventListener('change', handleMotionChange)
 
     return () => {
       running = false
       cancelAnimationFrame(frame)
-      window.removeEventListener('resize', resize)
+      window.clearTimeout(resizeTimer)
+      window.removeEventListener('resize', handleResize)
       document.removeEventListener('visibilitychange', handleVisibility)
       motionQuery.removeEventListener('change', handleMotionChange)
     }
