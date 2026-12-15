@@ -57,42 +57,42 @@ export default function Header({
   }, [])
 
   const navItems = [
-    { id: 'inicio', label: 'Inicio', href: '/#inicio' },
+    { id: 'inicio', label: 'Inicio', href: '/' },
     {
-      id: 'nosotros', label: 'Nosotros', href: '/#nosotros',
+      id: 'nosotros', label: 'Nosotros', href: '/nosotros',
       children: [
         { label: 'Quiénes Somos', href: '/nosotros' },
         { label: 'Director Regional', href: '/director' },
-        { label: 'Nuestros Distritos', href: '/#distritos' },
-        { label: 'Programas Educativos', href: '/#programas' },
+        { label: 'Nuestros Distritos', href: '/distritos' },
+        { label: 'Programas Educativos', href: '/programas' },
       ]
     },
     {
-      id: 'servicios', label: 'Servicios', href: '/#servicios',
+      id: 'servicios', label: 'Servicios', href: '/servicios',
       mega: [
         {
           titulo: 'Para las familias',
           enlaces: [
-            { label: 'Buscar centro educativo', href: '/#buscar-centro', desc: 'Localiza centros por zona o código SIGERD' },
+            { label: 'Buscar centro educativo', href: '/buscar-centro', desc: 'Localiza centros por zona o código SIGERD' },
             { label: 'Mapa de centros', href: '/mapa', desc: 'Explora los centros sobre el mapa' },
-            { label: 'Cupos escolares', href: '/#cupos', desc: 'Información de disponibilidad e inscripción' },
-            { label: 'Solicitud de certificaciones', href: '/#servicios', desc: 'Constancias y documentos escolares' },
+            { label: 'Cupos escolares', href: '/cupos', desc: 'Información de disponibilidad e inscripción' },
+            { label: 'Solicitud de certificaciones', href: '/servicios#srv-adm-tramites-y-certificaciones', desc: 'Constancias y documentos escolares' },
             { label: 'Calendario escolar', href: '/calendario', desc: 'Fechas oficiales del año escolar' },
           ],
         },
         {
           titulo: 'Para docentes',
           enlaces: [
-            { label: 'Recursos humanos', href: '/#servicios', desc: 'Trámites y gestión docente' },
+            { label: 'Recursos humanos', href: '/servicios#srv-adm-recursos-humanos-rrhh', desc: 'Trámites y gestión docente' },
             { label: 'Plataforma SIGACOM', href: 'https://sigacom.net/', desc: 'Procesos técnicos' },
             { label: 'SER15', href: 'https://ser15.store/', desc: 'Encuestas y seguimiento' },
-            { label: 'Programas educativos', href: '/#programas', desc: 'PRECE, galas y ferias' },
+            { label: 'Programas educativos', href: '/programas', desc: 'PRECE, galas y ferias' },
           ],
         },
         {
           titulo: 'Institucional',
           enlaces: [
-              { label: 'Servicios disponibles', href: '/#servicios', desc: 'Catálogo de servicios del MINERD' },
+              { label: 'Servicios disponibles', href: '/servicios', desc: 'Catálogo de servicios del MINERD' },
               { label: 'Catálogos de servicios', href: '/catalogos', desc: 'Catálogos, manuales y documentos institucionales' },
               { label: 'Medio Ambiente', href: '/medio-ambiente', desc: 'Educación ambiental y huertos escolares' },
               { label: 'Transparencia', href: '/transparencia', desc: 'Portal de transparencia institucional' },
@@ -105,19 +105,19 @@ export default function Header({
     { id: 'noticias', label: 'Noticias', href: '/noticias' },
     { id: 'eventos', label: 'Eventos', href: '/eventos' },
     {
-      id: 'programas', label: 'Programas', href: '/#programas',
+      id: 'programas', label: 'Programas', href: '/programas',
       children: [
-        { label: 'Gala Regional de Artes', href: '/#eventos' },
-        { label: 'PRECE 2025', href: '/#programas' },
-        { label: 'ExpoFeria Pedagógica', href: '/#programas' },
-        { label: 'Educación DIGITALES', href: '/#programas' },
+        { label: 'Gala Regional de Artes', href: '/programas#gala-regional-de-artes' },
+        { label: 'PRECE 2025', href: '/programas' },
+        { label: 'ExpoFeria Pedagógica', href: '/programas' },
+        { label: 'Educación DIGITALES', href: '/programas#digitales' },
         { label: 'SIGACOM', href: 'https://sigacom.net/' },
         { label: 'Edyntra', href: 'https://www.edyntra.app/' },
       ]
     },
     { id: 'galeria', label: 'Galería', href: '/galeria' },
     { id: 'calendario', label: 'Calendario', href: '/calendario' },
-    { id: 'contacto', label: 'Contacto', href: '/#contacto' },
+    { id: 'contacto', label: 'Contacto', href: '/contacto' },
   ]
 
   const handleHashClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -237,7 +237,7 @@ export default function Header({
             <div className="hdr-search-wrap">
               <SearchBar />
             </div>
-            <a href="/#buscar-centro" className="hdr-btn-buscar" onClick={(e) => handleHashClick(e, '/#buscar-centro')}>
+            <a href="/buscar-centro" className="hdr-btn-buscar">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
               Buscar Centro
             </a>
@@ -302,7 +302,7 @@ export default function Header({
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22V12" /><path d="M12 12c0-4 3-7 8-7 0 5-3 7-8 7z" /><path d="M12 14c0-3-2.5-5-6-5 0 4 2.5 5 6 5z" /></svg>
             Medio Ambiente
           </a>
-          <a href="/#buscar-centro" className="mobile-cta" onClick={handleMobileLinkClick} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+          <a href="/buscar-centro" className="mobile-cta" onClick={handleMobileLinkClick} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             Buscar Centro Educativo
           </a>
@@ -326,7 +326,7 @@ export default function Header({
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.2"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
             Acceso Administrativo
           </a>
-          <a href="#contacto" className="mobile-cta" onClick={handleMobileLinkClick}>Contáctenos</a>
+          <a href="/contacto" className="mobile-cta" onClick={handleMobileLinkClick}>Contáctenos</a>
         </div>
       </div>
     </>

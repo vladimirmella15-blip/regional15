@@ -19,6 +19,14 @@ const formatImgSrc = (src: string) => {
   return '/' + src
 }
 
+const slugify = (value: string) =>
+  value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+
 export default function ProgramasPage() {
   const [data, setData] = useState<any>(null)
   useEffect(() => { document.title = 'Programas Educativos Regional 15' }, [])
@@ -55,7 +63,7 @@ export default function ProgramasPage() {
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '28px', marginTop: '20px' }}>
             {programas.map((p: any, i: number) => (
-              <div key={i} style={{ background: 'var(--card-bg)', borderRadius: '16px', overflow: 'hidden', boxShadow: '0 4px 16px rgba(0,56,118,0.08)', border: '1px solid rgba(0,56,118,0.08)', transition: 'all 0.25s ease' }}
+              <div key={i} id={slugify(p.title || p.titulo || '')} className="anchor-card" style={{ background: 'var(--card-bg)', borderRadius: '16px', overflow: 'hidden', boxShadow: '0 4px 16px rgba(0,56,118,0.08)', border: '1px solid rgba(0,56,118,0.08)', transition: 'all 0.25s ease' }}
                 onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = '0 16px 40px rgba(0,56,118,0.14)' }}
                 onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = '' }}
               >

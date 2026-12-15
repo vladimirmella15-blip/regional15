@@ -338,10 +338,10 @@ export default function HeroSlider({ stats, noticias, galeria }: HeroSliderProps
           </div>
 
           <div className="hero-art-btns">
-            <MagneticButton href="/#servicios" className="hero-btn-primary">
+            <MagneticButton href="/servicios" className="hero-btn-primary">
               Consultar Servicios
             </MagneticButton>
-            <MagneticButton href="/#buscar-centro" className="hero-btn-secondary">
+            <MagneticButton href="/buscar-centro" className="hero-btn-secondary">
               Buscar Centro Educativo
             </MagneticButton>
           </div>

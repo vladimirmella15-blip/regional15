@@ -283,8 +283,8 @@ export default function NosotrosPage() {
           Seguimos trabajando cada día por una educación de calidad para nuestros estudiantes. Conoce más sobre nuestros programas y servicios.
           </p>
           <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <a href="/#servicios" style={{ background: 'white', color: 'var(--red)', padding: '12px 28px', borderRadius: '8px', fontWeight: 700, fontSize: '0.9rem', textDecoration: 'none', transition: 'all 0.2s' }}>Ver Servicios</a>
-            <a href="/#contacto" style={{ background: 'transparent', color: 'white', padding: '12px 28px', borderRadius: '8px', fontWeight: 700, fontSize: '0.9rem', textDecoration: 'none', border: '2px solid rgba(255,255,255,0.5)', transition: 'all 0.2s' }}>Contáctenos</a>
+            <a href="/servicios" style={{ background: 'white', color: 'var(--red)', padding: '12px 28px', borderRadius: '8px', fontWeight: 700, fontSize: '0.9rem', textDecoration: 'none', transition: 'all 0.2s' }}>Ver Servicios</a>
+            <a href="/contacto" style={{ background: 'transparent', color: 'white', padding: '12px 28px', borderRadius: '8px', fontWeight: 700, fontSize: '0.9rem', textDecoration: 'none', border: '2px solid rgba(255,255,255,0.5)', transition: 'all 0.2s' }}>Contáctenos</a>
           </div>
         </div>
       </section>

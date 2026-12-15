@@ -62,11 +62,11 @@ export default function Footer() {
                   {[
                     { label: 'Inicio', href: '/' },
                     { label: 'Nosotros', href: '/nosotros' },
-                    { label: 'Servicios', href: '/#servicios' },
-                    { label: 'Noticias', href: '/#noticias' },
+                    { label: 'Servicios', href: '/servicios' },
+                    { label: 'Noticias', href: '/noticias' },
                     { label: 'Galería', href: '/galeria' },
                     { label: 'Calendario', href: '/calendario' },
-                    { label: 'Contacto', href: '/#contacto' },
+                    { label: 'Contacto', href: '/contacto' },
                     { label: 'Accesibilidad', href: '/accesibilidad' },
                   ].map(link => (
                     <li key={link.label}><a href={link.href}>{link.label}</a></li>
@@ -78,10 +78,10 @@ export default function Footer() {
                 <h5 className="footer-v2-heading">Programas</h5>
                 <ul className="footer-v2-links">
                   {[
-                    { label: 'Gala Regional de Artes', href: '/#eventos' },
-                    { label: 'ExpoFeria Pedagógica', href: '/#programas' },
-                    { label: 'PRECE 2025', href: '/#programas' },
-                    { label: 'Educación DIGITALES', href: '/#programas' },
+                    { label: 'Gala Regional de Artes', href: '/programas#gala-regional-de-artes' },
+                    { label: 'ExpoFeria Pedagógica', href: '/programas' },
+                    { label: 'PRECE 2025', href: '/programas' },
+                    { label: 'Educación DIGITALES', href: '/programas#digitales' },
                     { label: 'SIGACOM', href: 'https://sigacom.net/' },
                     { label: 'Edyntra', href: 'https://www.edyntra.app/' },
                   ].map(link => (
@@ -96,12 +96,12 @@ export default function Footer() {
                 <h5 className="footer-v2-heading">Distritos</h5>
                 <ul className="footer-v2-links">
                   {[
-                    { label: '15-01 Los Alcarrizos', href: '/#distritos' },
-                    { label: '15-02 Sto. Dgo. Centro', href: '/#distritos' },
-                    { label: '15-03 Sur-Central', href: '/#distritos' },
-                    { label: '15-04 Noroeste (Cristo Rey)', href: '/#distritos' },
-                    { label: '15-05 Herrera', href: '/#distritos' },
-                    { label: '15-06 Pedro Brand', href: '/#distritos' },
+                    { label: '15-01 Los Alcarrizos', href: '/distritos' },
+                    { label: '15-02 Sto. Dgo. Centro', href: '/distritos' },
+                    { label: '15-03 Sur-Central', href: '/distritos' },
+                    { label: '15-04 Noroeste (Cristo Rey)', href: '/distritos' },
+                    { label: '15-05 Herrera', href: '/distritos' },
+                    { label: '15-06 Pedro Brand', href: '/distritos' },
                   ].map(link => (
                     <li key={link.label}><a href={link.href}>{link.label}</a></li>
                   ))}

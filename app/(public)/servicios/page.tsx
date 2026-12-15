@@ -27,6 +27,14 @@ const serviciosAdministrativos = [
   { icon: 'M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z', title: 'Atención a la Comunidad', desc: 'Ventanilla única para toda la comunidad educativa y el público general. Resolución de inquietudes, solicitudes y orientación sobre todos los servicios de la Regional 15.' },
 ]
 
+const slugify = (value: string) =>
+  value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+
 export default function ServiciosPage() {
   useEffect(() => { document.title = 'Servicios Regional 15' }, [])
 
@@ -54,7 +62,7 @@ export default function ServiciosPage() {
           <h3 style={{ fontSize: '1.15rem', color: 'var(--blue-dark)', fontFamily: "'Outfit', sans-serif", marginBottom: '20px', marginTop: '10px' }}>Servicios Educativos</h3>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '28px' }}>
             {serviciosEducativos.map((s, i) => (
-              <div key={i} style={{ background: 'var(--gray-light)', borderRadius: '16px', padding: '32px 28px', border: '1px solid rgba(0,56,118,0.06)', transition: 'all 0.25s ease' }}
+              <div key={i} id={`srv-edu-${slugify(s.title)}`} className="anchor-card" style={{ background: 'var(--gray-light)', borderRadius: '16px', padding: '32px 28px', border: '1px solid rgba(0,56,118,0.06)', transition: 'all 0.25s ease' }}
                 onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = '0 12px 32px rgba(0,56,118,0.1)'; e.currentTarget.style.borderColor = 'rgba(0,56,118,0.15)' }}
                 onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = ''; e.currentTarget.style.borderColor = '' }}
               >
@@ -70,7 +78,7 @@ export default function ServiciosPage() {
           <h3 style={{ fontSize: '1.15rem', color: 'var(--blue-dark)', fontFamily: "'Outfit', sans-serif", margin: '40px 0 20px' }}>Áreas Administrativas</h3>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '28px' }}>
             {serviciosAdministrativos.map((s, i) => (
-              <div key={i} style={{ background: 'var(--gray-light)', borderRadius: '16px', padding: '32px 28px', border: '1px solid rgba(0,56,118,0.06)', transition: 'all 0.25s ease' }}
+              <div key={i} id={`srv-adm-${slugify(s.title)}`} className="anchor-card" style={{ background: 'var(--gray-light)', borderRadius: '16px', padding: '32px 28px', border: '1px solid rgba(0,56,118,0.06)', transition: 'all 0.25s ease' }}
                 onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = '0 12px 32px rgba(0,56,118,0.1)'; e.currentTarget.style.borderColor = 'rgba(0,56,118,0.15)' }}
                 onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = ''; e.currentTarget.style.borderColor = '' }}
               >

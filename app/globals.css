@@ -8748,3 +8748,14 @@ footer {
     animation: none;
   }
 }
+
+/* Tarjetas con ancla (enlaces desde el menu a un servicio o programa) */
+.anchor-card {
+  scroll-margin-top: 100px;
+}
+
+.anchor-card:target {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+  box-shadow: 0 16px 40px rgba(0, 56, 118, 0.18);
+}
