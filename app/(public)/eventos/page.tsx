@@ -19,8 +19,8 @@ export default function EventosPage() {
   return (
     <main style={{ marginTop: '80px' }}>
       <section className="section" style={{ background: 'linear-gradient(135deg, var(--blue-dark) 0%, #002a5c 100%)', padding: '70px 0 50px', position: 'relative', overflow: 'hidden' }}>
-        <div style={{ position: 'absolute', top: '-25%', right: '-8%', width: '400px', height: '400px', borderRadius: '50%', background: 'radial-gradient(circle, var(--gold), transparent)' }} />
-        <div style={{ position: 'absolute', bottom: '-15%', left: '-8%', width: '350px', height: '350px', borderRadius: '50%', background: 'radial-gradient(circle, var(--red), transparent)' }} />
+        <div className="hero-orb hero-orb-gold" style={{ position: 'absolute', top: '-25%', right: '-8%', width: '400px', height: '400px', borderRadius: '50%', background: 'radial-gradient(circle, var(--gold), transparent)' }} />
+        <div className="hero-orb hero-orb-red" style={{ position: 'absolute', bottom: '-15%', left: '-8%', width: '350px', height: '350px', borderRadius: '50%', background: 'radial-gradient(circle, var(--red), transparent)' }} />
         <div className="container" style={{ position: 'relative', zIndex: 1 }}>
           <span className="section-eyebrow" style={{ color: 'var(--gold)', marginBottom: '12px', display: 'block' }}>INICIATIVAS Y ACTIVIDADES</span>
           <h1 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', color: 'white', margin: '0 0 14px', fontWeight: 800, fontFamily: "'Outfit', sans-serif", lineHeight: 1.1 }}>Eventos y Actividades</h1>

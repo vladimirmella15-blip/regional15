@@ -37,6 +37,7 @@ export default function AccesibilidadPage() {
         }}
       >
         <div
+          className="hero-orb hero-orb-gold"
           style={{
             position: 'absolute',
             top: '-30%',
@@ -48,6 +49,7 @@ export default function AccesibilidadPage() {
           }}
         />
         <div
+          className="hero-orb hero-orb-red"
           style={{
             position: 'absolute',
             bottom: '-20%',

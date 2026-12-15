@@ -1778,23 +1778,32 @@ body.acc-big-cursor * {
   background: linear-gradient(135deg, var(--blue-dark) 0%, #002a5c 100%);
 }
 .noticias-hero .section-header { margin-bottom: 0; }
-.noticias-hero .section-eyebrow { color: var(--gold); }
+.noticias-hero .section-eyebrow {
+  color: #ffe08a;
+  background: rgba(240, 165, 0, 0.14);
+  border-color: rgba(255, 224, 138, 0.32);
+}
 .noticias-hero h1 {
   font-family: 'Outfit', sans-serif;
   font-size: clamp(1.9rem, 4.2vw, 3rem);
   font-weight: 900;
-  color: var(--white);
+  color: #ffffff;
   margin-bottom: 16px;
   line-height: 1.15;
   letter-spacing: -0.02em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.22);
 }
 .noticias-hero .section-description {
-  font-size: 1.08rem;
-  color: rgba(255,255,255,0.84);
-  max-width: 660px;
-  margin: 0 auto;
-  line-height: 1.8;
+  /* La regla global .section-description usa !important: hay que ganarle
+     con mayor especificidad y !important para que el texto siga siendo
+     claro sobre el fondo azul. */
+  font-size: 1.08rem !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+  max-width: 660px !important;
+  margin: 0 auto !important;
+  line-height: 1.8 !important;
   font-weight: 500;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.18);
 }
 .noticias-hero .section-divider {
   background: linear-gradient(90deg, var(--gold) 0%, var(--red) 100%);
@@ -8621,14 +8630,14 @@ footer {
 }
 
 .section-qr-card-text strong {
-  font-size: 0.86rem;
+  font-size: 0.9rem;
   font-weight: 800;
-  color: var(--blue-dark);
+  color: #002a5c;
 }
 
 .section-qr-card-text span {
   font-weight: 600;
-  color: var(--text-muted);
+  color: #334155;
 }
 
 .section-qr-share {
@@ -8699,5 +8708,43 @@ footer {
   .section-qr-share-code img {
     width: min(240px, 62vw);
     height: auto;
+  }
+}
+
+/* ============================================
+   ORBES DECORATIVOS DE LOS HEROES
+   ============================================ */
+
+.hero-orb {
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero-orb-gold {
+  animation: heroOrbGold 14s ease-in-out infinite;
+}
+
+.hero-orb-red {
+  animation: heroOrbRed 17s ease-in-out infinite;
+}
+
+@keyframes heroOrbGold {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  25% { transform: translate3d(-10%, 12%, 0) scale(1.08); }
+  50% { transform: translate3d(6%, 18%, 0) scale(0.95); }
+  75% { transform: translate3d(12%, 4%, 0) scale(1.04); }
+}
+
+@keyframes heroOrbRed {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  25% { transform: translate3d(12%, -10%, 0) scale(1.06); }
+  50% { transform: translate3d(18%, 6%, 0) scale(0.96); }
+  75% { transform: translate3d(-6%, 12%, 0) scale(1.05); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-orb-gold,
+  .hero-orb-red {
+    animation: none;
   }
 }
