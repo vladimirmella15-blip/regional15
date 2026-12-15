@@ -8580,3 +8580,124 @@ footer {
     display: none !important;
   }
 }
+
+/* ============================================
+   CODIGOS QR DE LAS SECCIONES
+   ============================================ */
+
+.section-qr-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+  padding: 10px 16px 10px 10px;
+  background: #fff;
+  border-radius: 12px;
+  color: var(--blue-dark);
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.section-qr-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18);
+}
+
+.section-qr-card img {
+  display: block;
+  width: 96px;
+  height: 96px;
+  flex-shrink: 0;
+}
+
+.section-qr-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-width: 190px;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.section-qr-card-text strong {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--blue-dark);
+}
+
+.section-qr-card-text span {
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.section-qr-share {
+  background: var(--bg-body);
+}
+
+.section-qr-share-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+  text-align: left;
+}
+
+.section-qr-share-copy {
+  max-width: 520px;
+}
+
+.section-qr-share-copy h2 {
+  color: var(--blue-dark);
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.6rem;
+  margin: 10px 0 12px;
+}
+
+.section-qr-share-copy p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.section-qr-share-code {
+  display: block;
+  background: #fff;
+  padding: 14px;
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(0, 56, 118, 0.14);
+  transition: transform 0.2s ease;
+}
+
+.section-qr-share-code:hover {
+  transform: translateY(-2px);
+}
+
+.section-qr-share-code img {
+  display: block;
+  width: 240px;
+  height: 240px;
+}
+
+@media (max-width: 600px) {
+  .section-qr-card {
+    padding: 8px 14px 8px 8px;
+    gap: 12px;
+  }
+
+  .section-qr-card img {
+    width: 84px;
+    height: 84px;
+  }
+
+  .section-qr-share-inner {
+    text-align: center;
+  }
+
+  .section-qr-share-code img {
+    width: min(240px, 62vw);
+    height: auto;
+  }
+}

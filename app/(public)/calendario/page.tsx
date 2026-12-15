@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import CalendarSection from '@/components/landing/CalendarSection'
+import { SectionQR, SectionQRShare } from '@/components/shared/SectionQR'
 
 export default function CalendarioPage() {
   const [data, setData] = useState<any>(null)
@@ -26,6 +27,7 @@ export default function CalendarioPage() {
           <p style={{ fontSize: '1.05rem', color: 'rgba(255,255,255,0.82)', maxWidth: '620px', lineHeight: 1.7, margin: 0 }}>
             Consulta las fechas importantes, actividades, eventos y feriados del calendario escolar de la Regional 15.
           </p>
+          <SectionQR slug="calendario" label="Calendario" />
         </div>
       </section>
 
@@ -51,6 +53,8 @@ export default function CalendarioPage() {
           </div>
         </section>
       )}
+
+      <SectionQRShare slug="calendario" label="Calendario" />
     </main>
   )
 }

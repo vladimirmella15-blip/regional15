@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import { SectionQR, SectionQRShare } from '@/components/shared/SectionQR'
 
 const WIDGET_FEATURES = [
   'Alto contraste',
@@ -80,6 +81,7 @@ export default function AccesibilidadPage() {
             personas, incluyendo aquellas con discapacidad visual, motora, auditiva o cognitiva, en línea con la Ley
             5-13 de la República Dominicana y las pautas WCAG 2.1 (nivel AA).
           </p>
+          <SectionQR slug="accesibilidad" label="Accesibilidad" />
         </div>
       </section>
 
@@ -219,6 +221,8 @@ export default function AccesibilidadPage() {
           </div>
         </div>
       </section>
+
+      <SectionQRShare slug="accesibilidad" label="Accesibilidad" />
     </main>
   )
 }

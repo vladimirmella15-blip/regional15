@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { esReciente, formatearFechaItem, ordenarPorFecha } from '@/lib/galeria'
+import { SectionQR, SectionQRShare } from '@/components/shared/SectionQR'
 
 export default function GaleriaPage() {
   const [data, setData] = useState<any>(null)
@@ -77,6 +78,7 @@ export default function GaleriaPage() {
               )}
             </div>
           )}
+          <SectionQR slug="galeria" label="Galería" />
         </div>
       </section>
 
@@ -131,6 +133,8 @@ export default function GaleriaPage() {
           <div className="lightbox-caption">{lightbox.caption}</div>
         </div>
       )}
+
+      <SectionQRShare slug="galeria" label="Galería" />
     </main>
   )
 }

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { catalogos } from '@/data/catalogos'
+import { SectionQR, SectionQRShare } from '@/components/shared/SectionQR'
 
 export default function CatalogosPage() {
   const [viewerPdf, setViewerPdf] = useState<{ file: string; nombre: string } | null>(null)
@@ -36,6 +37,7 @@ export default function CatalogosPage() {
           <p style={{ fontSize: '1.05rem', color: 'rgba(255,255,255,0.82)', maxWidth: '620px', lineHeight: 1.7, margin: 0 }}>
             Consulta los catálogos de servicios de cada departamento, junto a manuales y documentos institucionales de la Regional 15. Toca cualquier tarjeta para leerlo sin salir de la página.
           </p>
+          <SectionQR slug="catalogos" label="Catálogos de Servicios" />
         </div>
       </section>
 
@@ -90,6 +92,8 @@ export default function CatalogosPage() {
           </div>
         </div>
       )}
+
+      <SectionQRShare slug="catalogos" label="Catálogos de Servicios" />
     </main>
   )
 }

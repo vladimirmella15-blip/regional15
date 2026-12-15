@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
+import { SectionQR, SectionQRShare } from '@/components/shared/SectionQR'
 
 const programasData = [
   { title: 'Gala Regional de Artes', desc: 'Evento anual que celebra el talento artístico de los estudiantes de los 6 distritos en música, danza, teatro, artes visuales, cine y fotografía. Se realiza en el Palacio de Bellas Artes.', img: '/assets/img/gala_regional.png', logros: '3 ediciones realizadas, más de 500 estudiantes participantes' },
@@ -42,6 +43,7 @@ export default function ProgramasPage() {
           <p style={{ fontSize: '1.05rem', color: 'rgba(255,255,255,0.82)', maxWidth: '620px', lineHeight: 1.7, margin: 0 }}>
             Conoce los programas e iniciativas que la Regional 15 implementa para transformar la educación y formar ciudadanos íntegros en los distritos de Los Alcarrizos, Santo Domingo, Santo Domingo Oeste y Pedro Brand.
           </p>
+          <SectionQR slug="programas" label="Programas" />
         </div>
       </section>
 
@@ -88,6 +90,8 @@ export default function ProgramasPage() {
           <a href="/contacto" className="hero-btn-primary" style={{ display: 'inline-flex' }}>Solicitar Información</a>
         </div>
       </section>
+
+      <SectionQRShare slug="programas" label="Programas" />
     </main>
   )
 }

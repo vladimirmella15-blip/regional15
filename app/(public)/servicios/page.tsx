@@ -1,6 +1,7 @@
 ﻿'use client'
 
 import { useEffect } from 'react'
+import { SectionQR, SectionQRShare } from '@/components/shared/SectionQR'
 
 const serviciosEducativos = [
   { icon: 'M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z', title: 'Gestión de Centros Educativos', desc: 'Supervisamos y acompañamos más de 800 centros educativos públicos y privados en los 6 distritos, asegurando el cumplimiento del calendario escolar y el currículo nacional.' },
@@ -40,6 +41,7 @@ export default function ServiciosPage() {
           <p style={{ fontSize: '1.05rem', color: 'rgba(255,255,255,0.82)', maxWidth: '620px', lineHeight: 1.7, margin: 0 }}>
             La Regional 15 ofrece una amplia gama de servicios para garantizar una educación de calidad a los más de 300,000 estudiantes de sus 6 distritos educativos (Los Alcarrizos, Santo Domingo, Santo Domingo Oeste y Pedro Brand).
           </p>
+          <SectionQR slug="servicios" label="Servicios" />
         </div>
       </section>
 
@@ -90,6 +92,8 @@ export default function ServiciosPage() {
           <a href="/contacto" className="hero-btn-primary" style={{ display: 'inline-flex' }}>Contáctenos</a>
         </div>
       </section>
+
+      <SectionQRShare slug="servicios" label="Servicios" />
     </main>
   )
 }

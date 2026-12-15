@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import EventosPageGrid from '@/components/EventosPageGrid'
+import { SectionQR, SectionQRShare } from '@/components/shared/SectionQR'
 
 export default function EventosPage() {
   const [data, setData] = useState<any>(null)
@@ -26,6 +27,7 @@ export default function EventosPage() {
           <p style={{ fontSize: '1.05rem', color: 'rgba(255,255,255,0.82)', maxWidth: '600px', lineHeight: 1.7, margin: 0 }}>
             Conoce las iniciativas más recientes, logros institucionales y eventos principales de la Regional 15.
           </p>
+          <SectionQR slug="eventos" label="Eventos" />
         </div>
       </section>
 
@@ -42,6 +44,8 @@ export default function EventosPage() {
           )}
         </div>
       </section>
+
+      <SectionQRShare slug="eventos" label="Eventos" />
     </main>
   )
 }

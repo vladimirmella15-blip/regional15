@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react'
 import Image from 'next/image'
+import { SectionQR, SectionQRShare } from '@/components/shared/SectionQR'
 
 const VALORES = [
   { nombre: 'Transparencia', descripcion: 'Actuamos con honestidad, integridad y apertura en todos los procesos institucionales, garantizando el acceso a la información, la rendición de cuentas y el cumplimiento de las normas que fortalecen la confianza de la comunidad educativa.' },
@@ -30,6 +31,7 @@ export default function NosotrosPage() {
           <p style={{ fontSize: '1.15rem', color: 'rgba(255,255,255,0.85)', maxWidth: '680px', lineHeight: 1.7, margin: 0 }}>
             Impulsamos una educación transformadora en la Regional 15 mediante una gestión participativa e innovadora, fortaleciendo las competencias integrales de los estudiantes y promoviendo la investigación, la inclusión y la ciudadanía responsable.
           </p>
+          <SectionQR slug="nosotros" label="Nosotros" />
         </div>
       </section>
 
@@ -286,6 +288,8 @@ export default function NosotrosPage() {
           </div>
         </div>
       </section>
+
+      <SectionQRShare slug="nosotros" label="Nosotros" />
     </main>
   )
 }

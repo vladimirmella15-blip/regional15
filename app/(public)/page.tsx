@@ -14,6 +14,7 @@ import BuscarCentroSection from '@/components/landing/BuscarCentroSection'
 import FeaturedNews from '@/components/FeaturedNews'
 import VideoGallery from '@/components/landing/VideoGallery'
 import { ordenarPorFecha } from '@/lib/galeria'
+import { SectionQRShare } from '@/components/shared/SectionQR'
 const ServiciosSection = lazy(() => import('@/components/landing/ServiciosSection'))
 const AboutSection = lazy(() => import('@/components/landing/AboutSection'))
 const DistritosSection = lazy(() => import('@/components/landing/DistritosSection'))
@@ -204,6 +205,13 @@ export default function HomePage() {
 
       {/* Contacto + Solicitud de Salón fusionados */}
       <Suspense fallback={<SectionFallback />}><ContactForm /></Suspense>
+
+      <SectionQRShare
+        slug="inicio"
+        label="Portal Regional 15"
+        eyebrow="COMPARTE NUESTRO PORTAL"
+        description="Escanea el código para entrar a la página web oficial de la Regional 15 de Educación."
+      />
 
       {/* Lightbox */}
       {lightboxOpen && (

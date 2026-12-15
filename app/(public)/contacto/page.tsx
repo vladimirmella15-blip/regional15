@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react'
 import ContactForm from '@/components/landing/ContactForm'
+import { SectionQR, SectionQRShare } from '@/components/shared/SectionQR'
 
 export default function ContactoPage() {
   useEffect(() => { document.title = 'Contacto Regional 15' }, [])
@@ -17,10 +18,13 @@ export default function ContactoPage() {
           <p style={{ fontSize: '1.05rem', color: 'rgba(255,255,255,0.82)', maxWidth: '620px', lineHeight: 1.7, margin: 0 }}>
             Estamos para servirle. Comuníquese con la Regional 15 para cualquier consulta, sugerencia o solicitud de información.
           </p>
+          <SectionQR slug="contacto" label="Contacto" />
         </div>
       </section>
 
       <ContactForm />
+
+      <SectionQRShare slug="contacto" label="Contacto" />
     </main>
   )
 }

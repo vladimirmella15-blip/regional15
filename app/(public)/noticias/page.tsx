@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { NoticiasSection } from '@/components/NoticiasSection'
+import { SectionQR, SectionQRShare } from '@/components/shared/SectionQR'
 
 export default function NoticiasPage() {
   const [data, setData] = useState<any>(null)
@@ -33,6 +34,9 @@ export default function NoticiasPage() {
             </p>
             <div className="section-divider"></div>
           </div>
+          <div style={{ display: 'flex', justifyContent: 'center' }}>
+            <SectionQR slug="noticias" label="Noticias" />
+          </div>
         </div>
       </section>
 
@@ -49,6 +53,8 @@ export default function NoticiasPage() {
           )}
         </div>
       </section>
+
+      <SectionQRShare slug="noticias" label="Noticias" />
     </main>
   )
 }

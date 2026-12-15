@@ -4,6 +4,7 @@
 import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import FrasesSection from '@/components/landing/FrasesSection'
+import { SectionQR, SectionQRShare } from '@/components/shared/SectionQR'
 
 interface Director {
   nombre: string
@@ -94,6 +95,7 @@ export default function DirectorPage() {
                 ))}
                 <p className="director-name">{director.nombre}</p>
                 <p className="director-title">{director.titulo}</p>
+                <SectionQR slug="director" label="Director Regional" />
               </div>
             </div>
           </div>
@@ -314,6 +316,8 @@ export default function DirectorPage() {
             </div>
           </div>
         </section>
+
+        <SectionQRShare slug="director" label="Director Regional" />
       </main>
     )
   }

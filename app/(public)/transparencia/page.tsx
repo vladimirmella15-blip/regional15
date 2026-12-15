@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
+import { SectionQR, SectionQRShare } from '@/components/shared/SectionQR'
 
 function DocumentsSection() {
   const [docs, setDocs] = useState<any[]>([])
@@ -172,6 +173,9 @@ export default function TransparenciaPage() {
             Documentos oficiales de la Regional 15 en cumplimiento con la <strong style={{ color: '#fff' }}>Ley General de Libre Acceso a la Información Pública (Ley 200-04)</strong>.
           </p>
           <div style={{ width: 60, height: 3, background: '#ed232a', margin: '24px auto', borderRadius: 2 }} />
+          <div style={{ display: 'flex', justifyContent: 'center' }}>
+            <SectionQR slug="transparencia" label="Transparencia Institucional" />
+          </div>
         </div>
       </section>
 
@@ -565,6 +569,8 @@ export default function TransparenciaPage() {
           </div>
         </div>
       </section>
+
+      <SectionQRShare slug="transparencia" label="Transparencia Institucional" />
 
       {/* FOOTER */}
       <footer style={{ background: '#0a1628', color: 'rgba(255,255,255,0.5)', padding: '28px 24px', textAlign: 'center', fontSize: '0.8rem' }}>
