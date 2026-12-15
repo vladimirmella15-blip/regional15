@@ -104,7 +104,7 @@ function todosLosCentros(): CentroItem[] {
     })
 }
 
-export default function BuscarCentroSection() {
+export default function BuscarCentroSection({ hideHeader = false }: { hideHeader?: boolean }) {
   const [query, setQuery] = useState('')
   const [distrito, setDistrito] = useState('todos')
   const [tipo, setTipo] = useState<'Todos' | 'Público' | 'Privado' | 'Semioficial'>('Todos')
@@ -186,15 +186,17 @@ export default function BuscarCentroSection() {
   return (
     <section id="buscar-centro" className="section buscar-centro-section" aria-label="Buscar centro educativo">
       <div className="container">
-        <div className="section-header">
-          <span className="section-eyebrow" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            Búsqueda de Centros
-          </span>
-          <h2>Buscar Centro Educativo</h2>
-          <p>Encuentra centros públicos y privados de la Regional 15 por nombre, código SIGERD o sector, con la matrícula y las secciones oficiales de 2026-2027.</p>
-          <div className="section-divider"></div>
-        </div>
+        {!hideHeader && (
+          <div className="section-header">
+            <span className="section-eyebrow" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              Búsqueda de Centros
+            </span>
+            <h2>Buscar Centro Educativo</h2>
+            <p>Encuentra centros públicos y privados de la Regional 15 por nombre, código SIGERD o sector, con la matrícula y las secciones oficiales de 2026-2027.</p>
+            <div className="section-divider"></div>
+          </div>
+        )}
 
         {/* ── FILTROS ── */}
         <div className="buscar-centro-filtros" role="search">

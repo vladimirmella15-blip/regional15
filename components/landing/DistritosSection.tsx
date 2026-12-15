@@ -527,7 +527,7 @@ function DistritoLogoLarge({ codigo }: { codigo: string }) {
   )
 }
 
-export default function DistritosSection({ distritos }: { distritos?: DistritoItem[] }) {
+export default function DistritosSection({ distritos, hideHeader = false }: { distritos?: DistritoItem[]; hideHeader?: boolean }) {
   // Merge distritos from content.json with defaultDistritos.
   // IMPORTANT: Numeric stats (matricula, semioficiales) always come from
   // defaultDistritos (official source of truth) to prevent wrong DB values from overriding them.
@@ -588,15 +588,17 @@ export default function DistritosSection({ distritos }: { distritos?: DistritoIt
   return (
     <section id="distritos" ref={sectionRef} className="section programs-section" aria-label="6 Distritos Educativos de la Regional 15">
       <div className="container">
-        <div className="section-header animate-on-scroll">
-          <span className="section-eyebrow" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/></svg>
-            Organigrama
-          </span>
-          <h2>Estructura Orgánica de la Regional 15</h2>
-          <p>La Regional 15 supervisa y coordina la educación en seis distritos que abarcan los municipios de Los Alcarrizos, Santo Domingo, Santo Domingo Oeste y Pedro Brand.</p>
-          <div className="section-divider"></div>
-        </div>
+        {!hideHeader && (
+          <div className="section-header animate-on-scroll">
+            <span className="section-eyebrow" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/></svg>
+              Organigrama
+            </span>
+            <h2>Estructura Orgánica de la Regional 15</h2>
+            <p>La Regional 15 supervisa y coordina la educación en seis distritos que abarcan los municipios de Los Alcarrizos, Santo Domingo, Santo Domingo Oeste y Pedro Brand.</p>
+            <div className="section-divider"></div>
+          </div>
+        )}
 
         {/* ===================== MATRÍCULA POR AÑO ESCOLAR ===================== */}
         <div className="animate-on-scroll" style={{ marginBottom: '40px' }}>
