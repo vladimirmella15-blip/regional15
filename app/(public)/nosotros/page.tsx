@@ -70,7 +70,7 @@ export default function NosotrosPage() {
               <div style={{ textAlign: 'center', marginTop: '16px' }}>
                 <h3 style={{ color: 'white', fontFamily: "'Outfit', sans-serif", fontSize: '1.2rem', margin: '0 0 4px' }}>Eddy Chávez Placencio</h3>
                 <p style={{ color: 'var(--gold)', fontSize: '0.85rem', fontWeight: 600, margin: 0 }}>Director de la Regional 15, MINERD</p>
-                <p style={{ color: 'rgba(255,255,255,0.55)', fontSize: '0.75rem', marginTop: '8px' }}>Nacido el 6 de enero de 1977 · San Francisco de Macorís</p>
+                <p style={{ color: 'rgba(255,255,255,0.55)', fontSize: '0.75rem', marginTop: '8px' }}>Nacido el 6 de enero de 1977 San Francisco de Macorís</p>
               </div>
             </div>
             <div>

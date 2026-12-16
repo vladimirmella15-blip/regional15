@@ -76,7 +76,7 @@ export default function ServiciosSection({ servicios, programas, enlaces }: Serv
     <section id="servicios" ref={sectionRef} className="section services-section" aria-label="Servicios, programas, enlaces y catálogos">
       <div className="container">
         <div className="section-header animate-on-scroll">
-          <span className="section-eyebrow">Servicios · Programas · Enlaces · Catálogos</span>
+          <span className="section-eyebrow">Servicios Programas Enlaces Catálogos</span>
           <h2>Oferta Educativa Integral</h2>
           <p>Conoce los servicios, programas educativos y enlaces institucionales que la Regional 15 pone a tu disposición.</p>
           <div className="section-divider"></div>

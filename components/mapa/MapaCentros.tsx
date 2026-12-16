@@ -852,15 +852,15 @@ export default function MapaCentros() {
             <>
               {visibles.length.toLocaleString('es-DO')} de {todos.length.toLocaleString('es-DO')} centros en el mapa
               <span className="mapa-conteo-datos">
-                {' · '}
+                {' '}
                 {resumenVisibles.matricula.toLocaleString('es-DO')} estudiantes en el mapa
-                {' · '}
+                {' '}
                 {resumenVisibles.secciones.toLocaleString('es-DO')} secciones
-                {' · '}
+                {' '}
                 {TOTAL_MATRICULA_CENTROS.toLocaleString('es-DO')} total oficial 2026-2027
                 {sinDatosPeriodo > 0 && (
                   <>
-                    {' · '}
+                    {' '}
                     {sinDatosPeriodo} centros sin matrícula 2026-2027
                   </>
                 )}
@@ -903,8 +903,8 @@ export default function MapaCentros() {
                       <span className="mapa-lista-nombre">{c.nombre}</span>
                       <span className="mapa-lista-meta">
                         {c.codigo}
-                        {c.sector ? ` · ${c.sector}` : ''}
-                        {c.matricula != null ? ` · ${c.matricula.toLocaleString('es-DO')} alumnos` : ''}
+                        {c.sector ? ` ${c.sector}` : ''}
+                        {c.matricula != null ? ` ${c.matricula.toLocaleString('es-DO')} alumnos` : ''}
                       </span>
                     </button>
                   </li>
@@ -960,8 +960,8 @@ export default function MapaCentros() {
                   <span className="mapa-cercanos-nombre">{centro.nombre}</span>
                   <span className="mapa-cercanos-meta">
                     {km < 1 ? `${Math.round(km * 1000)} m` : `${km.toFixed(1)} km`}
-                    {centro.nivel ? ` · ${centro.nivel}` : ''}
-                    {centro.sector ? ` · ${centro.sector}` : ''}
+                    {centro.nivel ? ` ${centro.nivel}` : ''}
+                    {centro.sector ? ` ${centro.sector}` : ''}
                   </span>
                 </a>
               </li>
@@ -1048,8 +1048,8 @@ export default function MapaCentros() {
                     <span className="mapa-grupo-nombre">{c.nombre}</span>
                     <span className="mapa-grupo-datos">
                       {c.nivel || 'Sin nivel registrado'}
-                      {c.tanda ? ` · ${c.tanda}` : ''}
-                      {c.matricula != null ? ` · ${c.matricula.toLocaleString('es-DO')} alumnos` : ''}
+                      {c.tanda ? ` ${c.tanda}` : ''}
+                      {c.matricula != null ? ` ${c.matricula.toLocaleString('es-DO')} alumnos` : ''}
                     </span>
                   </button>
                 </li>
@@ -1097,13 +1097,13 @@ export default function MapaCentros() {
             </div>
             {seleccion.sector && <p className="mapa-ficha-sector">Sector {seleccion.sector}</p>}
             {seleccion.direccion && <p className="mapa-ficha-dir">{seleccion.direccion}</p>}
-            {seleccion.distritoNombre && <p className="mapa-ficha-dir">Distrito {seleccion.distrito} · {seleccion.distritoNombre}</p>}
+            {seleccion.distritoNombre && <p className="mapa-ficha-dir">Distrito {seleccion.distrito} {seleccion.distritoNombre}</p>}
             {(seleccion.secciones != null || seleccion.matricula != null) && (
               <p className="mapa-ficha-dir">
                 {seleccion.secciones != null ? `${seleccion.secciones} secciones` : ''}
-                {seleccion.secciones != null && seleccion.matricula != null ? ' · ' : ''}
+                {seleccion.secciones != null && seleccion.matricula != null ? ' ' : ''}
                 {seleccion.matricula != null ? `${seleccion.matricula.toLocaleString('es-DO')} estudiantes` : ''}
-                {seleccion.periodo ? ` · ${seleccion.periodo}` : ''}
+                {seleccion.periodo ? ` ${seleccion.periodo}` : ''}
               </p>
             )}
             {!seleccion.periodo && (

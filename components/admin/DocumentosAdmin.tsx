@@ -122,7 +122,7 @@ export default function DocumentosAdmin({ documents, onUpload, onDelete }: Docum
                   <div className="item-sub" style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '2px' }}>
                     <span style={{ background: '#e0edff', color: '#003876', borderRadius: '6px', padding: '1px 7px', fontSize: '.7rem', fontWeight: 600 }}>{doc.category}</span>
                     <span>{doc.originalName}</span>
-                    {doc.size ? <span>· {fmtSize(doc.size)}</span> : null}
+                    {doc.size ? <span> {fmtSize(doc.size)}</span> : null}
                   </div>
                   {doc.description && <div style={{ fontSize: '.75rem', color: '#64748b', marginTop: '2px' }}>{doc.description}</div>}
                 </div>

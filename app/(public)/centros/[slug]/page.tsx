@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (centro.ubicacion?.sector) partes.push(`Sector ${centro.ubicacion.sector}`)
 
   const titulo = `${centro.nombre} (${centro.codigo}) | Regional 15 MINERD`
-  const descripcion = `${partes.join(' · ')}. Código SIGERD ${centro.codigo}.${
+  const descripcion = `${partes.join(' ')}. Código SIGERD ${centro.codigo}.${
     centro.matricula != null ? ` ${centro.matricula.toLocaleString('es-DO')} estudiantes.` : ''
   }`
 
@@ -121,7 +121,7 @@ export default async function CentroPage({ params }: { params: Promise<{ slug: s
             </Link>
           </nav>
           <span className="section-eyebrow" style={{ color: 'var(--gold)', marginBottom: '10px', display: 'block' }}>
-            CENTRO EDUCATIVO · SIGERD {centro.codigo}
+            CENTRO EDUCATIVO SIGERD {centro.codigo}
           </span>
           <h1
             style={{
@@ -143,7 +143,7 @@ export default async function CentroPage({ params }: { params: Promise<{ slug: s
             {centro.nivel && <span className="org-school-nivel">{centro.nivel}</span>}
             {centro.tanda && <span className="org-school-nivel">Turno {centro.tanda}</span>}
             <span className="org-school-nivel">
-              Distrito {centro.distrito} · {centro.distritoNombre}
+              Distrito {centro.distrito} {centro.distritoNombre}
             </span>
           </div>
         </div>
@@ -159,7 +159,7 @@ export default async function CentroPage({ params }: { params: Promise<{ slug: s
                 <Dato etiqueta="Nivel" valor={centro.nivel} />
                 <Dato etiqueta="Turno (tanda)" valor={centro.tanda} />
                 <Dato etiqueta="Modalidad" valor={centro.tipoResuelto} />
-                <Dato etiqueta="Distrito educativo" valor={`${centro.distrito} · ${centro.distritoNombre}`} />
+                <Dato etiqueta="Distrito educativo" valor={`${centro.distrito} ${centro.distritoNombre}`} />
                 <Dato etiqueta="Sector" valor={centro.ubicacion?.sector} />
                 <Dato etiqueta="Dirección" valor={centro.ubicacion?.direccion} />
                 <Dato etiqueta="Secciones" valor={centro.secciones?.toLocaleString('es-DO')} />

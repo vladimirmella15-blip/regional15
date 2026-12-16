@@ -64,7 +64,7 @@ export default function SalonRequestsAdmin() {
                 <div>
                   <h4 style={{ margin: 0, fontSize: '1rem', color: 'var(--blue-dark)' }}>{r.titulo_actividad}</h4>
                   <p style={{ margin: '4px 0 0', fontSize: '0.8rem', color: '#6b7280' }}>
-                    {r.solicitante_nombre} · {r.solicitante_email}{r.solicitante_telefono ? ` · ${r.solicitante_telefono}` : ''}
+                    {r.solicitante_nombre} {r.solicitante_email}{r.solicitante_telefono ? ` ${r.solicitante_telefono}` : ''}
                   </p>
                 </div>
                 <span style={{

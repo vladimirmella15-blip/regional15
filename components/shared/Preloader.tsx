@@ -27,7 +27,7 @@ export default function Preloader() {
         <div className="preloader-bar">
           <div className="preloader-bar-fill" />
         </div>
-        <p className="preloader-text">Regional 15 · MINERD</p>
+        <p className="preloader-text">Regional 15 MINERD</p>
       </div>
     </div>
   )

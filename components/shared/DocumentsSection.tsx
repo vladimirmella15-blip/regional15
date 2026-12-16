@@ -85,7 +85,7 @@ export default function DocumentsSection() {
                   <div className="transp-doc-info">
                     <div className="transp-doc-title">{doc.title}</div>
                     <div className="transp-doc-meta">
-                      {doc.description ? doc.description + ' · ' : ''}
+                      {doc.description ? doc.description + ' ' : ''}
                       <span style={{ background: fc.bg, color: fc.color, borderRadius: '4px', padding: '1px 6px', fontSize: '.68rem', fontWeight: 700 }}>{fc.label}</span>
                       {doc.size ? <span style={{ marginLeft: '6px' }}>{fmtSize(doc.size)}</span> : null}
                     </div>

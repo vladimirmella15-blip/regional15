@@ -150,7 +150,7 @@ Detalles del proceso:
 |Nuevos 2025-2026 **ya añadidos** | 2 |
 | **Total ausente del sitio** | **~39** |
 
-Distribución del faltante: 15-01 (1) · 15-02 (6) · 15-03 (4) · 15-04 (4) · 15-05 (8) · 15-06 (2) · nuevos (2)
+Distribución del faltante: 15-01 (1) 15-02 (6) 15-03 (4) 15-04 (4) 15-05 (8) 15-06 (2) nuevos (2)
 
 ---
 

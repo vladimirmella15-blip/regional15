@@ -65,7 +65,7 @@ export default function TickerAdmin({ items, onSave, onDelete }: TickerAdminProp
                   {item.mensaje.substring(0, 90)}{item.mensaje.length > 90 ? '…' : ''}
                 </div>
                 <div className="item-sub">
-                  Orden: {item.orden} · {item.activo ? 'Activo' : 'Inactivo'}
+                  Orden: {item.orden} {item.activo ? 'Activo' : 'Inactivo'}
                 </div>
               </div>
               <div className="item-actions">

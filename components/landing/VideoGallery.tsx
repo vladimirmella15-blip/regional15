@@ -49,7 +49,7 @@ export default function VideoGallery() {
           <h2>Momentos en Video de la Regional 15</h2>
           <p>
             Los videos más recientes aparecen primero. {videosList.length} videos disponibles
-            {fechaUltima ? ` · última actualización: ${fechaUltima}` : ''}.
+            {fechaUltima ? ` última actualización: ${fechaUltima}` : ''}.
           </p>
           <div className="section-divider"></div>
         </div>

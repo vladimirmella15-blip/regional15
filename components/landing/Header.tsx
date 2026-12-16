@@ -174,7 +174,7 @@ export default function Header({
             />
             <div className="logo-divider-v2" />
             <div className="logo-text-v2">
-              <span className="logo-tag-v2">MINERD · República Dominicana</span>
+              <span className="logo-tag-v2">MINERD República Dominicana</span>
               <span className="logo-name-v2">Regional 15</span>
             </div>
           </a>

@@ -83,14 +83,14 @@ export default function OrganigramaRegional15() {
       {/* ── Header ── */}
       <div style={{ textAlign: "center", marginBottom: 20 }}>
         <div style={{ fontSize: 11, color: "#555", letterSpacing: 1, textTransform: "uppercase" }}>
-          Gobierno de la República Dominicana · Ministerio de Educación
+          Gobierno de la República Dominicana Ministerio de Educación
         </div>
         <div style={{
           display: "inline-block", background: C.dir.bg, color: C.dir.text,
           borderRadius: 8, padding: "6px 28px", fontSize: 13, fontWeight: 700,
           marginTop: 6, letterSpacing: 0.5,
         }}>
-          EDUCACIÓN · Regional 15
+          EDUCACIÓN Regional 15
         </div>
       </div>
 

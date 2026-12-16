@@ -82,7 +82,7 @@ export async function POST(request: Request) {
               <p>Uno de nuestros representantes te responderá a la brevedad posible.</p>
               <hr style="border:none;border-top:1px solid #e0e0e0;margin:24px 0">
               <p style="font-size:.8rem;color:#666">
-                Regional de Educación 15 · C. Arzobispo Portes, Santo Domingo 10208 · Tel. 809-686-3598
+                Regional de Educación 15 C. Arzobispo Portes, Santo Domingo 10208 Tel. 809-686-3598
               </p>
             </div>
           </div>

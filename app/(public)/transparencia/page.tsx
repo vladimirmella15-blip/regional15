@@ -82,7 +82,7 @@ function DocumentsSection() {
                   <div className="transp-doc-info">
                     <div className="transp-doc-title">{doc.title}</div>
                     <div className="transp-doc-meta">
-                      {doc.description ? doc.description + ' · ' : ''}
+                      {doc.description ? doc.description + ' ' : ''}
                       <span style={{ background: fc.bg, color: fc.color, borderRadius: '4px', padding: '1px 6px', fontSize: '.68rem', fontWeight: 700 }}>{fc.label}</span>
                       {doc.size ? <span style={{ marginLeft: '6px' }}>{fmtSize(doc.size)}</span> : null}
                     </div>
@@ -575,7 +575,7 @@ export default function TransparenciaPage() {
       {/* FOOTER */}
       <footer style={{ background: '#0a1628', color: 'rgba(255,255,255,0.5)', padding: '28px 24px', textAlign: 'center', fontSize: '0.8rem' }}>
         <p style={{ marginBottom: 4 }}>© 2026 Regional de Educación 15 – Ministerio de Educación RD</p>
-        <p>Transparencia y acceso a la información pública · Ley 200-04</p>
+        <p>Transparencia y acceso a la información pública Ley 200-04</p>
       </footer>
 
       {/* MODAL JUNTA REGIONAL */}

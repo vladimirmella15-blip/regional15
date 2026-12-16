@@ -144,7 +144,7 @@ export default function ContactForm() {
                 </div>
                 <div>
                   <strong>Teléfonos</strong>
-                  <span><a href="tel:8096863598" style={{ color: 'inherit' }}>809-686-3598</a> · <a href="tel:8096869004" style={{ color: 'inherit' }}>809-686-9004</a></span>
+                  <span><a href="tel:8096863598" style={{ color: 'inherit' }}>809-686-3598</a> <a href="tel:8096869004" style={{ color: 'inherit' }}>809-686-9004</a></span>
                 </div>
               </div>
               <div className="info-item">
@@ -171,7 +171,7 @@ export default function ContactForm() {
                 </div>
                 <div>
                   <strong>Instagram Oficial</strong>
-                  <a href="https://www.instagram.com/regional_15minerd/" target="_blank" rel="noopener noreferrer">@regional_15minerd · 9,429 seguidores</a>
+                  <a href="https://www.instagram.com/regional_15minerd/" target="_blank" rel="noopener noreferrer">@regional_15minerd 9,429 seguidores</a>
                 </div>
               </div>
               <div className="info-item">
@@ -189,7 +189,7 @@ export default function ContactForm() {
                 </div>
                 <div>
                   <strong>6 Distritos Educativos</strong>
-                  <span>15-01 Los Alcarrizos · 15-02 Sto. Dgo. Centro · 15-03 Sur-Central · 15-04 Noroeste · 15-05 Herrera · 15-06 Pedro Brand</span>
+                  <span>15-01 Los Alcarrizos 15-02 Sto. Dgo. Centro 15-03 Sur-Central 15-04 Noroeste 15-05 Herrera 15-06 Pedro Brand</span>
                 </div>
               </div>
             </div>

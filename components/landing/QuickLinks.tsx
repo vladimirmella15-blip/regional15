@@ -265,7 +265,7 @@ export default function QuickLinks() {
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
                       <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
                     </svg>
-                    Regional 15 · MINERD
+                    Regional 15 MINERD
                   </div>
                   <div className="platform-cta">
                     Ingresar a SER15
@@ -278,7 +278,7 @@ export default function QuickLinks() {
             </div>
 
             <p style={{ margin: '16px 0 0', fontSize: '0.75rem', color: '#999', textAlign: 'center' }}>
-              Plataformas institucionales de la Regional 15 del MINERD · Santo Domingo, República Dominicana
+              Plataformas institucionales de la Regional 15 del MINERD Santo Domingo, República Dominicana
             </p>
           </div>
         </div>

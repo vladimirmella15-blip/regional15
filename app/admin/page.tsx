@@ -422,7 +422,7 @@ export default function AdminPage() {
           </p>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontSize: '12px', color: '#9ca3af', paddingTop: '16px', borderTop: '1px solid #f3f4f6' }}>
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" style={{ color: '#22c55e' }}><rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
-            Conexión segura · Acceso restringido
+            Conexión segura Acceso restringido
           </div>
           <a href="/" style={{ display: 'inline-block', marginTop: '16px', fontSize: '0.8rem', color: 'var(--text-light)', textDecoration: 'none' }}>← Volver al sitio principal</a>
         </div>
@@ -455,7 +455,7 @@ export default function AdminPage() {
             renderItem={(item: any, i: number) => {
               switch (activeTab) {
                 case 'noticias':
-                  return <><div className="item-title">{item.titulo}</div><div className="item-sub">{item.categoria ?? ''} · {item.fecha ?? ''}</div></>
+                  return <><div className="item-title">{item.titulo}</div><div className="item-sub">{item.categoria ?? ''} {item.fecha ?? ''}</div></>
                 case 'servicios':
                   return <><div className="item-title">{item.titulo}</div><div className="item-sub">{(item.descripcion ?? '').substring(0, 80)}…</div></>
                 case 'enlaces':
@@ -466,7 +466,7 @@ export default function AdminPage() {
                 case 'eventos':
                   return <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <div style={{ background: '#f1f5f9', borderRadius: '4px', padding: '4px', color: '#1e293b', display: 'inline-flex' }}>{getTabIcon('eventos', 20)}</div>
-                    <div><div className="item-title">{item.titulo ?? ''}</div><div className="item-sub">{item.tipo ?? ''} · {item.fecha ?? ''}</div></div>
+                    <div><div className="item-title">{item.titulo ?? ''}</div><div className="item-sub">{item.tipo ?? ''} {item.fecha ?? ''}</div></div>
                   </div>
                 case 'programas':
                   return <><div className="item-title">{item.titulo}</div><div className="item-sub">{(item.descripcion ?? '').substring(0, 80)}…</div></>
@@ -480,7 +480,7 @@ export default function AdminPage() {
                   const repTxt = item.repeticion === 'semanal' ? ' 🔁 Semanal' : item.repeticion === 'mensual' ? ' 🔁 Mensual' : ''
                   return <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <div style={{ width: '12px', height: '12px', borderRadius: '50%', background: item.color || '#003876', flexShrink: 0 }} />
-                    <div><div className="item-title">{item.titulo ?? ''}</div><div className="item-sub">{item.fecha_inicio ?? ''}{item.hora ? ` · ${item.hora}` : ''}{repTxt}</div></div>
+                    <div><div className="item-title">{item.titulo ?? ''}</div><div className="item-sub">{item.fecha_inicio ?? ''}{item.hora ? ` ${item.hora}` : ''}{repTxt}</div></div>
                   </div>
                 case 'campanas':
                   return <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>

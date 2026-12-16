@@ -24,7 +24,7 @@ esa dirección ya se puede colocar el punto.
 
 | Motivo | Centros | Qué pasó |
 |---|---:|---|
-| Tienen fila en el padrón 2024‑2025, pero **sin coordenadas** | 49 | El campo viene vacío o `NULL`. Ej. `05950` lat="," · `14709` lat="NULL" · `19048` lat="" |
+| Tienen fila en el padrón 2024‑2025, pero **sin coordenadas** | 49 | El campo viene vacío o `NULL`. Ej. `05950` lat="," `14709` lat="NULL" `19048` lat="" |
 | **No aparecen** en ningún padrón (ni 2022‑23, ni 2023‑24, ni 2024‑25) | 11 | Escuelas abiertas después de la publicación, o privadas que el MINERD no registra |
 
 ### Lo que ya se intentó y no funcionó

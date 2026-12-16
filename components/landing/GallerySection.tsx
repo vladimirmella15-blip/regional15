@@ -84,7 +84,7 @@ export default function GallerySection({ gallery, handleGalleryClick }: GalleryS
             Galería
           </span>
           <h2>Momentos de la Comunidad Educativa</h2>
-          <p>Las fotos más recientes aparecen primero. {ordenada.length} imágenes disponibles{ultimaFecha ? ` · última actualización: ${ultimaFecha}` : ''}.</p>
+          <p>Las fotos más recientes aparecen primero. {ordenada.length} imágenes disponibles{ultimaFecha ? ` última actualización: ${ultimaFecha}` : ''}.</p>
           <div className="section-divider" />
         </div>
 

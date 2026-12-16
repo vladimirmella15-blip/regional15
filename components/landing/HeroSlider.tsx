@@ -191,7 +191,7 @@ export default function HeroSlider({ stats, noticias, galeria }: HeroSliderProps
           src: normalizarSrc(src),
           title: item.titulo || item.caption || 'Lo más reciente de la Regional 15',
           text: fecha
-            ? `Lo más reciente de la Regional 15 · ${fecha}`
+            ? `Lo más reciente de la Regional 15 ${fecha}`
             : 'Lo más reciente de la Regional 15.',
           fecha: item.fecha || item.created_at,
         }
@@ -312,7 +312,7 @@ export default function HeroSlider({ stats, noticias, galeria }: HeroSliderProps
         <div className="hero-art-main">
           <ChristmasTree />
           <div className={`hero-art-headings${interacted ? ' interacted' : ''}${expanded ? ' expanded' : ''}`}>
-            <p className="hero-art-byline">Portal Oficial · Regional 15 de Educación MINERD</p>
+            <p className="hero-art-byline">Portal Oficial Regional 15 de Educación MINERD</p>
 
             <div className="hero-art-heading">
               <LetterReveal as="h2" className="hero-art-h-s" text="Bienvenidos" delay={150} />

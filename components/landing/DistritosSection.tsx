@@ -449,7 +449,7 @@ function SchoolList({ centros = [], distrito }: { centros?: CentroEducativo[]; d
                       <span className={`org-school-tipo org-school-tipo-${tipo === 'Público' ? 'pub' : tipo === 'Privado' ? 'priv' : 'semi'}`}>{tipo}</span>
                     </div>
                     <span className="org-school-meta">
-                      {c.secciones != null ? `${c.secciones} secciones · ` : ''}
+                      {c.secciones != null ? `${c.secciones} secciones ` : ''}
                       {c.matricula != null ? `${c.matricula.toLocaleString('es-DO')} estudiantes` : 'SIGERD'}
                     </span>
                     <span className="org-school-footer">

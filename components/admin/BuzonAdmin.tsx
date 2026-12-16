@@ -86,7 +86,7 @@ export default function BuzonAdmin() {
                     <span style={{ background: cat.bg, color: cat.color, padding: '3px 10px', borderRadius: 12, fontSize: '.72rem', fontWeight: 700, marginRight: 8 }}>{cat.label.toUpperCase()}</span>
                     <strong style={{ fontSize: '.9rem', color: '#003876' }}>{r.nombre || 'Anónimo'}</strong>
                     <div style={{ fontSize: '.78rem', color: '#64748b', marginTop: 4 }}>
-                      {r.email ? `${r.email} · ` : ''}{r.distrito ? `${r.distrito} · ` : ''}{r.departamento || 'General'} · {r.created_at ? new Date(r.created_at).toLocaleString('es-DO') : ''}
+                      {r.email ? `${r.email} ` : ''}{r.distrito ? `${r.distrito} ` : ''}{r.departamento || 'General'} {r.created_at ? new Date(r.created_at).toLocaleString('es-DO') : ''}
                     </div>
                   </div>
                   <span style={{ background: est.bg, color: est.color, padding: '4px 12px', borderRadius: 12, fontSize: '0.72rem', fontWeight: 700, whiteSpace: 'nowrap' }}>{est.label.toUpperCase()}</span>

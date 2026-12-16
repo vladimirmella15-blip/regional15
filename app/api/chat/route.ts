@@ -42,7 +42,7 @@ const CONTEXTO_FIJO = `Eres un asistente virtual de la Regional 15 de Educación
 
 INFORMACIÓN DE LA REGIONAL 15:
 - Dirección: Calle Arzobispo Portes, Santo Domingo 10208, R.D.
-- Teléfonos: 809-686-3598 · 809-686-9004
+- Teléfonos: 809-686-3598 809-686-9004
 - Correo: contacto@regional15.edu.do
 - Horario: Lunes a Viernes 8:00 a.m. – 4:00 p.m. (horario extendido hasta 6:00 p.m.)
 - Director: Lic. Eddy Chávez Placencio, M.A.

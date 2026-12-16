@@ -40,7 +40,7 @@ export default function Footer() {
                 <div className="footer-v2-logo">
                   <Image src="/assets/img/Regional155.jpg" alt="Regional 15" width={44} height={44} />
                   <div>
-                    <div className="footer-v2-minerd-label">Ministerio de Educación · RD</div>
+                    <div className="footer-v2-minerd-label">Ministerio de Educación RD</div>
                     <div className="footer-v2-name">Regional 15</div>
                   </div>
                 </div>

@@ -220,7 +220,7 @@ export default function BuscarCentroSection({ hideHeader = false }: { hideHeader
           >
             <option value="todos">Todos los distritos</option>
             {distritos.map(([cod, nom]) => (
-              <option key={cod} value={cod}>{cod} · {nom}</option>
+              <option key={cod} value={cod}>{cod} {nom}</option>
             ))}
           </select>
           <select
@@ -262,11 +262,11 @@ export default function BuscarCentroSection({ hideHeader = false }: { hideHeader
         <div className="buscar-centro-resumen" role="status">
           <p className="buscar-centro-count">
             {filtrados.length.toLocaleString('es-DO')} centros {q && `para «${query}»`}
-            {distrito !== 'todos' && ` · ${distritos.find(([c]) => c === distrito)?.[1]}`}
+            {distrito !== 'todos' && ` ${distritos.find(([c]) => c === distrito)?.[1]}`}
           </p>
           <p className="buscar-centro-totales">
             <strong>{totalMatricula.toLocaleString('es-DO')}</strong> estudiantes
-            {' · '}
+            {' '}
             <strong>{totalSecciones.toLocaleString('es-DO')}</strong> secciones
             <span className="buscar-centro-periodo">{PERIODO_MATRICULA_CENTROS}</span>
             {sinDatos > 0 && (
@@ -307,15 +307,15 @@ export default function BuscarCentroSection({ hideHeader = false }: { hideHeader
                     </div>
                     <h3>{c.nombre}</h3>
                     <p className="buscar-centro-meta">
-                      {c.secciones != null ? `${c.secciones} secciones · ` : ''}
+                      {c.secciones != null ? `${c.secciones} secciones ` : ''}
                       {c.matricula != null
-                        ? `${c.matricula.toLocaleString('es-DO')} estudiantes${c.periodo ? ` · ${c.periodo}` : ''}`
+                        ? `${c.matricula.toLocaleString('es-DO')} estudiantes${c.periodo ? ` ${c.periodo}` : ''}`
                         : `Sin matrícula ${PERIODO_MATRICULA_CENTROS}`}
                     </p>
                     {c.distrito && (
                       <span className="buscar-centro-distrito">
                         <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.5"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/></svg>
-                        Distrito {c.distritoCodigo} · {c.distrito}
+                        Distrito {c.distritoCodigo} {c.distrito}
                       </span>
                     )}
                     {sector && (
