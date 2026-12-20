@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { buscarCentro, buscarCentros, centrosCercanos, estadisticas, resumenParaPrompt } from '@/lib/centros-index'
+import { responderLocal } from '@/lib/chat-local'
 
 const API_KEY = process.env.AI_API_KEY
 const API_URL = process.env.AI_API_URL || 'https://api.groq.com/openai/v1/chat/completions'
@@ -210,26 +211,42 @@ function ejecutar(nombre: string, args: Args) {
 type Mensaje = { role: string; content: string | null; tool_calls?: unknown[]; tool_call_id?: string; name?: string }
 
 export async function POST(req: NextRequest) {
+  let question = ''
+
   try {
-    const { question } = await req.json()
+    const body = await req.json()
+    question = typeof body?.question === 'string' ? body.question.trim() : ''
+  } catch {
+    return NextResponse.json({ answer: 'Por favor escribe una pregunta válida.' })
+  }
 
-    if (!question || typeof question !== 'string') {
-      return NextResponse.json({ answer: 'Por favor escribe una pregunta válida.' })
+  if (!question) {
+    return NextResponse.json({ answer: 'Por favor escribe una pregunta válida.' })
+  }
+
+  if (excedeLimite(ipDe(req))) {
+    return NextResponse.json({
+      answer:
+        'Has hecho demasiadas preguntas seguidas. Espera un minuto y vuelve a intentarlo, o llámanos al 809-686-3598.',
+    })
+  }
+
+  const respuestaLocal = () => {
+    try {
+      return responderLocal(question)
+    } catch (err) {
+      console.error('Chat local fallback error:', err)
+      return 'No pude consultar la información en este momento. Intenta de nuevo o llámanos al 809-686-3598.'
     }
+  }
 
-    if (excedeLimite(ipDe(req))) {
-      return NextResponse.json({
-        answer:
-          'Has hecho demasiadas preguntas seguidas. Espera un minuto y vuelve a intentarlo, o llámanos al 809-686-3598.',
-      })
-    }
+  // Sin clave de IA el asistente responde igual con el indice de centros, las
+  // preguntas frecuentes y el contenido publicado del sitio.
+  if (!API_KEY) {
+    return NextResponse.json({ answer: respuestaLocal() })
+  }
 
-    if (!API_KEY) {
-      return NextResponse.json({
-        answer: 'Lo siento, el asistente no está configurado con una clave de API. Contacta al administrador para habilitar esta función.',
-      })
-    }
-
+  try {
     const mensajes: Mensaje[] = [
       { role: 'system', content: construirSystemPrompt() },
       { role: 'user', content: question },
@@ -266,12 +283,12 @@ export async function POST(req: NextRequest) {
     }
 
     if (!respuesta?.answer) {
-      return NextResponse.json({ answer: 'Lo siento, no pude generar una respuesta en este momento.' })
+      return NextResponse.json({ answer: respuestaLocal() })
     }
     return NextResponse.json({ answer: respuesta.answer })
   } catch (err) {
     console.error('Chat API error:', err)
-    return NextResponse.json({ answer: 'Lo siento, ocurrió un error inesperado. Intenta de nuevo.' })
+    return NextResponse.json({ answer: respuestaLocal() })
   }
 }
 

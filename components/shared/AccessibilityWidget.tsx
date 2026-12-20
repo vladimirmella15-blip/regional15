@@ -293,14 +293,13 @@ export default function AccessibilityWidget() {
         onClick={() => setOpen(o => !o)}
         aria-label={open ? 'Cerrar opciones de accesibilidad' : 'Abrir opciones de accesibilidad'}
         aria-expanded={open}
+        title="Opciones de accesibilidad"
       >
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <circle cx="12" cy="5.2" r="1.9" />
-          <path d="M12 9.4v5.4" />
-          <path d="M12.2 10.6 5.8 7.4" />
-          <path d="M11.8 10.6l6.4-3.2" />
-          <path d="M12 14.8l-4.3 5" />
-          <path d="M12 14.8l4.3 5" />
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <circle cx="12" cy="4.6" r="2.1" fill="currentColor" stroke="none" />
+          <path d="M4.6 8.4c2.4-.6 4.9-.9 7.4-.9s5 .3 7.4.9" />
+          <path d="M12 8.1v5.1" />
+          <path d="M8.6 20.2l3.4-6.9 3.4 6.9" />
         </svg>
       </button>
 
@@ -396,16 +395,22 @@ export default function AccessibilityWidget() {
           border-bottom: 2px solid rgba(0,0,0,0.45);
         }
         .accw-float {
-          position: fixed; left: 28px; bottom: 98px; z-index: 950;
-          width: 56px; height: 56px; border: none; border-radius: 50%;
-          cursor: pointer; background: #003876; color: #fff;
-          display: flex; align-items: center; justify-content: center;
-          box-shadow: 0 4px 16px rgba(0,56,118,0.35);
-          transition: transform .2s ease, box-shadow .2s ease;
+          position: fixed; left: 25px; bottom: 100px; z-index: 950;
+          width: 60px; height: 60px; border: 2px solid rgba(255,255,255,0.92);
+          border-radius: 50%; cursor: pointer;
+          background: linear-gradient(135deg, #003876 0%, #005baa 100%);
+          color: #fff; display: flex; align-items: center; justify-content: center;
+          box-shadow: 0 0 0 4px rgba(0,56,118,0.12), 0 8px 22px rgba(0,56,118,0.38);
+          transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
         }
-        .accw-float:hover { transform: scale(1.08); box-shadow: 0 6px 22px rgba(0,56,118,0.45); }
-        .accw-float:focus-visible { outline: 3px solid #f0a500; outline-offset: 2px; }
-        .accw-float svg { width: 28px; height: 28px; }
+        .accw-float:hover {
+          transform: translateY(-2px) scale(1.04);
+          box-shadow: 0 0 0 4px rgba(0,56,118,0.16), 0 12px 28px rgba(0,56,118,0.46);
+          filter: brightness(1.08);
+        }
+        .accw-float:active { transform: translateY(0) scale(0.98); }
+        .accw-float:focus-visible { outline: 3px solid #f0a500; outline-offset: 3px; }
+        .accw-float svg { width: 32px; height: 32px; display: block; }
         .accw-panel {
           position: fixed; left: 20px; bottom: 168px; z-index: 951;
           width: min(340px, calc(100vw - 24px)); max-height: min(72vh, 540px);
@@ -475,9 +480,9 @@ export default function AccessibilityWidget() {
         .accw-reset:hover { background: #fbe8e9; }
         @keyframes accwIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
         @media (max-width: 768px) {
-          .accw-float { left: 20px; bottom: 74px; width: 48px; height: 48px; }
-          .accw-float svg { width: 24px; height: 24px; }
-          .accw-panel { left: 12px; bottom: 134px; width: min(340px, calc(100vw - 24px)); }
+          .accw-float { left: 17px; bottom: 78px; width: 54px; height: 54px; }
+          .accw-float svg { width: 28px; height: 28px; }
+          .accw-panel { left: 12px; bottom: 140px; width: min(340px, calc(100vw - 24px)); }
         }
       `}</style>
     </>
