@@ -120,6 +120,32 @@ const COLOR_TIPO_CLARO: Record<string, string> = {
 }
 const COLOR_POR_DEFECTO = '#0C2D6B'
 
+// Un color por distrito educativo para leer el mapa de un vistazo.
+const DISTRITOS_MAPA = [
+  { codigo: '15-01', nombre: 'Los Alcarrizos', color: '#2563eb', colorClaro: '#93c5fd' },
+  { codigo: '15-02', nombre: 'Sto. Dgo. Centro', color: '#16a34a', colorClaro: '#86efac' },
+  { codigo: '15-03', nombre: 'Sur-Central', color: '#f59e0b', colorClaro: '#fcd34d' },
+  { codigo: '15-04', nombre: 'Noroeste', color: '#9333ea', colorClaro: '#d8b4fe' },
+  { codigo: '15-05', nombre: 'Herrera', color: '#dc2626', colorClaro: '#fca5a5' },
+  { codigo: '15-06', nombre: 'Pedro Brand', color: '#0891b2', colorClaro: '#67e8f9' },
+] as const
+
+const EXPRESION_COLOR_DISTRITO = [
+  'match',
+  ['get', 'distrito'],
+  ...DISTRITOS_MAPA.flatMap(d => [d.codigo, d.color]),
+  COLOR_POR_DEFECTO,
+]
+
+const EXPRESION_COLOR_TIPO = [
+  'match',
+  ['get', 'tipo'],
+  'Público', COLOR_TIPO['Público'],
+  'Privado', COLOR_TIPO['Privado'],
+  'Semioficial', COLOR_TIPO['Semioficial'],
+  COLOR_POR_DEFECTO,
+]
+
 const normalizar = (s: string) =>
   s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().trim()
 
@@ -146,6 +172,7 @@ export default function MapaCentros() {
   const [seleccion, setSeleccion] = useState<PropsCentro | null>(null)
   const [grupo, setGrupo] = useState<PropsCentro[] | null>(null)
   const [listo, setListo] = useState(false)
+  const [modoColor, setModoColor] = useState<'distrito' | 'tipo'>('distrito')
 
   // --- Comparador ---
   // Los centros elegidos viven en localStorage porque el comparador esta en otra
@@ -481,56 +508,21 @@ export default function MapaCentros() {
     instancia.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: 'Regional 15 MINERD' }))
 
     instancia.on('load', () => {
+      // Sin agrupamiento: cada centro se dibuja individualmente con el color de
+      // su distrito, incluso en la vista general del mapa.
       instancia.addSource('centros', {
         type: 'geojson',
         data: { type: 'FeatureCollection', features: inicial },
-        cluster: true,
-        clusterMaxZoom: 14,
-        clusterRadius: 48,
-      })
-
-      // Círculos de agrupamiento: el tamaño crece con la cantidad.
-      instancia.addLayer({
-        id: 'clusters',
-        type: 'circle',
-        source: 'centros',
-        filter: ['has', 'point_count'],
-        paint: {
-          'circle-color': ['step', ['get', 'point_count'], COLOR_POR_DEFECTO, 25, '#1A4A8A', 100, '#12377a'],
-          'circle-radius': ['step', ['get', 'point_count'], 16, 25, 22, 100, 30],
-          'circle-stroke-width': 2,
-          'circle-stroke-color': '#ffffff',
-        },
-      })
-
-      instancia.addLayer({
-        id: 'cluster-count',
-        type: 'symbol',
-        source: 'centros',
-        filter: ['has', 'point_count'],
-        layout: {
-          'text-field': ['get', 'point_count_abbreviated'],
-          'text-size': 12,
-        },
-        paint: { 'text-color': '#ffffff' },
       })
 
       instancia.addLayer({
         id: 'puntos',
         type: 'circle',
         source: 'centros',
-        filter: ['!', ['has', 'point_count']],
         paint: {
-          'circle-color': [
-            'match',
-            ['get', 'tipo'],
-            'Público', COLOR_TIPO['Público'],
-            'Privado', COLOR_TIPO['Privado'],
-            'Semioficial', COLOR_TIPO['Semioficial'],
-            COLOR_POR_DEFECTO,
-          ],
-          'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, 5, 16, 9],
-          'circle-stroke-width': 1.5,
+          'circle-color': EXPRESION_COLOR_DISTRITO as any,
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 3.2, 12, 4.8, 16, 8.5],
+          'circle-stroke-width': 1.3,
           'circle-stroke-color': '#ffffff',
         },
       })
@@ -543,7 +535,6 @@ export default function MapaCentros() {
         id: 'etiquetas',
         type: 'symbol',
         source: 'centros',
-        filter: ['!', ['has', 'point_count']],
         minzoom: 12.5,
         layout: {
           'text-field': ['format', ['get', 'nombre'], {}, '\n', {}, ['coalesce', ['get', 'nivel'], '']],
@@ -560,46 +551,9 @@ export default function MapaCentros() {
         },
       })
 
-      // Clic en un grupo: zoom hasta que se separe.
-    instancia.on('click', 'clusters', (e: MapMouseEvent) => {
-      const features = instancia.queryRenderedFeatures(e.point, { layers: ['clusters'] })
-      const clusterId = features[0]?.properties?.cluster_id
-      if (typeof clusterId !== 'number') return
-      const source = instancia.getSource('centros') as GeoJSONSource
-
-      // Un círculo puede reunir dos cosas muy distintas: centros que están cerca
-      // unos de otros, o varios centros que comparten EXACTAMENTE la misma
-      // coordenada porque son el mismo edificio con distinto turno o nivel. En el
-      // segundo caso acercar el mapa no los separa nunca, así que en vez de
-      // hacer zoom se abre la lista de los que hay ahí.
-      void source
-        .getClusterLeaves(clusterId, Infinity, 0)
-        .then(hojas => {
-          const porPunto = new Map<string, PropsCentro[]>()
-          for (const h of hojas) {
-            const [lng, lat] = (h.geometry as { coordinates: number[] }).coordinates
-            const clave = `${lng},${lat}`
-            const lista = porPunto.get(clave)
-            if (lista) lista.push(h.properties as unknown as PropsCentro)
-            else porPunto.set(clave, [h.properties as unknown as PropsCentro])
-          }
-          const mayor = [...porPunto.values()].sort((a, b) => b.length - a.length)[0]
-          if (porPunto.size === 1 && mayor.length > 1) {
-            setSeleccion(null)
-            setGrupo(mayor)
-            return
-          }
-          return source.getClusterExpansionZoom(clusterId).then(zoom => {
-            const [lng, lat] = (features[0].geometry as { coordinates: number[] }).coordinates
-            instancia.easeTo({ center: [lng, lat], zoom })
-          })
-        })
-        .catch(() => undefined)
-    })
-
-    // Clic en un centro suelto. Antes se tomaba solo el primero de los pixeles,
-    // así que cuando coincidían varios en la misma coordenada los demás quedaban
-    // ocultos detrás.
+      // Clic en un centro. Cuando varios coinciden en la misma coordenada
+      // (el mismo edificio con distintos turnos o niveles) se abre la lista
+      // para no ocultar los demás.
     instancia.on('click', 'puntos', (e: MapMouseEvent) => {
       const encima = instancia.queryRenderedFeatures(e.point, { layers: ['puntos'] })
       if (!encima.length || !encima[0].properties) return
@@ -612,14 +566,12 @@ export default function MapaCentros() {
       setSeleccion(encima[0].properties as unknown as PropsCentro)
     })
 
-      for (const capa of ['clusters', 'puntos']) {
-        instancia.on('mouseenter', capa, () => {
-          instancia.getCanvas().style.cursor = 'pointer'
-        })
-        instancia.on('mouseleave', capa, () => {
-          instancia.getCanvas().style.cursor = ''
-        })
-      }
+      instancia.on('mouseenter', 'puntos', () => {
+        instancia.getCanvas().style.cursor = 'pointer'
+      })
+      instancia.on('mouseleave', 'puntos', () => {
+        instancia.getCanvas().style.cursor = ''
+      })
 
       setListo(true)
     })
@@ -636,6 +588,14 @@ export default function MapaCentros() {
     // Solo al montar: los filtros se aplican con setData, no reconstruyendo el mapa.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [todos])
+
+  // --- Cambiar el color de los puntos entre distrito y tipo de centro ---
+  useEffect(() => {
+    if (!listo || !mapa.current) return
+    if (!mapa.current.getLayer('puntos')) return
+    const expresion = modoColor === 'distrito' ? EXPRESION_COLOR_DISTRITO : EXPRESION_COLOR_TIPO
+    mapa.current.setPaintProperty('puntos', 'circle-color', expresion as any)
+  }, [modoColor, listo])
 
   // --- Reflejar los filtros en el mapa ---
   useEffect(() => {
@@ -735,6 +695,15 @@ export default function MapaCentros() {
     return c
   }, [visibles])
 
+  const conteoPorDistrito = useMemo(() => {
+    const c: Record<string, number> = {}
+    for (const v of visibles) {
+      const d = v.properties.distrito || '—'
+      c[d] = (c[d] || 0) + 1
+    }
+    return c
+  }, [visibles])
+
   return (
     <div className="mapa-centros">
       {/* ── Controles ── */}
@@ -810,6 +779,26 @@ export default function MapaCentros() {
               <option key={b} value={b}>{b}</option>
             ))}
           </select>
+        </div>
+
+        <div className="mapa-color-modo" role="group" aria-label="Colorear los puntos del mapa">
+          <span>Colorear puntos por:</span>
+          <button
+            type="button"
+            className={modoColor === 'distrito' ? 'activo' : ''}
+            aria-pressed={modoColor === 'distrito'}
+            onClick={() => setModoColor('distrito')}
+          >
+            Distrito
+          </button>
+          <button
+            type="button"
+            className={modoColor === 'tipo' ? 'activo' : ''}
+            aria-pressed={modoColor === 'tipo'}
+            onClick={() => setModoColor('tipo')}
+          >
+            Tipo de centro
+          </button>
         </div>
 
         <div className="mapa-filtros-extra">
@@ -1007,18 +996,24 @@ export default function MapaCentros() {
 
         {/* ── Leyenda ── */}
         <div className="mapa-leyenda">
-          <strong>Leyenda</strong>
-          {(['Público', 'Privado', 'Semioficial'] as const).map(t => (
-            <span key={t} className="mapa-leyenda-fila">
-              <i style={{ background: COLOR_TIPO_CLARO[t], borderColor: COLOR_TIPO[t] }} />
-              {t}
-              {conteoPorTipo[t] != null && <b>{conteoPorTipo[t]}</b>}
-            </span>
-          ))}
-          <span className="mapa-leyenda-fila">
-            <i style={{ background: COLOR_POR_DEFECTO, borderColor: COLOR_POR_DEFECTO }} />
-            Agrupados por cercanía
-          </span>
+          <strong>{modoColor === 'distrito' ? 'Leyenda: distritos' : 'Leyenda: tipo de centro'}</strong>
+          {modoColor === 'distrito'
+            ? DISTRITOS_MAPA.map(d => (
+                <span key={d.codigo} className="mapa-leyenda-fila">
+                  <i style={{ background: d.colorClaro, borderColor: d.color }} />
+                  <span className="mapa-leyenda-texto">
+                    <em>{d.codigo}</em> {d.nombre}
+                  </span>
+                  {conteoPorDistrito[d.codigo] != null && <b>{conteoPorDistrito[d.codigo]}</b>}
+                </span>
+              ))
+            : (['Público', 'Privado', 'Semioficial'] as const).map(t => (
+                <span key={t} className="mapa-leyenda-fila">
+                  <i style={{ background: COLOR_TIPO_CLARO[t], borderColor: COLOR_TIPO[t] }} />
+                  {t}
+                  {conteoPorTipo[t] != null && <b>{conteoPorTipo[t]}</b>}
+                </span>
+              ))}
         </div>
 
         {/* ── Centro con varios planteles en la misma coordenada ── */}

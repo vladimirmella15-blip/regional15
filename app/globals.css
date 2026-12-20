@@ -7525,8 +7525,9 @@ footer {
   top: 12px;
   left: 12px;
   display: grid;
-  gap: 8px;
-  min-width: 164px;
+  gap: 7px;
+  min-width: 190px;
+  max-width: 238px;
   padding: 11px 12px;
   font-size: 0.74rem;
 }
@@ -7548,6 +7549,47 @@ footer {
   margin-left: auto;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
+}
+.mapa-leyenda-fila {
+  line-height: 1.3;
+}
+.mapa-leyenda-texto em {
+  font-style: normal;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.mapa-color-modo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+.mapa-color-modo > span {
+  font-weight: 700;
+}
+.mapa-color-modo button {
+  padding: 5px 12px;
+  border: 1px solid #cbd5d9;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #334155;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.mapa-color-modo button:hover {
+  border-color: #005baa;
+  color: #003876;
+}
+.mapa-color-modo button.activo {
+  background: #003876;
+  border-color: #003876;
+  color: #ffffff;
 }
 .mapa-ficha {
   bottom: 34px;
