@@ -8759,3 +8759,116 @@ footer {
   outline-offset: 4px;
   box-shadow: 0 16px 40px rgba(0, 56, 118, 0.18);
 }
+
+/* ============================================
+   PAGINA DE DETALLE DE NOTICIA (/noticias/[id])
+   ============================================ */
+
+.noticia-detalle {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 44px 24px 72px;
+}
+
+.noticia-detalle-volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 22px;
+  color: var(--blue-dark);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.noticia-detalle-volver:hover {
+  color: var(--red);
+}
+
+.noticia-detalle-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.noticia-detalle-fecha {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.noticia-detalle-cabecera h1 {
+  margin: 0 0 16px;
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(1.7rem, 4vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--blue-dark);
+}
+
+.noticia-detalle-lead {
+  margin: 0 0 20px;
+  color: var(--text-muted);
+  font-size: 1.08rem;
+  line-height: 1.8;
+  font-weight: 500;
+}
+
+.noticia-detalle-acciones {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-bottom: 20px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--gray-light);
+}
+
+.noticia-detalle-autor {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.noticia-detalle-galeria {
+  margin-bottom: 28px;
+}
+
+.noticia-detalle-galeria .gallery-main {
+  aspect-ratio: 16 / 9;
+}
+
+.noticia-detalle-texto p {
+  margin: 0 0 18px;
+  color: var(--text-main);
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+.noticia-detalle-texto p:last-child {
+  margin-bottom: 0;
+}
+
+.noticia-detalle-pie {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--gray-light);
+}
+
+@media (max-width: 600px) {
+  .noticia-detalle {
+    padding: 28px 16px 56px;
+  }
+
+  .noticia-detalle-galeria .gallery-main {
+    aspect-ratio: 4 / 3;
+  }
+}

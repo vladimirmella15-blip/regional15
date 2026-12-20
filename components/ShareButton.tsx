@@ -40,7 +40,10 @@ export default function ShareButton({ title, text, url }: ShareButtonProps) {
   }
 
   return (
-    <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+    <div
+      onClick={(e) => e.stopPropagation()}
+      style={{ display: 'inline-flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}
+    >
       <button
         type="button"
         onClick={handleNativeShare}

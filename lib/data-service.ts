@@ -501,7 +501,7 @@ export async function searchContent(q: string): Promise<SearchResult[]> {
   const { data: noticias } = await supabase.from('noticias').select('id, titulo, descripcion, fecha')
     .or(`titulo.ilike.${term},descripcion.ilike.${term},contenido_completo.ilike.${term}`).limit(10)
   for (const n of noticias || []) {
-    results.push({ id: n.id, tipo: 'Noticia', titulo: n.titulo, descripcion: n.descripcion, url: '#noticias', fecha: n.fecha })
+    results.push({ id: n.id, tipo: 'Noticia', titulo: n.titulo, descripcion: n.descripcion, url: `/noticias/${encodeURIComponent(n.id)}`, fecha: n.fecha })
   }
 
   const { data: eventos } = await supabase.from('eventos').select('id, titulo, descripcion, fecha')

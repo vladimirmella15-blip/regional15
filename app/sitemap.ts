@@ -1,5 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { todosLosCentrosPublicos } from '@/lib/centros-publico'
+import { getContent } from '@/lib/content'
+import { noticiaPath } from '@/lib/noticias'
 import { SITE_URL } from '@/lib/sitio'
 
 // Este archivo reemplaza el sitemap.xml que estaba escrito a mano en /public,
@@ -42,6 +44,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: prioridad,
   }))
 
+  // Cada noticia tiene su propia URL: /noticias/[id]
+  const noticias: MetadataRoute.Sitemap = (getContent().noticias || []).map(n => ({
+    url: `${SITE_URL}${noticiaPath(n.id)}`,
+    priority: 0.7,
+    changeFrequency: 'monthly',
+  }))
+
   // Los 1.489 centros van sin fecha de modificacion: son paginas estables y
   // ponerles la fecha de hoy haria que el sitemap cambiara en cada build sin
   // que nada haya cambiado de verdad.
@@ -51,5 +60,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: 'monthly',
   }))
 
-  return [...institucionales, ...fichas]
+  return [...institucionales, ...noticias, ...fichas]
 }

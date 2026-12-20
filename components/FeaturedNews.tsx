@@ -3,6 +3,7 @@
 import React from 'react'
 import Image from 'next/image'
 import { useTilt } from '@/hooks/useTilt'
+import { noticiaPath } from '@/lib/noticias'
 
 interface NewsItem {
   id: string
@@ -34,7 +35,7 @@ function NewsCard({ item, index }: { item: NewsItem; index: number }) {
     <a
       ref={tiltRef}
       key={item.id}
-      href="/noticias"
+      href={noticiaPath(item.id)}
       className="featured-news-card animate-on-scroll"
       style={{ animationDelay: `${index * 0.12}s` }}
     >

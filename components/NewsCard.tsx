@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import ShareButton from '@/components/ShareButton'
+import { noticiaUrl } from '@/lib/noticias'
 
 interface GalleryImage {
   src: string
@@ -64,7 +65,7 @@ export default function NewsCard({ noticia, onClick }: NewsCardProps) {
           </div>
           <div className="news-card-v3-actions">
             <span className="news-card-v3-link">Leer más</span>
-            <ShareButton title={noticia.titulo} text={noticia.descripcion} />
+            <ShareButton title={noticia.titulo} text={noticia.descripcion} url={noticiaUrl(noticia.id)} />
           </div>
         </div>
       </div>

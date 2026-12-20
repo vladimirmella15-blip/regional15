@@ -4,6 +4,7 @@
 import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import ShareButton from '@/components/ShareButton'
+import { noticiaUrl } from '@/lib/noticias'
 
 interface GalleryImage {
   src: string
@@ -176,7 +177,7 @@ export default function NewsModal({ noticia, isOpen, onClose }: NewsModalProps) 
 
           <div className="modal-footer">
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-              <ShareButton title={noticia.titulo} text={noticia.descripcion} />
+              <ShareButton title={noticia.titulo} text={noticia.descripcion} url={noticiaUrl(noticia.id)} />
               {noticia.enlace && (
                 <a href={noticia.enlace} target="_blank" rel="noopener noreferrer" className="btn btn-primary" style={{ marginLeft: 'auto', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                   {noticia.texto_enlace}
