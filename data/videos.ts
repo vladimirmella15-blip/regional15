@@ -16,6 +16,15 @@ export interface VideoItem {
 
 export const videos: VideoItem[] = [
   {
+    id: 'vid-acuerdo-regional15-zoodom-2026',
+    src: '/assets/videos/acuerdo-regional15-zoodom-2026.mp4',
+    poster: '/assets/videos/posters/acuerdo-regional15-zoodom-2026.jpg',
+    titulo: 'Regional 15 de Educación y ZOODOM firman acuerdo para fortalecer la educación ambiental',
+    descripcion: 'El director regional Eddy Chávez Placencio y el director general del Zoológico Nacional, Nayib Aude, firman el acuerdo de colaboración interinstitucional.',
+    fecha: '2026-12-20',
+    orientacion: 'vertical',
+  },
+  {
     id: 'vid-jornada-limpieza-playas-2026',
     src: '/assets/videos/jornada-limpieza-playas-2026.mp4',
     poster: '/assets/videos/posters/jornada-limpieza-playas-2026.jpg',

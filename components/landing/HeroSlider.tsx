@@ -198,21 +198,39 @@ export default function HeroSlider({ stats, noticias, galeria }: HeroSliderProps
       })
       .filter(Boolean) as SlideData[]
 
+    // Cada noticia aporta todas sus fotos (galería + portada). La portada usa
+    // el titular; las fotos adicionales usan su propio pie de foto.
     const fromNews: SlideData[] = []
     if (noticias) {
       for (const n of noticias) {
-        if (fromNews.length >= SLIDE_LIMIT) break
-        const src = n.imagen || n.galeria?.[0]?.src
-        if (!src) continue
-        fromNews.push({
-          src: normalizarSrc(src),
-          title: n.titulo,
-          text: n.descripcion || '',
+        const fecha = n.fecha || n.created_at
+        const fotos: { src: string; caption?: string }[] = []
+        if (Array.isArray(n.galeria)) {
+          for (const g of n.galeria) {
+            if (g?.src) fotos.push({ src: g.src, caption: g.caption })
+          }
+        }
+        if (n.imagen && !fotos.some(foto => foto.src === n.imagen)) {
+          fotos.unshift({ src: n.imagen, caption: n.titulo })
+        }
+        fotos.forEach((foto, idx) => {
+          fromNews.push({
+            src: normalizarSrc(foto.src),
+            title: idx === 0 ? n.titulo : (foto.caption || n.titulo),
+            text: idx === 0
+              ? (n.descripcion || '')
+              : (foto.caption ? n.titulo : (n.descripcion || '')),
+            fecha,
+          })
         })
       }
     }
 
     const vistos = new Set<string>()
+    // Si un video ya usa una imagen como póster, no se repite como foto.
+    for (const videoSlide of fromVideos) {
+      if (videoSlide.poster) vistos.add(videoSlide.poster)
+    }
     const combinadas = [...fromVideos, ...fromGallery, ...fromNews]
       .filter(slide => {
         const clave = slide.video || slide.src
