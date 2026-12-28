@@ -98,7 +98,7 @@ export function formatearMatricula(valor: number): string {
 }
 
 export function formatearVariacion(valor: number | null): string {
-  if (valor === null || !Number.isFinite(valor)) return '—'
+  if (valor === null || !Number.isFinite(valor)) return '-'
   const signo = valor > 0 ? '+' : ''
   return `${signo}${valor.toFixed(1)}%`
 }

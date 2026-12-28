@@ -29,7 +29,7 @@ function DocumentsSection() {
     xlsx: { bg: '#e8f5e9', color: '#2e7d32', label: 'Excel' },
     xls:  { bg: '#e8f5e9', color: '#2e7d32', label: 'Excel' },
     csv:  { bg: '#e8f5e9', color: '#2e7d32', label: 'CSV'   },
-    pdf:  { bg: '#fdecea', color: '#ed232a', label: 'PDF'   },
+    pdf:  { bg: '#fdecea', color: '#b3262e', label: 'PDF'   },
     doc:  { bg: '#e3f2fd', color: '#1565c0', label: 'Word'  },
     docx: { bg: '#e3f2fd', color: '#1565c0', label: 'Word'  },
     pptx: { bg: '#fff3e0', color: '#e65100', label: 'PPT'   },
@@ -58,7 +58,7 @@ function DocumentsSection() {
         <div className="transp-category-block" key={cat} style={{ marginTop: '28px' }}>
           <div className="transp-cat-label">
             <span className="transp-cat-icon" style={{ background: '#e0edff' }}>
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#005baa" strokeWidth="2.2">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#1d5183" strokeWidth="2.2">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
                 <polyline points="14 2 14 8 20 8"/>
                 <line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/>
@@ -152,7 +152,7 @@ export default function TransparenciaPage() {
 
       {/* HERO */}
       <section style={{
-        background: 'linear-gradient(135deg, #0a1628 0%, #003876 50%, #001d4a 100%)',
+        background: 'linear-gradient(135deg, #0a1628 0%, #0b2d52 50%, #001d4a 100%)',
         color: '#fff',
         padding: '80px 24px 60px',
         textAlign: 'center',
@@ -168,11 +168,11 @@ export default function TransparenciaPage() {
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 16 }}>
             <svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
           </div>
-          <h1 style={{ fontFamily: "'Merriweather', serif", fontSize: 'clamp(2rem,4vw,3rem)', marginBottom: 16, letterSpacing: '-0.02em' }}>Transparencia Institucional</h1>
+          <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(2rem,4vw,3rem)', marginBottom: 16, letterSpacing: '-0.02em' }}>Transparencia Institucional</h1>
           <p style={{ fontSize: '1.1rem', color: 'rgba(255,255,255,0.8)', maxWidth: 650, margin: '0 auto', lineHeight: 1.7 }}>
             Documentos oficiales de la Regional 15 en cumplimiento con la <strong style={{ color: '#fff' }}>Ley General de Libre Acceso a la Información Pública (Ley 200-04)</strong>.
           </p>
-          <div style={{ width: 60, height: 3, background: '#ed232a', margin: '24px auto', borderRadius: 2 }} />
+          <div style={{ width: 60, height: 3, background: '#b3262e', margin: '24px auto', borderRadius: 2 }} />
           <div style={{ display: 'flex', justifyContent: 'center' }}>
             <SectionQR slug="transparencia" label="Transparencia Institucional" />
           </div>
@@ -195,9 +195,9 @@ export default function TransparenciaPage() {
               transparencia, la rendición de cuentas y el derecho fundamental de toda persona a solicitar y recibir información 
               veraz, oportuna y completa sobre la gestión pública del Estado dominicano.»
             </p>
-            <footer style={{ marginTop: 12, fontSize: '0.82rem', color: 'var(--blue-dark)', fontWeight: 600 }}>
+            <div style={{ marginTop: 12, fontSize: '0.82rem', color: 'var(--blue-dark)', fontWeight: 600 }}>
               Dirección Regional de Educación 15, Santo Domingo
-            </footer>
+            </div>
           </blockquote>
         </div>
       </section>
@@ -206,10 +206,10 @@ export default function TransparenciaPage() {
       <section style={{ padding: '60px 24px 72px', background: '#fff' }}>
         <div style={{ maxWidth: 1000, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 48 }}>
-            <span style={{ display: 'inline-block', background: '#fef2f2', color: 'var(--red)', fontSize: '0.75rem', fontWeight: 700, padding: '4px 14px', borderRadius: 30, marginBottom: 10, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+            <span className="section-eyebrow" style={{ display: 'inline-block' }}>
               Acceso a la información
             </span>
-            <h2 style={{ fontFamily: "'Merriweather', serif", fontSize: 'clamp(1.4rem,2.5vw,1.8rem)', color: 'var(--blue-dark)', marginBottom: 10 }}>
+            <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(1.4rem,2.5vw,1.8rem)', color: 'var(--blue-dark)', marginBottom: 10 }}>
               Accede a la Información Pública
             </h2>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', maxWidth: 620, margin: '0 auto', lineHeight: 1.7 }}>
@@ -248,15 +248,15 @@ export default function TransparenciaPage() {
               boxShadow: '0 2px 12px rgba(0,0,0,0.06)', transition: 'all 0.3s',
               border: '1px solid #e8ecf2', textDecoration: 'none', color: 'inherit'
             }}
-              onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = '0 8px 28px rgba(0,56,118,0.12)'; e.currentTarget.style.borderColor = '#1a7cc9' }}
+              onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = '0 8px 28px rgba(0,56,118,0.12)'; e.currentTarget.style.borderColor = '#2e6da4' }}
               onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 2px 12px rgba(0,0,0,0.06)'; e.currentTarget.style.borderColor = '#e8ecf2' }}>
-              <div style={{ flexShrink: 0, width: 52, display: 'flex', justifyContent: 'center', color: '#1a7cc9' }}>
+              <div style={{ flexShrink: 0, width: 52, display: 'flex', justifyContent: 'center', color: '#2e6da4' }}>
                 <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
               </div>
               <div>
                 <h3 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--blue-dark)', marginBottom: 6 }}>Portal de Transparencia MINERD</h3>
                 <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', lineHeight: 1.6, marginBottom: 8 }}>Portal oficial de Transparencia del Ministerio de Educación con acceso a todas las informaciones institucionales.</p>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: '#1a7cc9', fontSize: '0.8rem', fontWeight: 600 }}>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: '#2e6da4', fontSize: '0.8rem', fontWeight: 600 }}>
                   Ir al portal <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z" /></svg>
                 </span>
               </div>
@@ -268,15 +268,15 @@ export default function TransparenciaPage() {
               boxShadow: '0 2px 12px rgba(0,0,0,0.06)', transition: 'all 0.3s',
               border: '1px solid #e8ecf2', textDecoration: 'none', color: 'inherit'
             }}
-              onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = '0 8px 28px rgba(0,56,118,0.12)'; e.currentTarget.style.borderColor = '#f0a500' }}
+              onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = '0 8px 28px rgba(0,56,118,0.12)'; e.currentTarget.style.borderColor = '#c9973f' }}
               onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 2px 12px rgba(0,0,0,0.06)'; e.currentTarget.style.borderColor = '#e8ecf2' }}>
-              <div style={{ flexShrink: 0, width: 52, display: 'flex', justifyContent: 'center', color: '#f0a500' }}>
+              <div style={{ flexShrink: 0, width: 52, display: 'flex', justifyContent: 'center', color: '#c9973f' }}>
                 <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
               </div>
               <div>
-                <h3 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--blue-dark)', marginBottom: 6 }}>SAIP – Solicitud de Acceso</h3>
+                <h3 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--blue-dark)', marginBottom: 6 }}>SAIP - Solicitud de Acceso</h3>
                 <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', lineHeight: 1.6, marginBottom: 8 }}>Sistema de Solicitud de Acceso a la Información Pública de la República Dominicana.</p>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: '#f0a500', fontSize: '0.8rem', fontWeight: 600 }}>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: '#c9973f', fontSize: '0.8rem', fontWeight: 600 }}>
                   Ir a SAIP <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z" /></svg>
                 </span>
               </div>
@@ -290,10 +290,10 @@ export default function TransparenciaPage() {
       <section style={{ padding: '60px 24px 72px', background: '#f8fafc', borderTop: '1px solid #e2e8f0', borderBottom: '1px solid #e2e8f0' }}>
         <div style={{ maxWidth: 1000, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 48 }}>
-            <span style={{ display: 'inline-block', background: '#e0f2fe', color: '#0369a1', fontSize: '0.75rem', fontWeight: 700, padding: '4px 14px', borderRadius: 30, marginBottom: 10, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+            <span className="section-eyebrow" style={{ display: 'inline-block' }}>
               Gobernanza y Participación
             </span>
-            <h2 style={{ fontFamily: "'Merriweather', serif", fontSize: 'clamp(1.4rem,2.5vw,1.8rem)', color: 'var(--blue-dark)', marginBottom: 10 }}>
+            <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(1.4rem,2.5vw,1.8rem)', color: 'var(--blue-dark)', marginBottom: 10 }}>
               Junta Regional 15
             </h2>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', maxWidth: 650, margin: '0 auto', lineHeight: 1.7 }}>
@@ -378,7 +378,7 @@ export default function TransparenciaPage() {
       <section style={{ padding: '56px 24px', background: 'var(--bg-alt)' }}>
         <div style={{ maxWidth: 860, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 36 }}>
-            <h2 style={{ fontFamily: "'Merriweather', serif", fontSize: 'clamp(1.2rem,2vw,1.5rem)', color: 'var(--blue-dark)', marginBottom: 8, display: 'inline-flex', alignItems: 'center', gap: '8px', justifyContent: 'center', width: '100%' }}>
+            <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(1.2rem,2vw,1.5rem)', color: 'var(--blue-dark)', marginBottom: 8, display: 'inline-flex', alignItems: 'center', gap: '8px', justifyContent: 'center', width: '100%' }}>
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" style={{ verticalAlign: 'middle' }}><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
               Marco Legal
             </h2>
@@ -394,7 +394,7 @@ export default function TransparenciaPage() {
                 background: '#fff', borderRadius: 12, padding: 24,
                 boxShadow: '0 1px 6px rgba(0,0,0,0.04)', border: '1px solid #e8ecf2'
               }}>
-                <div style={{ fontSize: '0.7rem', fontWeight: 700, color: '#ed232a', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 8 }}>{ley.num}</div>
+                <div style={{ fontSize: '0.7rem', fontWeight: 700, color: '#b3262e', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 8 }}>{ley.num}</div>
                 <h4 style={{ fontSize: '0.92rem', fontWeight: 700, color: 'var(--blue-dark)', marginBottom: 6 }}>{ley.title}</h4>
                 <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', lineHeight: 1.6 }}>{ley.desc}</p>
               </div>
@@ -407,7 +407,7 @@ export default function TransparenciaPage() {
 
       {/* FOOTER */}
       <footer style={{ background: '#0a1628', color: 'rgba(255,255,255,0.5)', padding: '28px 24px', textAlign: 'center', fontSize: '0.8rem' }}>
-        <p style={{ marginBottom: 4 }}>© 2026 Regional de Educación 15 – Ministerio de Educación RD</p>
+        <p style={{ marginBottom: 4 }}>© 2026 Regional de Educación 15 - Ministerio de Educación RD</p>
         <p>Transparencia y acceso a la información pública Ley 200-04</p>
       </footer>
 
@@ -416,7 +416,7 @@ export default function TransparenciaPage() {
         <div className="modal-overlay open" onClick={() => setIsJuntaModalOpen(false)}>
           <div className="modal-content" onClick={e => e.stopPropagation()}>
             <div className="modal-header">
-              <h2>Actas y Relatorías – Junta Regional 15</h2>
+              <h2>Actas y Relatorías - Junta Regional 15</h2>
               <button className="modal-close" onClick={() => setIsJuntaModalOpen(false)} aria-label="Cerrar">
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
               </button>

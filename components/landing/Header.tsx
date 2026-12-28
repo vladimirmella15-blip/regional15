@@ -142,33 +142,27 @@ export default function Header({
           position: 'sticky',
           top: 0,
           zIndex: 999,
-          background: scrolled
-            ? 'rgba(255,255,255,0.98)'
-            : 'rgba(255,255,255,0.92)',
-          backdropFilter: 'blur(24px)',
-          WebkitBackdropFilter: 'blur(24px)',
-          borderBottom: scrolled
-            ? `2px solid var(--red)`
-            : '1px solid rgba(0,56,118,0.09)',
-          boxShadow: scrolled ? '0 4px 24px rgba(0,56,118,0.13)' : 'none',
-          height: scrolled ? '62px' : '72px',
-          transition: 'all 0.3s cubic-bezier(0.4,0,0.2,1)',
+          background: '#ffffff',
+          borderBottom: scrolled ? '1px solid #d6dde6' : '1px solid #e5eaf0',
+          boxShadow: scrolled ? '0 6px 20px rgba(15,23,42,0.06)' : 'none',
+          height: scrolled ? '60px' : '68px',
+          transition: 'height 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease',
         }}
       >
         <div className="header-inner-v2">
           {/* ── LOGO ── */}
-          <a href="/" className="logo-area-v2" aria-label="Regional 15 – Inicio">
+          <a href="/" className="logo-area-v2" aria-label="Regional 15 - Inicio">
             <Image
               src="/assets/img/Regional155.jpg"
               alt="Regional 15"
               width={60}
               height={60}
               style={{
-                width: scrolled ? '52px' : '60px',
-                height: scrolled ? '52px' : '60px',
+                width: scrolled ? '46px' : '52px',
+                height: scrolled ? '46px' : '52px',
                 objectFit: 'contain',
                 borderRadius: '50%',
-                transition: 'all 0.3s ease',
+                transition: 'width 0.2s ease, height 0.2s ease',
                 flexShrink: 0,
               }}
             />

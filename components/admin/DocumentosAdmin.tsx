@@ -66,7 +66,7 @@ export default function DocumentosAdmin({ documents, onUpload, onDelete }: Docum
         <div className="card-body" style={{ padding: '1.25rem' }}>
           <div
             style={{
-              border: `2px dashed ${dragOver ? '#005baa' : '#cbd5e1'}`,
+              border: `2px dashed ${dragOver ? '#1d5183' : '#cbd5e1'}`,
               borderRadius: '12px', padding: '32px 20px', textAlign: 'center',
               background: dragOver ? 'rgba(0,91,170,0.06)' : '#f8fafc',
               transition: 'all 0.2s', cursor: 'pointer', marginBottom: '16px',
@@ -76,10 +76,10 @@ export default function DocumentosAdmin({ documents, onUpload, onDelete }: Docum
             onDrop={e => { e.preventDefault(); setDragOver(false); const f = e.dataTransfer.files[0]; if (f) handleUpload(f) }}
             onClick={() => fileInputRef.current?.click()}
           >
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#005baa" strokeWidth="1.5" style={{ margin: '0 auto 10px', display: 'block' }}>
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#1d5183" strokeWidth="1.5" style={{ margin: '0 auto 10px', display: 'block' }}>
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
             </svg>
-            <p style={{ margin: 0, fontWeight: 600, color: '#005baa' }}>{uploading ? '⏳ Subiendo...' : 'Arrastra tu archivo aquí'}</p>
+            <p style={{ margin: 0, fontWeight: 600, color: '#1d5183' }}>{uploading ? '⏳ Subiendo...' : 'Arrastra tu archivo aquí'}</p>
             <p style={{ margin: '4px 0 0', fontSize: '0.78rem', color: '#64748b' }}>Excel (.xlsx, .xls), PDF, Word, CSV, PowerPoint: haz clic para seleccionar</p>
             <input ref={fileInputRef} type="file" accept=".xlsx,.xls,.csv,.pdf,.doc,.docx,.ppt,.pptx,.txt" style={{ display: 'none' }}
               onChange={e => { const f = e.target.files?.[0]; if (f) handleUpload(f) }} />
@@ -120,7 +120,7 @@ export default function DocumentosAdmin({ documents, onUpload, onDelete }: Docum
                 <div>
                   <div className="item-title">{doc.title}</div>
                   <div className="item-sub" style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '2px' }}>
-                    <span style={{ background: '#e0edff', color: '#003876', borderRadius: '6px', padding: '1px 7px', fontSize: '.7rem', fontWeight: 600 }}>{doc.category}</span>
+                    <span style={{ background: '#e0edff', color: '#0b2d52', borderRadius: '6px', padding: '1px 7px', fontSize: '.7rem', fontWeight: 600 }}>{doc.category}</span>
                     <span>{doc.originalName}</span>
                     {doc.size ? <span> {fmtSize(doc.size)}</span> : null}
                   </div>

@@ -11,7 +11,7 @@ export default function OfflinePage() {
         Parece que no tienes conexión a Internet. Vuelve a intentarlo cuando tengas acceso.
       </p>
       <a href="/" style={{
-        background: '#003876', color: '#fff', padding: '12px 28px', borderRadius: 8,
+        background: '#0b2d52', color: '#fff', padding: '12px 28px', borderRadius: 8,
         fontWeight: 600, fontSize: 14, textDecoration: 'none',
       }}>Volver al inicio</a>
     </div>

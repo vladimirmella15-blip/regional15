@@ -398,7 +398,7 @@ export default function AccessibilityWidget() {
           position: fixed; left: 25px; bottom: 100px; z-index: 950;
           width: 60px; height: 60px; border: 2px solid rgba(255,255,255,0.92);
           border-radius: 50%; cursor: pointer;
-          background: linear-gradient(135deg, #003876 0%, #005baa 100%);
+          background: linear-gradient(135deg, #0b2d52 0%, #1d5183 100%);
           color: #fff; display: flex; align-items: center; justify-content: center;
           box-shadow: 0 0 0 4px rgba(0,56,118,0.12), 0 8px 22px rgba(0,56,118,0.38);
           transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
@@ -409,7 +409,7 @@ export default function AccessibilityWidget() {
           filter: brightness(1.08);
         }
         .accw-float:active { transform: translateY(0) scale(0.98); }
-        .accw-float:focus-visible { outline: 3px solid #f0a500; outline-offset: 3px; }
+        .accw-float:focus-visible { outline: 3px solid #c9973f; outline-offset: 3px; }
         .accw-float svg { width: 32px; height: 32px; display: block; }
         .accw-panel {
           position: fixed; left: 20px; bottom: 168px; z-index: 951;
@@ -423,7 +423,7 @@ export default function AccessibilityWidget() {
         .accw-header {
           display: flex; align-items: center; justify-content: space-between;
           padding: 14px 16px; gap: 10px;
-          background: linear-gradient(90deg, #003876, #005baa); color: #fff;
+          background: linear-gradient(90deg, #0b2d52, #1d5183); color: #fff;
           flex-shrink: 0;
         }
         .accw-header strong { display: block; font-size: 15px; line-height: 1.3; }
@@ -442,15 +442,15 @@ export default function AccessibilityWidget() {
           color: #0f172a; transition: background .15s ease;
         }
         .accw-row:hover { background: #eef4ff; }
-        .accw-row:focus-visible { outline: 2px solid #005baa; outline-offset: -2px; }
-        .accw-row-icon { width: 28px; height: 28px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: #003876; }
+        .accw-row:focus-visible { outline: 2px solid #1d5183; outline-offset: -2px; }
+        .accw-row-icon { width: 28px; height: 28px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: #0b2d52; }
         .accw-row-icon svg { width: 20px; height: 20px; }
         .accw-row-label { flex: 1; line-height: 1.35; }
         .accw-switch {
           width: 36px; height: 20px; border-radius: 10px; background: #cbd5e1;
           position: relative; flex-shrink: 0; transition: background .2s ease;
         }
-        .accw-switch.on { background: #005baa; }
+        .accw-switch.on { background: #1d5183; }
         .accw-knob {
           position: absolute; top: 2px; left: 2px; width: 16px; height: 16px;
           border-radius: 50%; background: #fff; transition: left .2s ease;
@@ -460,21 +460,21 @@ export default function AccessibilityWidget() {
         .accw-fs-ctrl { display: flex; gap: 6px; flex-shrink: 0; }
         .accw-fs-ctrl button {
           padding: 4px 10px; border-radius: 8px; border: 1.5px solid #cbd5e1;
-          background: #fff; color: #003876; font-family: inherit; font-weight: 700;
+          background: #fff; color: #0b2d52; font-family: inherit; font-weight: 700;
           font-size: 12.5px; cursor: pointer; transition: background .15s ease;
         }
-        .accw-fs-ctrl button:hover:not(:disabled) { background: #003876; color: #fff; border-color: #003876; }
+        .accw-fs-ctrl button:hover:not(:disabled) { background: #0b2d52; color: #fff; border-color: #0b2d52; }
         .accw-fs-ctrl button:disabled { opacity: .4; cursor: default; }
         .accw-footer { border-top: 1px solid #e8ecf1; padding: 10px 14px; flex-shrink: 0; display: flex; flex-direction: column; gap: 8px; }
         .accw-statement {
           display: flex; align-items: center; justify-content: center; gap: 6px;
-          font-family: inherit; font-size: 12.5px; font-weight: 600; color: #005baa;
+          font-family: inherit; font-size: 12.5px; font-weight: 600; color: #1d5183;
           text-decoration: underline; padding: 4px;
         }
-        .accw-statement:hover { color: #003876; }
+        .accw-statement:hover { color: #0b2d52; }
         .accw-reset {
-          width: 100%; padding: 9px; border-radius: 10px; border: 1.5px solid #ed232a;
-          background: #fff; color: #c01920; font-family: inherit; font-weight: 600;
+          width: 100%; padding: 9px; border-radius: 10px; border: 1.5px solid #b3262e;
+          background: #fff; color: #8f1d24; font-family: inherit; font-weight: 600;
           font-size: 13px; cursor: pointer; transition: background .15s ease;
         }
         .accw-reset:hover { background: #fbe8e9; }

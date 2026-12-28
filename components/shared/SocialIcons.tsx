@@ -42,15 +42,15 @@ const platformConfig: Record<Platform, { color: string; hoverColor: string; grad
     hoverColor: '#1da851',
   },
   web: {
-    color: '#003876',
-    hoverColor: '#005baa',
+    color: '#0b2d52',
+    hoverColor: '#1d5183',
   },
   transparencia: {
-    color: '#ed232a',
-    hoverColor: '#c01920',
+    color: '#b3262e',
+    hoverColor: '#8f1d24',
   },
   saip: {
-    color: '#f0a500',
+    color: '#c9973f',
     hoverColor: '#d49400',
   },
 }

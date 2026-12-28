@@ -417,7 +417,7 @@ export default function MapaCentros() {
   const compartirEnlace = () => {
     const enlace = window.location.href
     if (navigator.share) {
-      void navigator.share({ title: 'Mapa de centros — Regional 15', url: enlace }).catch(() => undefined)
+      void navigator.share({ title: 'Mapa de centros - Regional 15', url: enlace }).catch(() => undefined)
       return
     }
     void navigator.clipboard
@@ -691,14 +691,14 @@ export default function MapaCentros() {
 
   const conteoPorTipo = useMemo(() => {
     const c: Record<string, number> = {}
-    for (const v of visibles) c[v.properties.tipo || '—'] = (c[v.properties.tipo || '—'] || 0) + 1
+    for (const v of visibles) c[v.properties.tipo || 'Sin dato'] = (c[v.properties.tipo || 'Sin dato'] || 0) + 1
     return c
   }, [visibles])
 
   const conteoPorDistrito = useMemo(() => {
     const c: Record<string, number> = {}
     for (const v of visibles) {
-      const d = v.properties.distrito || '—'
+      const d = v.properties.distrito || 'Sin dato'
       c[d] = (c[d] || 0) + 1
     }
     return c

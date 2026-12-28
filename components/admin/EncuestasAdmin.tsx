@@ -70,11 +70,11 @@ export default function EncuestasAdmin() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 12, marginBottom: 20 }}>
             <div className="card" style={{ padding: 16 }}>
               <div style={{ fontSize: '.75rem', color: '#64748b', fontWeight: 600 }}>RESPUESTAS</div>
-              <div style={{ fontSize: '1.8rem', fontWeight: 700, color: '#003876' }}>{total}</div>
+              <div style={{ fontSize: '1.8rem', fontWeight: 700, color: '#0b2d52' }}>{total}</div>
             </div>
             <div className="card" style={{ padding: 16 }}>
               <div style={{ fontSize: '.75rem', color: '#64748b', fontWeight: 600 }}>PROMEDIO GENERAL</div>
-              <div style={{ fontSize: '1.8rem', fontWeight: 700, color: '#003876' }}>{promedioGeneral.toFixed(2)} <span style={{ fontSize: '1rem' }}>/ 5</span></div>
+              <div style={{ fontSize: '1.8rem', fontWeight: 700, color: '#0b2d52' }}>{promedioGeneral.toFixed(2)} <span style={{ fontSize: '1rem' }}>/ 5</span></div>
             </div>
           </div>
 
@@ -87,7 +87,7 @@ export default function EncuestasAdmin() {
                   <strong>{p.avg.toFixed(2)}</strong>
                 </div>
                 <div style={{ background: '#f1f5f9', borderRadius: 20, height: 10, overflow: 'hidden' }}>
-                  <div style={{ width: `${(p.avg / 5) * 100}%`, height: '100%', background: 'linear-gradient(90deg, #003876, #005baa)', borderRadius: 20 }} />
+                  <div style={{ width: `${(p.avg / 5) * 100}%`, height: '100%', background: 'linear-gradient(90deg, #0b2d52, #1d5183)', borderRadius: 20 }} />
                 </div>
               </div>
             ))}
@@ -112,7 +112,7 @@ export default function EncuestasAdmin() {
               <div key={r.id} className="card" style={{ padding: 16 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start', marginBottom: 8 }}>
                   <div>
-                    <strong style={{ fontSize: '.9rem', color: '#003876' }}>{r.perfil || 'Anónimo'}</strong>
+                    <strong style={{ fontSize: '.9rem', color: '#0b2d52' }}>{r.perfil || 'Anónimo'}</strong>
                     <div style={{ fontSize: '.78rem', color: '#64748b' }}>
                       {r.departamento || 'General'} {r.origen === 'seccion' ? 'Formulario' : 'Popup'} {r.created_at ? new Date(r.created_at).toLocaleString('es-DO') : ''}
                     </div>

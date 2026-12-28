@@ -4,21 +4,21 @@ const STAR_POINTS =
   '4.55,0 5.95,2.85 9.1,3.3 6.82,5.52 7.36,8.65 4.55,7.17 1.74,8.65 2.27,5.52 0,3.3 3.14,2.85'
 
 const ORNAMENTS = [
-  { cx: 108, cy: 82, r: 3.2, color: '#ed232a', delay: 0 },
-  { cx: 132, cy: 72, r: 2.6, color: '#f0a500', delay: 0.45 },
-  { cx: 120, cy: 96, r: 2.8, color: '#1a7cc9', delay: 0.9 },
-  { cx: 98, cy: 130, r: 3.4, color: '#f0a500', delay: 0.2 },
-  { cx: 142, cy: 124, r: 2.8, color: '#ed232a', delay: 0.7 },
+  { cx: 108, cy: 82, r: 3.2, color: '#b3262e', delay: 0 },
+  { cx: 132, cy: 72, r: 2.6, color: '#c9973f', delay: 0.45 },
+  { cx: 120, cy: 96, r: 2.8, color: '#2e6da4', delay: 0.9 },
+  { cx: 98, cy: 130, r: 3.4, color: '#c9973f', delay: 0.2 },
+  { cx: 142, cy: 124, r: 2.8, color: '#b3262e', delay: 0.7 },
   { cx: 120, cy: 150, r: 3.2, color: '#ffffff', delay: 1.1 },
-  { cx: 108, cy: 161, r: 2.5, color: '#1a7cc9', delay: 0.35 },
-  { cx: 134, cy: 158, r: 2.8, color: '#f0a500', delay: 1.35 },
-  { cx: 88, cy: 199, r: 3.4, color: '#ed232a', delay: 0.6 },
-  { cx: 152, cy: 194, r: 3, color: '#f0a500', delay: 1.05 },
-  { cx: 110, cy: 217, r: 3.3, color: '#1a7cc9', delay: 0.15 },
-  { cx: 132, cy: 225, r: 2.8, color: '#ed232a', delay: 0.85 },
-  { cx: 120, cy: 239, r: 3.4, color: '#f0a500', delay: 1.45 },
+  { cx: 108, cy: 161, r: 2.5, color: '#2e6da4', delay: 0.35 },
+  { cx: 134, cy: 158, r: 2.8, color: '#c9973f', delay: 1.35 },
+  { cx: 88, cy: 199, r: 3.4, color: '#b3262e', delay: 0.6 },
+  { cx: 152, cy: 194, r: 3, color: '#c9973f', delay: 1.05 },
+  { cx: 110, cy: 217, r: 3.3, color: '#2e6da4', delay: 0.15 },
+  { cx: 132, cy: 225, r: 2.8, color: '#b3262e', delay: 0.85 },
+  { cx: 120, cy: 239, r: 3.4, color: '#c9973f', delay: 1.45 },
   { cx: 97, cy: 232, r: 2.6, color: '#ffffff', delay: 1.2 },
-  { cx: 143, cy: 224, r: 2.7, color: '#1a7cc9', delay: 0.5 },
+  { cx: 143, cy: 224, r: 2.7, color: '#2e6da4', delay: 0.5 },
 ]
 
 const SPARKS = [
@@ -128,9 +128,9 @@ export default function ChristmasTree() {
                 style={{ animationDelay: `${spark.delay}s` } as CSSProperties}
               >
                 {index % 3 === 0 ? (
-                  <circle cx="2.5" cy="2.5" r="2.5" fill="#f0a500" />
+                  <circle cx="2.5" cy="2.5" r="2.5" fill="#c9973f" />
                 ) : (
-                  <polygon points={STAR_POINTS} fill={index % 2 === 0 ? '#ffffff' : '#f0a500'} />
+                  <polygon points={STAR_POINTS} fill={index % 2 === 0 ? '#ffffff' : '#c9973f'} />
                 )}
               </g>
             </g>

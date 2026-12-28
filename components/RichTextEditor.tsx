@@ -29,7 +29,7 @@ export default function RichTextEditor({ value, onChange }: RichTextEditorProps)
       type="button"
       onClick={action}
       style={{
-        background: isActive ? '#003876' : '#f1f5f9',
+        background: isActive ? '#0b2d52' : '#f1f5f9',
         color: isActive ? '#fff' : '#1e293b',
         border: 'none',
         borderRadius: 4,

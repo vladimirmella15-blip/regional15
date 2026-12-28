@@ -42,13 +42,13 @@ const departments = [
 
 // ─── Tokens ────────────────────────────────────────────────────────────────────
 const C = {
-  dir:   { bg: "#003876", text: "#fff" },
-  side:  { bg: "#005baa", text: "#fff" },
-  dep:   { bg: "#005baa", text: "#fff" },
-  exec:  { bg: "#f0a500", text: "#fff" },
-  dept:  { bg: "#ed232a", text: "#fff" },
+  dir:   { bg: "#0b2d52", text: "#fff" },
+  side:  { bg: "#1d5183", text: "#fff" },
+  dep:   { bg: "#1d5183", text: "#fff" },
+  exec:  { bg: "#c9973f", text: "#fff" },
+  dept:  { bg: "#b3262e", text: "#fff" },
   unit:  { bg: "#0072ce", text: "#fff" },
-  line:  "#ed232a",
+  line:  "#b3262e",
   page:  "#f1f5f9",
 };
 

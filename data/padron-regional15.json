@@ -1,5 +1,5 @@
 {
-  "fuente": "Regional 15 MINERD — matrícula oficial por centro educativo, período 2024-2025",
+  "fuente": "Regional 15 MINERD - matrícula oficial por centro educativo, período 2024-2025",
   "nota": "Relación entregada por la Regional 15. Un renglón por plantel principal, con matrícula de fin de período. Convive con data/padron-niveles.json (padron nacional 2023-2024) y con el padrón 2024-2025 publicado por el MINERD en enero de 2026. No editar a mano.",
   "periodo": "2024-2025",
   "totales": {

@@ -45,7 +45,7 @@ INFORMACIÓN DE LA REGIONAL 15:
 - Dirección: Calle Arzobispo Portes, Santo Domingo 10208, R.D.
 - Teléfonos: 809-686-3598 809-686-9004
 - Correo: contacto@regional15.edu.do
-- Horario: Lunes a Viernes 8:00 a.m. – 4:00 p.m. (horario extendido hasta 6:00 p.m.)
+- Horario: Lunes a Viernes 8:00 a.m. - 4:00 p.m. (horario extendido hasta 6:00 p.m.)
 - Director: Lic. Eddy Chávez Placencio, M.A.
 - Instagram: @regional_15minerd
 - Misión: Impulsar una educación transformadora en la Regional 15 mediante una gestión participativa e innovadora, fortaleciendo las competencias integrales de los estudiantes y promoviendo la inclusión y la ciudadanía responsable.

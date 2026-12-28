@@ -36,7 +36,7 @@ const platforms = [
 
 function PlatformCard({ platform, index }: { platform: typeof platforms[0]; index: number }) {
   const tiltRef = useTilt<HTMLAnchorElement>(6)
-  const colors = ['#003876', '#e65100', '#7c3aed']
+  const colors = ['#0b2d52', '#e65100', '#7c3aed']
   const color = colors[index % colors.length]
 
   return (

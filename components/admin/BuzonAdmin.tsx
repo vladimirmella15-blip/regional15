@@ -84,7 +84,7 @@ export default function BuzonAdmin() {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start', marginBottom: 8, gap: 10 }}>
                   <div>
                     <span style={{ background: cat.bg, color: cat.color, padding: '3px 10px', borderRadius: 12, fontSize: '.72rem', fontWeight: 700, marginRight: 8 }}>{cat.label.toUpperCase()}</span>
-                    <strong style={{ fontSize: '.9rem', color: '#003876' }}>{r.nombre || 'Anónimo'}</strong>
+                    <strong style={{ fontSize: '.9rem', color: '#0b2d52' }}>{r.nombre || 'Anónimo'}</strong>
                     <div style={{ fontSize: '.78rem', color: '#64748b', marginTop: 4 }}>
                       {r.email ? `${r.email} ` : ''}{r.distrito ? `${r.distrito} ` : ''}{r.departamento || 'General'} {r.created_at ? new Date(r.created_at).toLocaleString('es-DO') : ''}
                     </div>

@@ -20,7 +20,7 @@ const CARDS: QuickCardDef[] = [
     descripcion: 'Verifica disponibilidad e inscripción para el año escolar.',
     href: '/cupos',
     icon: 'M22 10v6M2 10l10-5 10 5-10 5zM6 12v5c0 2 2 3 6 3s6-1 6-3v-5',
-    accent: '#ed232a',
+    accent: '#b3262e',
   },
   {
     id: 'centro',
@@ -28,7 +28,7 @@ const CARDS: QuickCardDef[] = [
     descripcion: 'Encuentra centros por distrito, nivel y sector con ubicación.',
     href: '/buscar-centro',
     icon: 'M12 22a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM8.21 13.89L7 23l5-3 5 3-1.21-9.12M12 2v2M4.93 4.93l1.41 1.41M20.07 4.93l-1.41 1.41',
-    accent: '#003876',
+    accent: '#0b2d52',
   },
   {
     id: 'mapa',
@@ -52,7 +52,7 @@ const CARDS: QuickCardDef[] = [
     descripcion: 'Recursos humanos, traslados, formación y trámites.',
     href: '/servicios#srv-adm-recursos-humanos-rrhh',
     icon: 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',
-    accent: '#f0a500',
+    accent: '#c9973f',
   },
   {
     id: 'familias',
@@ -103,7 +103,7 @@ export default function QuickLinks() {
             {CARDS.map(card => {
               const inner = (
                 <>
-                  <div className="icon-wrap" style={{ borderColor: card.accent }}>
+                  <div className="icon-wrap">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d={card.icon} /></svg>
                   </div>
                   <span className="quick-card-title">{card.titulo}</span>
@@ -119,7 +119,7 @@ export default function QuickLinks() {
                   <button
                     key={card.id}
                     className="quick-card"
-                    style={{ border: 'none', cursor: 'pointer', textAlign: 'center', width: '100%' }}
+                    style={{ cursor: 'pointer', width: '100%', fontFamily: 'inherit' }}
                     onClick={() => handleCardClick(card)}
                     aria-haspopup="dialog"
                     aria-label={card.titulo}
@@ -153,7 +153,7 @@ export default function QuickLinks() {
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                 <div style={{
                   width: '44px', height: '44px', borderRadius: '10px',
-                  background: 'linear-gradient(135deg, #003876, #005baa)',
+                  background: 'linear-gradient(135deg, #0b2d52, #1d5183)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center'
                 }}>
                   <svg viewBox="0 0 24 24" width="24" height="24" fill="white">
@@ -250,7 +250,7 @@ export default function QuickLinks() {
                 <div className="platform-logo-wrap">
                   <div style={{
                     width: 60, height: 60, borderRadius: '50%',
-                    background: 'linear-gradient(135deg, #003876, #ed232a)',
+                    background: 'linear-gradient(135deg, #0b2d52, #b3262e)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     color: '#fff', fontWeight: 900, fontSize: '1.1rem',
                     fontFamily: "'Outfit', sans-serif", letterSpacing: 1,

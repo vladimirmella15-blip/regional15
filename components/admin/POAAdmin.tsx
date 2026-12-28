@@ -148,7 +148,7 @@ export default function POAAdmin() {
               <div className="item-info">
                 <div className="item-title">{item.nombre}</div>
                 <div className="item-sub" style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '2px' }}>
-                  <span style={{ background: '#e0edff', color: '#003876', borderRadius: '6px', padding: '1px 7px', fontSize: '.7rem', fontWeight: 600 }}>
+                  <span style={{ background: '#e0edff', color: '#0b2d52', borderRadius: '6px', padding: '1px 7px', fontSize: '.7rem', fontWeight: 600 }}>
                     {item.anio} Trimestre {item.trimestre}
                   </span>
                   <span style={{ background: `${estadoColors[item.estado] || '#64748b'}15`, color: estadoColors[item.estado] || '#64748b', borderRadius: '6px', padding: '1px 7px', fontSize: '.7rem', fontWeight: 600 }}>

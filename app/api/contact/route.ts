@@ -64,15 +64,15 @@ export async function POST(request: Request) {
       await transporter.sendMail({
         from,
         to: email,
-        subject: 'Hemos recibido tu mensaje – Regional 15',
+        subject: 'Hemos recibido tu mensaje - Regional 15',
         html: `
           <div style="font-family:sans-serif;max-width:560px;margin:0 auto">
-            <div style="background:#003876;color:#fff;padding:24px;text-align:center;border-radius:8px 8px 0 0">
+            <div style="background:#0b2d52;color:#fff;padding:24px;text-align:center;border-radius:8px 8px 0 0">
               <h1 style="margin:0;font-size:1.3rem">Regional de Educación 15</h1>
-              <p style="margin:4px 0 0;opacity:.9">Ministerio de Educación – MINERD</p>
+              <p style="margin:4px 0 0;opacity:.9">Ministerio de Educación - MINERD</p>
             </div>
             <div style="padding:24px;border:1px solid #e0e0e0;border-top:0;border-radius:0 0 8px 8px">
-              <h2 style="color:#003876">Hola ${nombre},</h2>
+              <h2 style="color:#0b2d52">Hola ${nombre},</h2>
               <p>Hemos recibido tu mensaje correctamente. Gracias por comunicarte con la Regional 15.</p>
               <p style="background:#f5f5f5;padding:16px;border-radius:6px;font-size:.9rem">
                 <strong>Asunto:</strong> ${asunto}<br>

@@ -20,17 +20,17 @@ interface EventosPageGridProps {
 }
 
 const tipoGradients: Record<string, string> = {
-  'Alianza Estratégica': 'linear-gradient(135deg, #003876, #005baa)',
-  'Certificación': 'linear-gradient(135deg, #1a7cc9, #00a3e0)',
+  'Alianza Estratégica': 'linear-gradient(135deg, #0b2d52, #1d5183)',
+  'Certificación': 'linear-gradient(135deg, #2e6da4, #00a3e0)',
   'Feria Educativa': 'linear-gradient(135deg, #7c3aed, #a78bfa)',
-  'Cultura y Arte': 'linear-gradient(135deg, #ed232a, #f59e0b)',
-  'Premio Calidad Educativa': 'linear-gradient(135deg, #f0a500, #d97706)',
+  'Cultura y Arte': 'linear-gradient(135deg, #b3262e, #f59e0b)',
+  'Premio Calidad Educativa': 'linear-gradient(135deg, #c9973f, #d97706)',
   'Innovación Docente': 'linear-gradient(135deg, #059669, #34d399)',
   'Capacitación Docente': 'linear-gradient(135deg, #0891b2, #22d3ee)',
   'Infraestructura Escolar': 'linear-gradient(135deg, #1a1f2e, #4b5563)',
   'Reconocimiento': 'linear-gradient(135deg, #dc2626, #f87171)',
   'Reunión Ministerial': 'linear-gradient(135deg, #1e3a5f, #3b82f6)',
-  'Visita Presidencial': 'linear-gradient(135deg, #003876, #1d4ed8)',
+  'Visita Presidencial': 'linear-gradient(135deg, #0b2d52, #1d4ed8)',
 }
 
 const getTipoGradient = (tipo: string) => {

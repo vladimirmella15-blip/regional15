@@ -479,7 +479,7 @@ export default function AdminPage() {
                 case 'calendario':
                   const repTxt = item.repeticion === 'semanal' ? ' 🔁 Semanal' : item.repeticion === 'mensual' ? ' 🔁 Mensual' : ''
                   return <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <div style={{ width: '12px', height: '12px', borderRadius: '50%', background: item.color || '#003876', flexShrink: 0 }} />
+                    <div style={{ width: '12px', height: '12px', borderRadius: '50%', background: item.color || '#0b2d52', flexShrink: 0 }} />
                     <div><div className="item-title">{item.titulo ?? ''}</div><div className="item-sub">{item.fecha_inicio ?? ''}{item.hora ? ` ${item.hora}` : ''}{repTxt}</div></div>
                   </div>
                 case 'campanas':

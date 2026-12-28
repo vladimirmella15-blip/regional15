@@ -51,7 +51,7 @@ export default function SearchBar() {
   }
 
   const tipoStyles: Record<string, { bg: string; color: string }> = {
-    Noticia: { bg: '#e0edff', color: '#003876' },
+    Noticia: { bg: '#e0edff', color: '#0b2d52' },
     Evento: { bg: '#fef2f2', color: '#dc2626' },
     Programa: { bg: '#f0fdf4', color: '#16a34a' },
   }

@@ -52,7 +52,7 @@ function dateToKey(y: number, m: number, d: number) {
   return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`
 }
 
-const COLORS = ['#003876', '#ed232a', '#f0a500', '#005baa', '#16A34A', '#7C3AED', '#E67E22', '#0891B2']
+const COLORS = ['#0b2d52', '#b3262e', '#c9973f', '#1d5183', '#16A34A', '#7C3AED', '#E67E22', '#0891B2']
 
 export default function CalendarSection({ calendario, eventos }: CalendarSectionProps) {
   const today = new Date()
@@ -306,7 +306,7 @@ export default function CalendarSection({ calendario, eventos }: CalendarSection
         <div className="cal-modal-overlay" onClick={() => setModalEvent(null)} role="dialog" aria-modal="true" aria-label={modalEvent.titulo}>
           <div className="cal-modal" onClick={(e) => e.stopPropagation()}>
             <button className="cal-modal-close" onClick={() => setModalEvent(null)} aria-label="Cerrar">&times;</button>
-            <div className="cal-modal-header" style={{ background: `linear-gradient(135deg, ${modalEvent.color || '#003876'}, ${modalEvent.color || '#003876'}dd)` }}>
+            <div className="cal-modal-header" style={{ background: `linear-gradient(135deg, ${modalEvent.color || '#0b2d52'}, ${modalEvent.color || '#0b2d52'}dd)` }}>
               <div className="cal-modal-header-icon">
                 <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" opacity="0.15" style={{ position: 'absolute', bottom: -6, right: 0 }}>
                   <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>

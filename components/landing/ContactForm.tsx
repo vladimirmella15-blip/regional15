@@ -127,7 +127,7 @@ export default function ContactForm() {
         <div className="contact-grid">
           <div className="contact-info animate-on-scroll">
             <h3>Regional de Educación 15</h3>
-            <p className="subtitle">Educación Santo Domingo | Ministerio de Educación – MINERD</p>
+            <p className="subtitle">Educación Santo Domingo | Ministerio de Educación - MINERD</p>
             <div className="info-items">
               <div className="info-item">
                 <div className="info-icon">
@@ -162,7 +162,7 @@ export default function ContactForm() {
                 </div>
                 <div>
                   <strong>Horario de Atención</strong>
-                  <span>Lunes a Viernes: 8:00 a.m. – 4:00 p.m.</span>
+                  <span>Lunes a Viernes: 8:00 a.m. - 4:00 p.m.</span>
                 </div>
               </div>
               <div className="info-item">

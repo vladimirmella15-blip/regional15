@@ -94,7 +94,7 @@ export default function NosotrosPage() {
               Trayectoria Profesional
             </h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              {['Director Regional 15 – MINERD', 'Director Distrito Educativo 1504', 'Director Liceo Nocturno Francisco Ulises Domínguez', 'Coordinador Docente, Liceo Matutino Benito Juárez', 'Profesor de aula'].map((item, i) => (
+              {['Director Regional 15 - MINERD', 'Director Distrito Educativo 1504', 'Director Liceo Nocturno Francisco Ulises Domínguez', 'Coordinador Docente, Liceo Matutino Benito Juárez', 'Profesor de aula'].map((item, i) => (
                 <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                   <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--gold)', flexShrink: 0 }} />
                   <span style={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.9rem' }}>{item}</span>
@@ -105,10 +105,10 @@ export default function NosotrosPage() {
           {/* Formación */}
           <div style={{ marginTop: '24px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px' }}>
             {[
-              { title: 'Doctorado (en curso)', items: ['Educación con Especialidad en Planificación y Gestión – Universidad Católica de Santo Domingo'] },
-              { title: 'Maestrías', items: ['Maestría en Currículum y Tecnología Educativa – Nova Southeastern University, EE. UU.', 'Maestría en Administración y Gestión de Centros Educativos – INTEC'] },
-              { title: 'Licenciaturas', items: ['Licenciatura en Educación, Mención Informática – UNICARIBE', 'Licenciatura en Informática – UNICARIBE'] },
-              { title: 'Formación Continua', items: ['Acompañamiento Pedagógico – INTEC y Universidad de Sevilla, España', 'Neurociencia Aplicada a la Educación – Argentina', 'Tecnología Aplicada a la Educación – ISFODOSU', 'Formación Internacional en Innovación Educativa – Corea del Sur, España, Brasil, Alemania y Polonia'] },
+              { title: 'Doctorado (en curso)', items: ['Educación con Especialidad en Planificación y Gestión - Universidad Católica de Santo Domingo'] },
+              { title: 'Maestrías', items: ['Maestría en Currículum y Tecnología Educativa - Nova Southeastern University, EE. UU.', 'Maestría en Administración y Gestión de Centros Educativos - INTEC'] },
+              { title: 'Licenciaturas', items: ['Licenciatura en Educación, Mención Informática - UNICARIBE', 'Licenciatura en Informática - UNICARIBE'] },
+              { title: 'Formación Continua', items: ['Acompañamiento Pedagógico - INTEC y Universidad de Sevilla, España', 'Neurociencia Aplicada a la Educación - Argentina', 'Tecnología Aplicada a la Educación - ISFODOSU', 'Formación Internacional en Innovación Educativa - Corea del Sur, España, Brasil, Alemania y Polonia'] },
             ].map((block, i) => (
               <div key={i} style={{ background: 'rgba(255,255,255,0.06)', borderRadius: '12px', padding: '20px' }}>
                 <h4 style={{ color: 'var(--gold)', fontFamily: "'Outfit', sans-serif", fontSize: '0.9rem', marginBottom: '10px' }}>{block.title}</h4>
@@ -276,7 +276,7 @@ export default function NosotrosPage() {
       </section>
 
       {/* ── CTA ── */}
-      <section className="section" style={{ background: 'linear-gradient(135deg, var(--red) 0%, #c01920 100%)', padding: '60px 0' }}>
+      <section className="section" style={{ background: 'linear-gradient(135deg, var(--red) 0%, #8f1d24 100%)', padding: '60px 0' }}>
         <div className="container text-center">
           <h2 style={{ fontSize: 'clamp(1.3rem, 3vw, 1.8rem)', color: 'white', fontFamily: "'Outfit', sans-serif", marginBottom: '12px' }}>Formando el Futuro de la República Dominicana</h2>
           <p style={{ color: 'rgba(255,255,255,0.9)', maxWidth: '600px', margin: '0 auto 28px', fontSize: '1rem' }}>

@@ -3,14 +3,14 @@ import { useState, useMemo, useRef, useEffect, useCallback } from 'react'
 import faqData, { FAQItem } from '@/data/faq'
 
 const COLORS = {
-  primary: '#0C2D6B',
-  primaryLight: '#1A4A8A',
-  accent: '#E74C3C',
+  primary: '#0b2d52',
+  primaryLight: '#1d5183',
+  accent: '#b3262e',
   bg: '#ffffff',
-  hover: '#f0f4ff',
-  border: '#e0e5ec',
-  text: '#1a1a2e',
-  textMuted: '#666',
+  hover: '#f1f4f8',
+  border: '#dfe4eb',
+  text: '#17202e',
+  textMuted: '#536072',
 }
 
 type Msg = { role: 'user' | 'bot'; text: string }

@@ -85,7 +85,7 @@ const formFields: Record<string, Field[]> = {
     { key: 'fecha_fin', label: 'Fecha fin (YYYY-MM-DD, opcional)', req: false },
     { key: 'hora', label: 'Hora (ej: 10:00 AM, opcional)', req: false },
     { key: 'ubicacion', label: 'Ubicación (opcional)', req: false },
-    { key: 'color', label: 'Color en hex (ej: #003876)', default: '#003876' },
+    { key: 'color', label: 'Color en hex (ej: #0b2d52)', default: '#0b2d52' },
     { key: 'todo_el_dia', label: 'Todo el día (1 = sí, 0 = no)', type: 'number', default: '0' },
     { key: 'repeticion', label: 'Repetición', type: 'select', default: '', options: [
       { value: '', label: 'No repetir' },
@@ -234,7 +234,7 @@ export default function CrudForm({ section, data, onSave, onCancel }: CrudFormPr
                   disabled={uploading === f.key}
                   style={{
                     padding: '6px 14px',
-                    background: uploading === f.key ? '#94a3b8' : '#003876',
+                    background: uploading === f.key ? '#94a3b8' : '#0b2d52',
                     color: '#fff',
                     border: 'none',
                     borderRadius: 6,

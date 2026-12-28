@@ -14,32 +14,32 @@ const STAT_KEYS = ['distritos', 'centros_total', 'estudiantes_total', 'estudiant
 const statsMeta: Record<string, { label: string; icon: string; accent: string; nota?: string }> = {
   distritos: {
     label: 'Distritos Educativos',
-    accent: '#fbbf24',
+    accent: '#d6b06a',
     icon: 'M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z',
   },
   centros_total: {
     label: 'Centros Educativos',
-    accent: '#38bdf8',
+    accent: '#8db4d8',
     icon: 'M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 7h10v2H7V7zm0 4h10v2H7v-2zm0 4h7v2H7v-2z',
   },
   estudiantes_total: {
     label: 'Matrícula Total',
-    accent: '#34d399',
+    accent: '#7fbda3',
     icon: 'M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z',
   },
   estudiantes_publica: {
     label: 'Matrícula Femenina',
-    accent: '#f472b6',
+    accent: '#d0a0ab',
     icon: 'M12 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm-1 9h2v2h2v2h-2v5h-2v-5H9v-2h2v-2z',
   },
   estudiantes_masculino: {
     label: 'Matrícula Masculina',
-    accent: '#60a5fa',
+    accent: '#8ea9cf',
     icon: 'M14 2h8v8h-2V5.41l-5.29 5.3-1.42-1.42L18.59 4H14V2zM9 9a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z',
   },
   galas: {
     label: 'Galas de Arte',
-    accent: '#c084fc',
+    accent: '#a99bc7',
     icon: 'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z',
   },
 }
