@@ -10744,3 +10744,162 @@ html.site-ready .hero-art-heading > :nth-child(3) {
     flex-shrink: 0;
   }
 }
+
+/* ============================================================
+   REGIONAL 15 EN CIFRAS: BANDA INSTITUCIONAL SOBRIA
+   Sin tarjetas, iconos, degradados ni acentos decorativos.
+   ============================================================ */
+.stats-bar {
+  position: relative;
+  overflow: visible;
+  padding: 56px 0 60px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: #ffffff;
+  box-shadow: none;
+  color: var(--text-main);
+}
+
+.stats-bar::before,
+.stats-bar::after {
+  display: none;
+}
+
+.stats-bar-head {
+  margin-bottom: 30px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.stats-bar-kicker {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--red);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.stats-bar-title {
+  margin: 8px 0 0;
+  color: var(--blue-dark);
+  font-family: var(--font-serif) !important;
+  font-size: clamp(1.45rem, 2.6vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.stats-bar-title span {
+  color: inherit;
+  white-space: nowrap;
+}
+
+.stats-bar-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--border);
+}
+
+.stats-item {
+  min-width: 0;
+  padding: 16px 20px 4px;
+  background: #ffffff;
+}
+
+.stats-item:first-child {
+  padding-left: 0;
+}
+
+.stats-item:last-child {
+  padding-right: 0;
+}
+
+.stats-item-num {
+  color: var(--blue-dark);
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 2.5vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-item-label {
+  margin-top: 10px;
+  color: #364356;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.stats-item-nota {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 1100px) {
+  .stats-bar-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .stats-item {
+    padding: 18px 22px 8px;
+  }
+
+  .stats-item:nth-child(3n + 1) {
+    padding-left: 0;
+  }
+
+  .stats-item:nth-child(3n) {
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .stats-bar {
+    padding: 40px 0 44px;
+  }
+
+  .stats-bar-head {
+    margin-bottom: 22px;
+    padding-bottom: 16px;
+  }
+
+  .stats-bar-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stats-item,
+  .stats-item:nth-child(3n + 1),
+  .stats-item:nth-child(3n) {
+    padding: 16px 16px 8px;
+  }
+
+  .stats-item:nth-child(odd) {
+    padding-left: 0;
+  }
+
+  .stats-item:nth-child(even) {
+    padding-right: 0;
+  }
+
+  .stats-item-num {
+    font-size: 1.75rem;
+  }
+}
+
+.stats-item-periodo {
+  white-space: nowrap;
+}
