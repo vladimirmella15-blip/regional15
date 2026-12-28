@@ -222,7 +222,6 @@ export default function TransparenciaPage() {
               <div className="arte-newsletter" aria-hidden="true" />
               <div className="text-newsletter">
                 <span className="mantenimiento-etiqueta">Sección en mantenimiento</span>
-                <p className="mantenimiento-linea">Estamos realizando cambios para brindarles un mejor portal de transparencia.</p>
                 <p className="mantenimiento-aviso">En breves momentos los informes y el <b>POA de la Regional 15</b> estarán nuevamente disponibles.</p>
                 <p className="mantenimiento-gracias">¡Muchas gracias!</p>
               </div>
