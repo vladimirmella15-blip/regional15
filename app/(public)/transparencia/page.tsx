@@ -207,47 +207,41 @@ export default function TransparenciaPage() {
         <div style={{ maxWidth: 1000, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 48 }}>
             <span style={{ display: 'inline-block', background: '#fef2f2', color: 'var(--red)', fontSize: '0.75rem', fontWeight: 700, padding: '4px 14px', borderRadius: 30, marginBottom: 10, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-              Documentos disponibles
+              Acceso a la información
             </span>
             <h2 style={{ fontFamily: "'Merriweather', serif", fontSize: 'clamp(1.4rem,2.5vw,1.8rem)', color: 'var(--blue-dark)', marginBottom: 10 }}>
               Accede a la Información Pública
             </h2>
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', maxWidth: 550, margin: '0 auto', lineHeight: 1.7 }}>
-              En cumplimiento con la Ley 200-04, presentamos los documentos y portales donde puedes ejercer tu derecho a la información.
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', maxWidth: 620, margin: '0 auto', lineHeight: 1.7 }}>
+              En cumplimiento con la Ley 200-04, ponemos a tu disposición los canales de acceso a la información pública. Los informes y el POA se encuentran temporalmente en mantenimiento.
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 24 }}>
-            {/* POA – próximamente */}
-            <div style={{
-              background: '#fff', borderRadius: 16, padding: 32, display: 'flex', flexDirection: 'column', gap: 16,
-              boxShadow: '0 4px 24px rgba(0,56,118,0.12)', transition: 'all 0.35s cubic-bezier(.4,0,.2,1)',
-              border: '2px dashed #cbd5e1', textDecoration: 'none', color: 'inherit', position: 'relative', overflow: 'hidden',
-              gridColumn: 'span 2', opacity: 0.7, cursor: 'default'
-            }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
-                <div style={{
-                  width: 64, height: 64, borderRadius: 14, background: '#f1f5f9',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  color: '#94a3b8', flexShrink: 0
-                }}>
-                  <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-                </div>
-                <div>
-                  <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#94a3b8', marginBottom: 4 }}>2.2.1 POA Regional 15 – 2025</h3>
-                  <p style={{ fontSize: '0.88rem', color: '#94a3b8', lineHeight: 1.6 }}>
-                    Plan Operativo Anual de la Regional de Educación 15. Documento oficial de planificación, presupuesto y gestión institucional para el año fiscal 2025.
-                  </p>
-                </div>
+          <div id="mantenimiento" className="transp-mantenimiento">
+            <div className="mantenimiento-2020">
+              <div className="arte-newsletter" aria-hidden="true" />
+              <div className="text-newsletter">
+                <span className="mantenimiento-etiqueta">Sección en mantenimiento</span>
+                <p className="mantenimiento-linea">Estamos realizando cambios para brindarles un mejor portal de transparencia.</p>
+                <p className="mantenimiento-aviso">En breves momentos los informes y el <b>POA de la Regional 15</b> estarán nuevamente disponibles.</p>
+                <p className="mantenimiento-gracias">¡Muchas gracias!</p>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginTop: 4 }}>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: '#e2e8f0', color: '#94a3b8', fontSize: '0.8rem', fontWeight: 700, padding: '8px 20px', borderRadius: 30 }}>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-                  Próximamente disponible
-                </span>
-              </div>
+              <img
+                src="/assets/img/Regional155.jpg"
+                alt="Regional 15 de Educación"
+                className="mantenimiento-logo"
+                width={76}
+                height={76}
+              />
+              <p className="mantenimiento-contacto">
+                Para solicitudes de acceso a la información pública puedes escribir a{' '}
+                <a href="mailto:contacto@regional15.edu.do">contacto@regional15.edu.do</a> o llamar al{' '}
+                <a href="tel:8096863598">809-686-3598</a>.
+              </p>
             </div>
+          </div>
 
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 24 }}>
             {/* MINERD Portal */}
             <a href="https://ministeriodeeducacion.gob.do/transparencia/" target="_blank" rel="noopener" style={{
               background: '#fff', borderRadius: 16, padding: 28, display: 'flex', gap: 16,
@@ -287,95 +281,6 @@ export default function TransparenciaPage() {
                 </span>
               </div>
             </a>
-          </div>
-
-          {/* NUEVOS DOCUMENTOS DE GESTIÓN */}
-          <div style={{ marginTop: 48 }}>
-            <div style={{ textAlign: 'center', marginBottom: 32 }}>
-              <span style={{ display: 'inline-block', background: '#eef2ff', color: '#1a7cc9', fontSize: '0.75rem', fontWeight: 700, padding: '4px 14px', borderRadius: 30, marginBottom: 10, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-                Gestión y Planificación
-              </span>
-              <h2 style={{ fontFamily: "'Merriweather', serif", fontSize: 'clamp(1.2rem,2vw,1.5rem)', color: 'var(--blue-dark)' }}>
-                Documentos de Gestión Institucional
-              </h2>
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16 }}>
-              {[
-                { type: 'doc', title: 'Informe Trimestre 1', desc: 'Informe de gestión correspondiente al primer trimestre del año fiscal 2025 de la Regional 15.', file: '/informe_trimestre_1.pdf' },
-                { type: 'doc', title: 'Informe Trimestre 2', desc: 'Informe de gestión correspondiente al segundo trimestre del año fiscal 2025 de la Regional 15.', file: '/informe_trimestre_2.pdf' },
-                { type: 'chart', title: '4. Registro de Ejecución', desc: 'Registro detallado de la ejecución presupuestaria y operativa de la Regional de Educación 15.', file: '/4_registro_de_ejecucion.pdf' },
-                { type: 'ruler', title: 'Matriz de Alineación Estratégica', desc: 'Matriz que vincula los objetivos estratégicos de la Regional 15 con las metas del Plan Nacional de Educación.', file: '/matriz_de_alineacion_estrategica.pdf' }
-              ].map((doc, i) => {
-                const isComingSoon = i === 3
-                return (
-                <div key={i} style={{
-                  background: '#fff', borderRadius: 14, padding: 22, display: 'flex', alignItems: 'center', gap: 14,
-                  boxShadow: '0 2px 10px rgba(0,0,0,0.05)', transition: 'all 0.3s',
-                  border: isComingSoon ? '2px dashed #cbd5e1' : '1px solid #e8ecf2',
-                  textDecoration: 'none', color: 'inherit',
-                  opacity: isComingSoon ? 0.7 : 1,
-                  cursor: isComingSoon ? 'default' : 'pointer'
-                }}
-                  onMouseEnter={e => { if (!isComingSoon) { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = '0 6px 20px rgba(0,56,118,0.1)'; e.currentTarget.style.borderColor = '#1a7cc9' } }}
-                  onMouseLeave={e => { if (!isComingSoon) { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 2px 10px rgba(0,0,0,0.05)'; e.currentTarget.style.borderColor = '#e8ecf2' } }}>
-                  <div style={{ flexShrink: 0, width: 44, display: 'flex', justifyContent: 'center', color: isComingSoon ? '#94a3b8' : '#1a7cc9' }}>
-                    {doc.type === 'doc' && <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>}
-                    {doc.type === 'chart' && <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>}
-                    {doc.type === 'ruler' && <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H5z"/><path d="M19 9h-4V5M9 19H5v-4M19 14h-4M14 19v-4"/></svg>}
-                  </div>
-                  <div style={{ flex: 1 }}>
-                    <h4 style={{ fontSize: '0.9rem', fontWeight: 700, color: isComingSoon ? '#94a3b8' : 'var(--blue-dark)', marginBottom: 3 }}>{doc.title}</h4>
-                    <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.5, marginBottom: 6 }}>{doc.desc}</p>
-                    <span style={{
-                      display: 'inline-flex', alignItems: 'center', gap: 5,
-                      background: isComingSoon ? '#e2e8f0' : 'linear-gradient(135deg, #003876, #1a7cc9)',
-                      color: isComingSoon ? '#94a3b8' : '#fff', fontSize: '0.72rem', fontWeight: 600,
-                      padding: '5px 14px', borderRadius: 20,
-                      transition: 'all 0.3s'
-                    }}>
-                      {isComingSoon ? (
-                        <><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> Próximamente</>
-                      ) : (
-                        <><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" /></svg> Descargar PDF</>
-                      )}
-                    </span>
-                  </div>
-                </div>
-                )
-              })}
-            </div>
-          </div>
-
-          {/* PLANES TRIMESTRALES (EXCEL) */}
-          <div style={{ marginTop: 48 }}>
-            <div style={{ textAlign: 'center', marginBottom: 32 }}>
-              <span style={{ display: 'inline-block', background: '#eafaf1', color: '#27ae60', fontSize: '0.75rem', fontWeight: 700, padding: '4px 14px', borderRadius: 30, marginBottom: 10, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-                Planes y Metas
-              </span>
-              <h2 style={{ fontFamily: "'Merriweather', serif", fontSize: 'clamp(1.2rem,2vw,1.5rem)', color: 'var(--blue-dark)' }}>
-                Planes Trimestrales de Trabajo (Excel)
-              </h2>
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'center' }}>
-              <div style={{
-                background: '#fff', borderRadius: 14, padding: '40px 32px', textAlign: 'center',
-                boxShadow: '0 2px 10px rgba(0,0,0,0.05)', border: '1px solid #e8ecf2',
-                maxWidth: 480, width: '100%'
-              }}>
-                <div style={{ width: 52, height: 52, margin: '0 auto 12px', borderRadius: '12px', background: '#e0edff', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#005baa' }}>
-                  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-                </div>
-                <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--blue-dark)', marginBottom: 8 }}>Próximamente</h3>
-                <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: 1.6 }}>
-                  Los Planes Trimestrales de Trabajo estarán disponibles pronto en esta sección.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Dynamic uploaded documents */}
-          <div style={{ marginTop: '28px' }}>
-            <DocumentsSection />
           </div>
 
         </div>

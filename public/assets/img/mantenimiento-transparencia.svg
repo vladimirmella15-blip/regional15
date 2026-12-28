@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" role="img" aria-label="Portal en mantenimiento">
+  <circle cx="210" cy="110" r="96" fill="#d2d0c8"/>
+  <circle cx="210" cy="110" r="74" fill="#e7e5de"/>
+
+  <g transform="translate(170 56)">
+    <rect width="84" height="108" rx="10" fill="#ffffff" stroke="#4a4947" stroke-width="3"/>
+    <rect x="16" y="22" width="52" height="7" rx="3.5" fill="#9b988f"/>
+    <rect x="16" y="39" width="52" height="7" rx="3.5" fill="#b7b4ac"/>
+    <rect x="16" y="56" width="36" height="7" rx="3.5" fill="#b7b4ac"/>
+    <rect x="16" y="78" width="24" height="7" rx="3.5" fill="#375a7f"/>
+  </g>
+
+  <g transform="translate(138 150)">
+    <g fill="#375a7f">
+      <rect x="-6" y="-38" width="12" height="18" rx="3"/>
+      <rect x="-6" y="-38" width="12" height="18" rx="3" transform="rotate(45)"/>
+      <rect x="-6" y="-38" width="12" height="18" rx="3" transform="rotate(90)"/>
+      <rect x="-6" y="-38" width="12" height="18" rx="3" transform="rotate(135)"/>
+      <rect x="-6" y="-38" width="12" height="18" rx="3" transform="rotate(180)"/>
+      <rect x="-6" y="-38" width="12" height="18" rx="3" transform="rotate(225)"/>
+      <rect x="-6" y="-38" width="12" height="18" rx="3" transform="rotate(270)"/>
+      <rect x="-6" y="-38" width="12" height="18" rx="3" transform="rotate(315)"/>
+    </g>
+    <circle r="27" fill="#375a7f"/>
+    <circle r="11" fill="#ddddd8"/>
+  </g>
+
+  <g transform="translate(292 94)">
+    <g fill="#d6a23f">
+      <rect x="-4.5" y="-27" width="9" height="13" rx="2.5"/>
+      <rect x="-4.5" y="-27" width="9" height="13" rx="2.5" transform="rotate(45)"/>
+      <rect x="-4.5" y="-27" width="9" height="13" rx="2.5" transform="rotate(90)"/>
+      <rect x="-4.5" y="-27" width="9" height="13" rx="2.5" transform="rotate(135)"/>
+      <rect x="-4.5" y="-27" width="9" height="13" rx="2.5" transform="rotate(180)"/>
+      <rect x="-4.5" y="-27" width="9" height="13" rx="2.5" transform="rotate(225)"/>
+      <rect x="-4.5" y="-27" width="9" height="13" rx="2.5" transform="rotate(270)"/>
+      <rect x="-4.5" y="-27" width="9" height="13" rx="2.5" transform="rotate(315)"/>
+    </g>
+    <circle r="19" fill="#d6a23f"/>
+    <circle r="8" fill="#e7e5de"/>
+  </g>
+
+  <g transform="translate(308 154) rotate(42)">
+    <rect x="-7" y="-38" width="14" height="72" rx="7" fill="#4a4947"/>
+    <path d="M-17 -42h34l-9 16h-16z" fill="#4a4947"/>
+  </g>
+</svg>

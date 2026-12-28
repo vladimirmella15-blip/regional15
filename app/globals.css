@@ -9089,3 +9089,115 @@ footer {
     width: 100%;
   }
 }
+
+/* ============================================
+   MANTENIMIENTO DEL PORTAL DE TRANSPARENCIA
+   ============================================ */
+
+.transp-mantenimiento {
+  margin-top: 8px;
+}
+
+.mantenimiento-2020 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 560px;
+  padding: 42px 24px 36px;
+  border-radius: 20px;
+  background: #ddddd8;
+  text-align: center;
+}
+
+.mantenimiento-2020 .arte-newsletter {
+  width: 100%;
+  max-width: 400px;
+  height: 210px;
+  background-image: url('/assets/img/mantenimiento-transparencia.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.mantenimiento-2020 .text-newsletter {
+  max-width: 780px;
+  margin: 1.2em 0 1.5em;
+}
+
+.mantenimiento-etiqueta {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: #4a4947;
+  color: #ffffff;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.mantenimiento-2020 .text-newsletter p {
+  max-width: 720px;
+  margin: 8px auto;
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(1.1rem, 2.4vw, 1.9rem);
+  line-height: 1.3;
+  color: #4a4947;
+}
+
+.mantenimiento-2020 .text-newsletter .mantenimiento-aviso {
+  font-size: clamp(1rem, 2.1vw, 1.55rem);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.mantenimiento-2020 .text-newsletter .mantenimiento-gracias {
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mantenimiento-logo {
+  width: 76px;
+  height: 76px;
+  padding: 4px;
+  border-radius: 50%;
+  background: #ffffff;
+  object-fit: contain;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.mantenimiento-contacto {
+  max-width: 560px;
+  margin: 16px 0 0;
+  color: #5b5955;
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+.mantenimiento-contacto a {
+  color: #003876;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .mantenimiento-2020 {
+    min-height: 0;
+    padding: 30px 16px 28px;
+    border-radius: 16px;
+  }
+
+  .mantenimiento-2020 .arte-newsletter {
+    max-width: 320px;
+    height: 160px;
+  }
+
+  .mantenimiento-2020 .text-newsletter {
+    margin: 1em 0 1.2em;
+  }
+}
