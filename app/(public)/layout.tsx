@@ -8,6 +8,7 @@ import AccessibilityWidget from '@/components/shared/AccessibilityWidget'
 import ChatBot from '@/components/ChatBot'
 import EncuestaModal from '@/components/landing/EncuestaModal'
 import { Snowfall, ChristmasTopBar } from '@/components/shared/ChristmasDecorations'
+import CookieConsent from '@/components/shared/CookieConsent'
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -75,6 +76,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
       <AccessibilityWidget />
       <ChatBot />
       <EncuestaModal />
+      <CookieConsent />
     </>
   )
 }
