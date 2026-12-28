@@ -7,7 +7,10 @@ export default function Preloader() {
   const [visible, setVisible] = useState(true)
 
   useEffect(() => {
-    const timer = setTimeout(() => setVisible(false), 1200)
+    const timer = setTimeout(() => {
+      setVisible(false)
+      document.documentElement.classList.add('site-ready')
+    }, 1200)
     return () => clearTimeout(timer)
   }, [])
 

@@ -9857,6 +9857,51 @@ header {
   transform: scale(0.9);
 }
 
+/* Revelado escalonado del titular: linea por linea, despues del precargador */
+.hero-art-heading .letter-anim {
+  animation: none !important;
+  filter: none !important;
+}
+
+.hero-art-heading > * {
+  opacity: 0;
+}
+
+html.site-ready .hero-art-heading > * {
+  animation: heroLineReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html.site-ready .hero-art-heading > :nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+html.site-ready .hero-art-heading > :nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+html.site-ready .hero-art-heading > :nth-child(3) {
+  animation-delay: 0.55s;
+}
+
+@keyframes heroLineReveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-art-heading > * {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
+
 .hero-art-byline {
   width: auto;
   max-width: none;
