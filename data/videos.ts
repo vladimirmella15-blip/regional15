@@ -16,6 +16,15 @@ export interface VideoItem {
 
 export const videos: VideoItem[] = [
   {
+    id: 'vid-premio-prece-2025-regional15',
+    src: '/assets/videos/premio-prece-2025-regional15.mp4',
+    poster: '/assets/videos/posters/premio-prece-2025-regional15.jpg',
+    titulo: 'Regional 15 recibe el reconocimiento del PRECE 2025',
+    descripcion: 'Entrega del reconocimiento del Premio a la Calidad Educativa (PRECE) 2025, categoría Medalla de Bronce, a la Dirección Regional de Educación 15, Santo Domingo III.',
+    fecha: '2026-12-31',
+    orientacion: 'horizontal',
+  },
+  {
     id: 'vid-acuerdo-regional15-zoodom-2026',
     src: '/assets/videos/acuerdo-regional15-zoodom-2026.mp4',
     poster: '/assets/videos/posters/acuerdo-regional15-zoodom-2026.jpg',
