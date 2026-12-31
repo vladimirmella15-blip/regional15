@@ -25,7 +25,7 @@ export default function CuposPage() {
         </div>
       </section>
 
-      <CuposSection />
+      <CuposSection initialId="cupos-vid-1" />
 
       <SectionQRShare
         slug="cupos"

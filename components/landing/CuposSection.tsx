@@ -18,13 +18,58 @@ interface CuposVideoContent {
 interface CuposVideo {
   id: string
   src: string
+  poster?: string
+  orientacion?: 'horizontal' | 'vertical'
+  mostrarCollage?: boolean
+  cta?: { texto: string; url: string; externo?: boolean }
   content: CuposVideoContent
 }
 
 const cuposVideos: CuposVideo[] = [
   {
+    id: 'cupos-vid-cierre-2026',
+    src: '/assets/videos/cierre-ano-2026-regional15.mp4',
+    poster: '/assets/videos/posters/cierre-ano-2026-regional15.jpg',
+    orientacion: 'horizontal',
+    mostrarCollage: false,
+    cta: { texto: 'Ver noticia del PRECE 2025', url: '/noticias/noticia-55' },
+    content: {
+      badge: 'CIERRE DE AÑO 2026',
+      titulo: '¡Cerramos el 2026 con trabajo, equipo y resultados!',
+      subtitulo: 'Mensaje del director regional, Eddy Chávez Placencio, a la comunidad educativa.',
+      parrafos: [
+        {
+          pre: 'Al finalizar el ',
+          strong: 'año 2026',
+          pos: ', la Regional 15 presenta a su comunidad educativa el trabajo realizado durante el año, con compromiso, dedicación y resultados.',
+        },
+        {
+          pre: 'El director regional, ',
+          strong: 'Eddy Chávez Placencio',
+          pos: ', comparte un mensaje de cierre en el que destaca el esfuerzo del equipo, los logros alcanzados y la importancia de seguir avanzando unidos.',
+        },
+        {
+          pre: '',
+          strong: 'La Regional 15 cierra el año 2026 reiterando su compromiso de seguir fortaleciendo la calidad educativa en los seis distritos y en cada centro educativo.',
+          pos: '',
+        },
+      ],
+      destacadoTitulo: 'Un año de logros y compromiso',
+      destacadoTexto:
+        'Durante el año 2026, la Regional 15 mantuvo su compromiso con la calidad educativa y el fortalecimiento institucional, con el trabajo colectivo de los equipos técnicos, docentes, estudiantes y familias que conforman la comunidad educativa.',
+      garantias: [
+        'Trabajo en equipo',
+        'Resultados que se ven',
+        'Compromiso con la educación',
+      ],
+      cierre: 'REGIONAL 15 | MINISTERIO DE EDUCACIÓN',
+      lema: '¡Todos somos Regional 15!',
+    },
+  },
+  {
     id: 'cupos-vid-1',
     src: '/assets/videos/video-ano-escolar-2026.mp4',
+    cta: { texto: 'Solicitar mi cupo', url: 'https://ser15.store/att_form_y2lqj2a', externo: true },
     content: {
       badge: 'CUPOS ESCOLARES 2026',
       titulo: '¡En la Regional 15 hay cupos para todos!',
@@ -61,6 +106,7 @@ const cuposVideos: CuposVideo[] = [
   {
     id: 'cupos-vid-2',
     src: '/assets/videos/primera-semana-de-clase.mp4',
+    cta: { texto: 'Solicitar mi cupo', url: 'https://ser15.store/att_form_y2lqj2a', externo: true },
     content: {
       badge: 'PRIMERA SEMANA DE CLASE',
       titulo: '¡Una semana llena de éxitos en el inicio del año escolar 2026-2027!',
@@ -96,8 +142,9 @@ const cuposVideos: CuposVideo[] = [
   },
 ]
 
-export default function CuposSection() {
-  const [activeIndex, setActiveIndex] = useState(0)
+export default function CuposSection({ initialId }: { initialId?: string }) {
+  const initialIndex = initialId ? cuposVideos.findIndex(video => video.id === initialId) : 0
+  const [activeIndex, setActiveIndex] = useState(initialIndex >= 0 ? initialIndex : 0)
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([])
   const activeVideo = cuposVideos[activeIndex]
   const activeContent = activeVideo.content
@@ -123,11 +170,11 @@ export default function CuposSection() {
   }
 
   return (
-    <section id="cupos" className="cupos-section" aria-label="Cupos escolares Regional 15">
+    <section id="cupos" className="cupos-section" aria-label="Mensaje de cierre de año y cupos escolares de la Regional 15">
       <div className="container">
         <div className="cupos-inner">
           <div className="cupos-media">
-            <div className="cupos-video-wrap animate-on-scroll">
+            <div className={`cupos-video-wrap animate-on-scroll${activeVideo.orientacion === 'horizontal' ? ' cupos-video-wrap--horizontal' : ''}`}>
               <div className="cupos-video-slider">
                 {cuposVideos.map((video, i) => (
                   <div
@@ -138,6 +185,7 @@ export default function CuposSection() {
                     <video
                       ref={setRef(i)}
                       src={video.src}
+                      poster={video.poster}
                       className="cupos-video"
                       playsInline
                       loop
@@ -178,30 +226,32 @@ export default function CuposSection() {
                 </div>
               </div>
             </div>
-            <div className="cupos-collage">
-              <div className="cupos-photo-main animate-on-scroll">
-                <Image
-                  src="/assets/img/cupos.png"
-                  alt="Cupos escolares disponibles en la Regional 15"
-                  width={700}
-                  height={460}
-                  sizes="(max-width: 768px) 100vw, 40vw"
-                  style={{ objectFit: 'cover' }}
-                  className="cupos-img"
-                />
+            {activeVideo.mostrarCollage !== false && (
+              <div className="cupos-collage">
+                <div className="cupos-photo-main animate-on-scroll">
+                  <Image
+                    src="/assets/img/cupos.png"
+                    alt="Cupos escolares disponibles en la Regional 15"
+                    width={700}
+                    height={460}
+                    sizes="(max-width: 768px) 100vw, 40vw"
+                    style={{ objectFit: 'cover' }}
+                    className="cupos-img"
+                  />
+                </div>
+                <div className="cupos-photo-sec animate-on-scroll">
+                  <Image
+                    src="/assets/img/cupo2.png"
+                    alt="Estudiantes de la Regional 15 asegurados con su cupo escolar"
+                    width={480}
+                    height={340}
+                    sizes="(max-width: 768px) 100vw, 28vw"
+                    style={{ objectFit: 'cover' }}
+                    className="cupos-img"
+                  />
+                </div>
               </div>
-              <div className="cupos-photo-sec animate-on-scroll">
-                <Image
-                  src="/assets/img/cupo2.png"
-                  alt="Estudiantes de la Regional 15 asegurados con su cupo escolar"
-                  width={480}
-                  height={340}
-                  sizes="(max-width: 768px) 100vw, 28vw"
-                  style={{ objectFit: 'cover' }}
-                  className="cupos-img"
-                />
-              </div>
-            </div>
+            )}
           </div>
 
           <div className="cupos-content">
@@ -241,15 +291,20 @@ export default function CuposSection() {
               ))}
             </div>
 
-            <a
-              href="https://ser15.store/att_form_y2lqj2a"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="cupos-btn"
-            >
-              Solicitar mi cupo
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
+            {activeVideo.cta && (
+              <a
+                href={activeVideo.cta.url}
+                {...(activeVideo.cta.externo ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                className="cupos-btn"
+              >
+                {activeVideo.cta.texto}
+                {activeVideo.cta.externo ? (
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                ) : (
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                )}
+              </a>
+            )}
 
             <div className="cupos-cierre">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
