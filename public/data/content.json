@@ -1,6 +1,24 @@
 {
   "noticias": [
     {
+      "id": "noticia-55",
+      "fecha": "Diciembre 2026",
+      "categoria": "PRECE 2025",
+      "titulo": "Regional 15 recibe el reconocimiento del Premio a la Calidad Educativa (PRECE) 2025 en la categoría Medalla de Bronce",
+      "descripcion": "La Dirección Regional de Educación 15, Santo Domingo III, recibió el reconocimiento correspondiente al Premio a la Calidad Educativa (PRECE) 2025, en la categoría de medalla de Bronce, por la aplicación de buenas prácticas de gestión, el fortalecimiento institucional y el compromiso con la mejora continua en su demarcación.",
+      "contenido_completo": "La Dirección Regional de Educación 15, Santo Domingo III, recibió el reconocimiento correspondiente al Premio a la Calidad Educativa (PRECE) 2025, en la categoría de medalla de Bronce, por la aplicación de buenas prácticas de gestión, el fortalecimiento institucional y el compromiso con la mejora continua en su demarcación.\n\nEste reconocimiento constituye un motivo de orgullo para toda la familia Regional 15 y representa el resultado del trabajo articulado, la responsabilidad y la entrega de los colaboradores de la sede regional, los seis Distritos Educativos y los centros educativos que conforman esta demarcación.\n\nAl valorar esta distinción, el director regional, Eddy Chávez Placencio, expresó su agradecimiento al presidente de la República, Luis Abinader, y al ministro de Educación, Luis Miguel De Camps, por el respaldo y el apoyo a las iniciativas que promueven la calidad de la gestión educativa y el fortalecimiento de las instituciones del sistema educativo dominicano.\n\nChávez Placencio destacó que este premio no pertenece a una persona en particular, sino a todo un equipo que ha asumido la educación como una misión compartida.\n\n“Este premio nos llena de satisfacción, pero, sobre todo, nos compromete a seguir trabajando con mayor entrega, transparencia, responsabilidad y vocación de servicio. Detrás de este logro hay hombres y mujeres que cada día dan lo mejor de sí, que trabajan muchas veces lejos de las cámaras y los aplausos, pero con la firme convicción de que estamos transformando la educación desde nuestras responsabilidades”, manifestó.\n\nAsimismo, señaló que la Regional 15 continuará fortaleciendo una cultura institucional basada en resultados, innovación, eficiencia, trabajo en equipo y mejora continua, convencida de que la calidad educativa se construye con acciones concretas y compromiso permanente.\n\nEl director regional también reconoció el aporte de los seis Distritos Educativos, los equipos técnicos, administrativos y de apoyo, así como de los directores, docentes y demás integrantes de las comunidades educativas.\n\nFinalmente, reiteró que este premio no representa una meta alcanzada para detenerse, sino un nuevo impulso para continuar elevando los estándares de calidad y consolidar una institución cada vez más cercana, eficiente y comprometida con el futuro de los estudiantes.\n\n“El reconocimiento nos honra, pero nuestro mayor premio seguirá siendo saber que estamos contribuyendo a transformar vidas a través de la educación. Porque cuando trabajamos unidos, los resultados hablan por nosotros. ¡Todos somos Regional 15!”, concluyó Chávez Placencio.",
+      "imagen": "assets/img/prece-2025-reconocimiento-regional15.jpg",
+      "galeria": [
+        {
+          "src": "assets/img/prece-2025-reconocimiento-regional15.jpg",
+          "caption": "Equipo de la Regional 15 de Educación durante la entrega del reconocimiento del PRECE 2025"
+        }
+      ],
+      "enlace": "",
+      "texto_enlace": "",
+      "autor": "Regional 15 MINERD"
+    },
+    {
       "id": "noticia-54",
       "fecha": "Diciembre 2026",
       "categoria": "Educación Ambiental",
