@@ -10903,8 +10903,3 @@ html.site-ready .hero-art-heading > :nth-child(3) {
 .stats-item-periodo {
   white-space: nowrap;
 }
-
-/* Video de cierre en la seccion de Cupos: formato horizontal 16:9 */
-.cupos-video-wrap.cupos-video-wrap--horizontal {
-  aspect-ratio: 16 / 9;
-}

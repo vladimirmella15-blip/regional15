@@ -174,7 +174,10 @@ export default function CuposSection({ initialId }: { initialId?: string }) {
       <div className="container">
         <div className="cupos-inner">
           <div className="cupos-media">
-            <div className={`cupos-video-wrap animate-on-scroll${activeVideo.orientacion === 'horizontal' ? ' cupos-video-wrap--horizontal' : ''}`}>
+            <div
+              className="cupos-video-wrap animate-on-scroll"
+              style={activeVideo.orientacion === 'horizontal' ? { aspectRatio: '16 / 9' } : undefined}
+            >
               <div className="cupos-video-slider">
                 {cuposVideos.map((video, i) => (
                   <div
@@ -226,32 +229,33 @@ export default function CuposSection({ initialId }: { initialId?: string }) {
                 </div>
               </div>
             </div>
-            {activeVideo.mostrarCollage !== false && (
-              <div className="cupos-collage">
-                <div className="cupos-photo-main animate-on-scroll">
-                  <Image
-                    src="/assets/img/cupos.png"
-                    alt="Cupos escolares disponibles en la Regional 15"
-                    width={700}
-                    height={460}
-                    sizes="(max-width: 768px) 100vw, 40vw"
-                    style={{ objectFit: 'cover' }}
-                    className="cupos-img"
-                  />
-                </div>
-                <div className="cupos-photo-sec animate-on-scroll">
-                  <Image
-                    src="/assets/img/cupo2.png"
-                    alt="Estudiantes de la Regional 15 asegurados con su cupo escolar"
-                    width={480}
-                    height={340}
-                    sizes="(max-width: 768px) 100vw, 28vw"
-                    style={{ objectFit: 'cover' }}
-                    className="cupos-img"
-                  />
-                </div>
+            <div
+              className="cupos-collage"
+              style={activeVideo.mostrarCollage === false ? { display: 'none' } : undefined}
+            >
+              <div className="cupos-photo-main">
+                <Image
+                  src="/assets/img/cupos.png"
+                  alt="Cupos escolares disponibles en la Regional 15"
+                  width={700}
+                  height={460}
+                  sizes="(max-width: 768px) 100vw, 40vw"
+                  style={{ objectFit: 'cover' }}
+                  className="cupos-img"
+                />
               </div>
-            )}
+              <div className="cupos-photo-sec">
+                <Image
+                  src="/assets/img/cupo2.png"
+                  alt="Estudiantes de la Regional 15 asegurados con su cupo escolar"
+                  width={480}
+                  height={340}
+                  sizes="(max-width: 768px) 100vw, 28vw"
+                  style={{ objectFit: 'cover' }}
+                  className="cupos-img"
+                />
+              </div>
+            </div>
           </div>
 
           <div className="cupos-content">
