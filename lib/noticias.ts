@@ -5,6 +5,14 @@ export interface NoticiaGaleriaItem {
   caption: string
 }
 
+export interface NoticiaRelacionada {
+  id: string
+  titulo: string
+  fecha: string
+  categoria: string
+  imagen: string
+}
+
 export interface NoticiaCompleta {
   id: string
   fecha: string

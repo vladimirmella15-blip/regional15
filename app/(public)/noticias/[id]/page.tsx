@@ -6,6 +6,7 @@ import {
   noticiaUrl,
   noticiaImagenUrl,
   type NoticiaCompleta,
+  type NoticiaRelacionada,
 } from '@/lib/noticias'
 import { SITE_NAME } from '@/lib/sitio'
 
@@ -15,6 +16,26 @@ function getNoticia(id: string): NoticiaCompleta | undefined {
   const data = getContent()
   const noticias = data.noticias as unknown as NoticiaCompleta[]
   return noticias.find((n) => n.id === id)
+}
+
+function getRelacionadas(actual: NoticiaCompleta): NoticiaRelacionada[] {
+  const todas = getContent().noticias as unknown as NoticiaCompleta[]
+  return todas
+    .map((n, index) => ({ n, index }))
+    .filter(({ n }) => n.id !== actual.id)
+    .sort((a, b) => {
+      const mismaCategoriaA = a.n.categoria === actual.categoria ? 1 : 0
+      const mismaCategoriaB = b.n.categoria === actual.categoria ? 1 : 0
+      return mismaCategoriaB - mismaCategoriaA || a.index - b.index
+    })
+    .slice(0, 3)
+    .map(({ n }) => ({
+      id: n.id,
+      titulo: n.titulo,
+      fecha: n.fecha,
+      categoria: n.categoria,
+      imagen: n.imagen,
+    }))
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
@@ -52,10 +73,11 @@ export default async function NoticiaPage({ params }: { params: Promise<{ id: st
   const { id } = await params
   const noticia = getNoticia(id)
   if (!noticia) notFound()
+  const relacionadas = getRelacionadas(noticia)
 
   return (
     <main className="page-main">
-      <NoticiaDetalle noticia={noticia} shareUrl={noticiaUrl(noticia.id)} />
+      <NoticiaDetalle noticia={noticia} shareUrl={noticiaUrl(noticia.id)} relacionadas={relacionadas} />
     </main>
   )
 }

@@ -83,13 +83,18 @@ export const MODULE_GUIDES: ModuleGuideDef[] = [
     module: 'Noticias',
     steps: [
       {
-        title: 'Últimas noticias',
-        text: 'Las noticias más recientes aparecen primero en esta cuadrícula.',
+        title: 'Busca y filtra noticias',
+        text: 'Escribe una palabra clave y filtra por categoría, fecha o antigüedad. La lista se actualiza al instante.',
+        target: '.noticias-toolbar',
+      },
+      {
+        title: 'Revisa los resultados',
+        text: 'Aquí aparecen las noticias que coinciden con tu búsqueda y los filtros seleccionados.',
         target: '.noticias-grid',
       },
       {
         title: 'Abre y comparte',
-        text: 'Toca cualquier tarjeta para leer la noticia completa y usar el botón Compartir.',
+        text: 'Toca una tarjeta para leer la noticia completa y usa Compartir o WhatsApp.',
         target: '.news-card-v3',
       },
     ],
