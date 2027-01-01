@@ -109,40 +109,19 @@ export default async function CentroPage({ params }: { params: Promise<{ slug: s
         dangerouslySetInnerHTML={{ __html: JSON.stringify(datosEstructurados(centro)) }}
       />
 
-      <section
-        className="section"
-        style={{ background: 'linear-gradient(135deg, var(--blue-dark) 0%, #002a5c 100%)', padding: '64px 0 54px', position: 'relative', overflow: 'hidden' }}
-      >
-        <div style={{ position: 'absolute', top: '-30%', right: '-10%', width: '420px', height: '420px', borderRadius: '50%', background: 'radial-gradient(circle, var(--gold), transparent)' }} />
-        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
-          <nav aria-label="Ruta de navegación" style={{ marginBottom: '14px' }}>
-            <Link href="/mapa" style={{ color: 'rgba(255,255,255,0.75)', fontSize: '0.82rem', textDecoration: 'none' }}>
-              ← Volver al mapa de centros
-            </Link>
+      <section className="centro-hero">
+        <div className="container">
+          <nav aria-label="Ruta de navegación" className="centro-hero-nav">
+            <Link href="/mapa">← Volver al mapa de centros</Link>
           </nav>
-          <span className="section-eyebrow" style={{ color: 'var(--gold)', marginBottom: '10px', display: 'block' }}>
-            CENTRO EDUCATIVO SIGERD {centro.codigo}
-          </span>
-          <h1
-            style={{
-              fontSize: 'clamp(1.6rem, 3.6vw, 2.4rem)',
-              color: 'white',
-              margin: '0 0 12px',
-              fontWeight: 800,
-              fontFamily: "'Outfit', sans-serif",
-              lineHeight: 1.15,
-              textTransform: 'capitalize',
-            }}
-          >
-            {titulo}
-          </h1>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-            <span className={`org-school-info org-school-tipo org-school-tipo-${centro.tipoResuelto === 'Público' ? 'pub' : centro.tipoResuelto === 'Privado' ? 'priv' : 'semi'}`}>
-              {centro.tipoResuelto}
-            </span>
-            {centro.nivel && <span className="org-school-nivel">{centro.nivel}</span>}
-            {centro.tanda && <span className="org-school-nivel">Turno {centro.tanda}</span>}
-            <span className="org-school-nivel">
+          <span className="centro-hero-kicker">Ficha de centro educativo</span>
+          <h1>{titulo}</h1>
+          <div className="centro-hero-tags">
+            <span className="centro-tag centro-tag-code">Código SIGERD {centro.codigo}</span>
+            <span className="centro-tag">{centro.tipoResuelto}</span>
+            {centro.nivel && <span className="centro-tag">{centro.nivel}</span>}
+            {centro.tanda && <span className="centro-tag">Turno {centro.tanda}</span>}
+            <span className="centro-tag">
               Distrito {centro.distrito} {centro.distritoNombre}
             </span>
           </div>

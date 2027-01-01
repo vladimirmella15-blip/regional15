@@ -109,25 +109,25 @@ const ATRIBUCION =
 // insignias de las tarjetas (app/globals.css) para que el mapa y el listado
 // hablen el mismo idioma.
 const COLOR_TIPO: Record<string, string> = {
-  Público: '#1d4ed8',
-  Privado: '#dc2626',
-  Semioficial: '#16a34a',
+  Público: '#1d5183',
+  Privado: '#8f1d24',
+  Semioficial: '#2f6f5e',
 }
 const COLOR_TIPO_CLARO: Record<string, string> = {
-  Público: '#93c5fd',
-  Privado: '#fca5a5',
-  Semioficial: '#86efac',
+  Público: '#a9c3de',
+  Privado: '#d9a7ab',
+  Semioficial: '#a8cbc2',
 }
-const COLOR_POR_DEFECTO = '#0C2D6B'
+const COLOR_POR_DEFECTO = '#0b2d52'
 
 // Un color por distrito educativo para leer el mapa de un vistazo.
 const DISTRITOS_MAPA = [
-  { codigo: '15-01', nombre: 'Los Alcarrizos', color: '#2563eb', colorClaro: '#93c5fd' },
-  { codigo: '15-02', nombre: 'Sto. Dgo. Centro', color: '#16a34a', colorClaro: '#86efac' },
-  { codigo: '15-03', nombre: 'Sur-Central', color: '#f59e0b', colorClaro: '#fcd34d' },
-  { codigo: '15-04', nombre: 'Noroeste', color: '#9333ea', colorClaro: '#d8b4fe' },
-  { codigo: '15-05', nombre: 'Herrera', color: '#dc2626', colorClaro: '#fca5a5' },
-  { codigo: '15-06', nombre: 'Pedro Brand', color: '#0891b2', colorClaro: '#67e8f9' },
+  { codigo: '15-01', nombre: 'Los Alcarrizos', color: '#1d5183', colorClaro: '#a9c3de' },
+  { codigo: '15-02', nombre: 'Sto. Dgo. Centro', color: '#2f6f5e', colorClaro: '#a8cbc2' },
+  { codigo: '15-03', nombre: 'Sur-Central', color: '#4f6f8f', colorClaro: '#b8ccdf' },
+  { codigo: '15-04', nombre: 'Noroeste', color: '#5f587a', colorClaro: '#c5bfd8' },
+  { codigo: '15-05', nombre: 'Herrera', color: '#8f1d24', colorClaro: '#d9a7ab' },
+  { codigo: '15-06', nombre: 'Pedro Brand', color: '#3f6e75', colorClaro: '#a8c8ce' },
 ] as const
 
 const EXPRESION_COLOR_DISTRITO = [

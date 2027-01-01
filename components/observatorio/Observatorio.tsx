@@ -66,16 +66,10 @@ function coincideNivel(nivelCentro: string, filtro: NivelFiltro): boolean {
   return texto.includes('adulto')
 }
 
-function csvCell(value: string | number): string {
-  const text = String(value)
-  return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text
-}
-
 export default function Observatorio({ centros }: ObservatorioProps) {
   const [distrito, setDistrito] = useState<DistritoFiltro>('todos')
   const [nivel, setNivel] = useState<NivelFiltro>('todos')
   const [listo, setListo] = useState(false)
-  const [shareMsg, setShareMsg] = useState('')
   const [distritoAbierto, setDistritoAbierto] = useState<string | null>(null)
   const [consultaCentro, setConsultaCentro] = useState('')
 
@@ -173,70 +167,6 @@ export default function Observatorio({ centros }: ObservatorioProps) {
     setConsultaCentro('')
   }
 
-  const descargarCsv = () => {
-    const lines: string[] = []
-    const add = (...cells: (string | number)[]) => lines.push(cells.map(csvCell).join(','))
-
-    add('Observatorio Educativo Regional 15')
-    add('Año escolar', PERIODO_ACTUAL.periodo)
-    add('Filtro distrito', alcance)
-    add('Filtro nivel', nivel === 'todos' ? 'Todos' : NIVEL_NOMBRE[nivel as NivelKey])
-    add('')
-    add('Resumen')
-    add('Matrícula total', resumen.total)
-    add('Matrícula femenina', resumen.femenino)
-    add('Matrícula masculina', resumen.masculino)
-    add('Centros educativos', centrosVisibles)
-    add('Distritos educativos', DISTRITOS.length)
-    add('')
-    add('Matrícula por distrito', 'Total', 'Femenino', 'Masculino')
-    barrasDistrito.filas.forEach(f => add(f.name, f.total, f.femenino, f.masculino))
-    add('')
-    add('Matrícula por nivel', 'Total', 'Femenino', 'Masculino')
-    barrasNivel.filas.forEach(f => add(f.nombre, f.total, f.femenino, f.masculino))
-    add('')
-    add('Centros educativos', 'Públicos', 'Privados', 'Semioficiales', 'Total')
-    DISTRITOS.forEach(d => {
-      const c = centros.porDistrito[d.code] ?? { publicos: 0, privados: 0, semioficiales: 0, total: 0 }
-      add(d.name, c.publicos, c.privados, c.semioficiales, c.total)
-    })
-    add('Total regional', centros.publicos, centros.privados, centros.semioficiales, centros.total)
-
-    const blob = new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `observatorio-regional15-${PERIODO_ACTUAL.periodo}.csv`
-    document.body.appendChild(a)
-    a.click()
-    a.remove()
-    URL.revokeObjectURL(url)
-  }
-
-  const compartir = async () => {
-    const url = window.location.href
-    try {
-      if (navigator.share) {
-        await navigator.share({
-          title: 'Observatorio Educativo Regional 15',
-          text: `Matrícula y centros educativos de la Regional 15 (${PERIODO_ACTUAL.periodo}).`,
-          url,
-        })
-        return
-      }
-    } catch (err) {
-      // Si el usuario cancela el dialogo nativo se termina sin mostrar aviso.
-      if ((err as DOMException | undefined)?.name === 'AbortError') return
-    }
-    try {
-      await navigator.clipboard.writeText(url)
-      setShareMsg('Enlace copiado al portapapeles.')
-    } catch {
-      setShareMsg('Copia el enlace desde la barra de direcciones.')
-    }
-    window.setTimeout(() => setShareMsg(''), 2800)
-  }
-
   return (
     <main className="page-main obs-page">
       <section className="obs-hero">
@@ -280,23 +210,7 @@ export default function Observatorio({ centros }: ObservatorioProps) {
                 </button>
               )}
             </div>
-            <div className="obs-actions">
-              <button type="button" className="obs-action" onClick={descargarCsv}>
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M12 3v12" /><path d="M7 10l5 5 5-5" /><path d="M4 21h16" />
-                </svg>
-                Descargar CSV
-              </button>
-              <button type="button" className="obs-action" onClick={compartir}>
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" />
-                  <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" />
-                </svg>
-                Compartir
-              </button>
-            </div>
           </div>
-          {shareMsg && <p className="obs-feedback" role="status">{shareMsg}</p>}
 
           <div className="obs-scope">
             <span>Mostrando:</span>
