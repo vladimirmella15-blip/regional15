@@ -9,6 +9,7 @@ import ChatBot from '@/components/ChatBot'
 import EncuestaModal from '@/components/landing/EncuestaModal'
 import { Snowfall, ChristmasTopBar } from '@/components/shared/ChristmasDecorations'
 import CookieConsent from '@/components/shared/CookieConsent'
+import ModuleGuide from '@/components/shared/ModuleGuide'
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -70,6 +71,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
         handleMobileLinkClick={handleMobileLinkClick}
       />
       <div id="main-content" tabIndex={-1}>
+        <ModuleGuide />
         {children}
       </div>
       <Footer />

@@ -2,10 +2,14 @@
 
 import React, { useState, useEffect } from 'react'
 import Image from 'next/image'
+import { usePathname } from 'next/navigation'
 import SocialIcons from '@/components/shared/SocialIcons'
 import { useScrollReveal } from '@/hooks/useScrollReveal'
+import { guideForPath } from '@/data/module-guides'
 
 export default function Footer() {
+  const pathname = usePathname()
+  const guide = guideForPath(pathname)
   const [bttVisible, setBttVisible] = useState(false)
   const [newsletterEmail, setNewsletterEmail] = useState('')
   const [newsletterMsg, setNewsletterMsg] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
@@ -66,6 +70,7 @@ export default function Footer() {
                     { label: 'Noticias', href: '/noticias' },
                     { label: 'Galería', href: '/galeria' },
                     { label: 'Calendario', href: '/calendario' },
+                    { label: 'Observatorio', href: '/estadisticas' },
                     { label: 'Contacto', href: '/contacto' },
                     { label: 'Accesibilidad', href: '/accesibilidad' },
                   ].map(link => (
@@ -138,6 +143,21 @@ export default function Footer() {
               </span>
               <span>|</span>
               <span>C. Arzobispo Portes, Santo Domingo 10208</span>
+              {guide && (
+                <>
+                  <span>|</span>
+                  <button
+                    type="button"
+                    className="footer-v2-guide-btn"
+                    onClick={() => window.dispatchEvent(new Event('r15-open-guide'))}
+                  >
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9" /><path d="M9.5 9a2.6 2.6 0 1 1 4.3 2c-.9.7-1.8 1.2-1.8 2.5" /><circle cx="12" cy="17.2" r="0.6" fill="currentColor" />
+                    </svg>
+                    Guía de esta página
+                  </button>
+                </>
+              )}
             </div>
           </div>
         </div>

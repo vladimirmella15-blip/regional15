@@ -4,20 +4,26 @@ import { useEffect } from 'react'
 import { SectionQR, SectionQRShare } from '@/components/shared/SectionQR'
 
 const WIDGET_FEATURES = [
+  'Perfiles rápidos: baja visión, lectura fácil y movimiento reducido',
   'Alto contraste',
   'Aumentar o reducir el tamaño del texto',
   'Escala de grises',
   'Contraste invertido (modo oscuro)',
   'Fondo claro',
   'Texto legible con mayor espaciado',
+  'Espaciado de texto amplio',
+  'Alinear el texto a la izquierda',
   'Fuente disléxica (OpenDyslexic)',
   'Subrayar encabezados',
   'Resaltar enlaces',
   'Detener animaciones',
+  'Ocultar videos',
+  'Resaltar el foco del teclado',
   'Máscara de lectura',
   'Cursor grande',
   'Ocultar imágenes',
-  'Lectura del contenido en voz alta (síntesis de voz en español)',
+  'Lectura del contenido en voz alta con velocidad ajustable, pausa y continuación',
+  'Atajos de teclado (Alt + A abre y cierra el panel)',
 ]
 
 export default function AccesibilidadPage() {
@@ -105,8 +111,9 @@ export default function AccesibilidadPage() {
             }}
           >
             Trabajamos continuamente para mejorar la experiencia de todas las personas usuarias. Este sitio incluye un
-            asistente de accesibilidad con más de 14 funciones que cada visitante puede activar según sus necesidades.
-            Si encuentra alguna barrera, escríbanos: su observación nos ayuda a mejorar.
+            asistente de accesibilidad con más de 20 funciones organizadas en perfiles rápidos y categorías, que cada
+            visitante puede activar según sus necesidades. El panel se abre con el botón flotante de accesibilidad o con
+            la combinación de teclas Alt + A. Si encuentra alguna barrera, escríbanos: su observación nos ayuda a mejorar.
           </p>
 
           <div className="section" style={{ padding: '40px 0 12px' }}>

@@ -19,6 +19,7 @@ const hoy = () => new Date()
 const INSTITUCIONALES: Array<{ ruta: string; prioridad: number; frecuencia: 'daily' | 'weekly' | 'monthly' | 'yearly' }> = [
   { ruta: '/', prioridad: 1.0, frecuencia: 'weekly' },
   { ruta: '/mapa', prioridad: 0.9, frecuencia: 'weekly' },
+  { ruta: '/estadisticas', prioridad: 0.8, frecuencia: 'monthly' },
   { ruta: '/noticias', prioridad: 0.8, frecuencia: 'daily' },
   { ruta: '/eventos', prioridad: 0.8, frecuencia: 'daily' },
   { ruta: '/servicios', prioridad: 0.8, frecuencia: 'monthly' },

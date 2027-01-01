@@ -39,6 +39,14 @@ const CARDS: QuickCardDef[] = [
     accent: '#15803d',
   },
   {
+    id: 'observatorio',
+    titulo: 'Observatorio educativo',
+    descripcion: 'Cifras oficiales de matrícula y centros por distrito y nivel.',
+    href: '/estadisticas',
+    icon: 'M3 3v18h18M7 15l4-4 3 3 5-6',
+    accent: '#0b2d52',
+  },
+  {
     id: 'certificacion',
     titulo: 'Solicitar certificación',
     descripcion: 'Certificaciones, constancias y documentos escolares.',
