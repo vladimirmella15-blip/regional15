@@ -96,6 +96,8 @@ export default function ModuleGuide() {
 
     const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     const scrollToTarget = (node: Element) => {
+      const position = window.getComputedStyle(node).position
+      if (position === 'fixed' || position === 'sticky') return
       const header = document.querySelector('header')
       const headerHeight = header ? header.getBoundingClientRect().height : 68
       const r = node.getBoundingClientRect()

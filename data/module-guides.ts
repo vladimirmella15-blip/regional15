@@ -36,6 +36,11 @@ export const MODULE_GUIDES: ModuleGuideDef[] = [
         text: 'Desde esta tarjeta entras al Observatorio Educativo, con matrícula, centros por distrito y mapa escolar.',
         target: '.quick-card[href="/estadisticas"]',
       },
+      {
+        title: 'Guarda tu centro o distrito',
+        text: 'Con Mi Centro puedes elegir tu centro educativo o distrito y ver contenido relacionado. Se guarda solo en este dispositivo.',
+        target: '.mi-centro-fab',
+      },
     ],
   },
   {
@@ -222,13 +227,13 @@ export const MODULE_GUIDES: ModuleGuideDef[] = [
     module: 'Calendario',
     steps: [
       {
-        title: 'Navega por mes',
-        text: 'Usa las flechas para cambiar de mes o el botón Hoy para volver a la fecha actual.',
+        title: 'Navega por mes y filtra',
+        text: 'Usa las flechas para cambiar de mes y los filtros para ver todas las efemérides dominicanas o solo las actividades.',
         target: '#calendario .calendar-wrap',
       },
       {
         title: 'Consulta los eventos',
-        text: 'Selecciona un día del calendario para ver las actividades programadas.',
+        text: 'Toca un día para ver sus efemérides y actividades, o revisa la lista de efemérides del mes debajo del calendario.',
         target: '#calendario .calendar-grid',
       },
     ],

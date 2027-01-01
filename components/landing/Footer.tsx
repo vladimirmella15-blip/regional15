@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation'
 import SocialIcons from '@/components/shared/SocialIcons'
 import { useScrollReveal } from '@/hooks/useScrollReveal'
 import { guideForPath } from '@/data/module-guides'
+import { abrirMiCentro } from '@/lib/mi-centro'
 
 export default function Footer() {
   const pathname = usePathname()
@@ -143,6 +144,17 @@ export default function Footer() {
               </span>
               <span>|</span>
               <span>C. Arzobispo Portes, Santo Domingo 10208</span>
+              <span>|</span>
+              <button
+                type="button"
+                className="footer-v2-guide-btn"
+                onClick={abrirMiCentro}
+              >
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V21h14V9.5" /><path d="M9.5 21v-6h5v6" />
+                </svg>
+                Mi Centro
+              </button>
               {guide && (
                 <>
                   <span>|</span>

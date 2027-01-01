@@ -12125,3 +12125,272 @@ body.acc-align-left .obs-card-head {
 @media (max-width: 760px) {
   .noticias-grid { grid-template-columns: 1fr; }
 }
+
+/* ============================================================
+   PERFIL COMPLETO DE CENTRO EDUCATIVO
+   ============================================================ */
+.centro-page { background: var(--bg-body); }
+.centro-hero-acciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.centro-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 38px; padding: 0 14px; border: 1px solid var(--border); border-radius: 6px;
+  background: #ffffff; color: var(--blue-dark); font-family: inherit; font-size: 0.82rem;
+  font-weight: 700; text-decoration: none; cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.centro-btn:hover { border-color: var(--blue-mid); background: var(--gray-lighter); color: var(--blue-dark); }
+.centro-btn:focus-visible { outline: 2px solid var(--blue-mid); outline-offset: 2px; }
+.centro-btn--primary { background: var(--blue-dark); border-color: var(--blue-dark); color: #ffffff; }
+.centro-btn--primary:hover { background: #092643; border-color: #092643; color: #ffffff; }
+.centro-btn--primary.is-active { background: var(--blue-mid); border-color: var(--blue-mid); color: #ffffff; }
+.centro-btn.is-active:not(.centro-btn--primary) { border-color: var(--blue-mid); background: var(--blue-lighter); color: var(--blue-dark); }
+.centro-btn--wa { background: #1f7a4d; border-color: #1f7a4d; color: #ffffff; }
+.centro-btn--wa:hover { background: #16633e; border-color: #16633e; color: #ffffff; }
+.centro-stats-band { padding: 20px 0; background: #ffffff; border-bottom: 1px solid var(--border); }
+.centro-stats-grid {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--border); overflow: hidden;
+}
+.centro-stat { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 15px 16px; background: #ffffff; }
+.centro-stat span { color: var(--text-muted); font-size: 0.63rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; line-height: 1.35; }
+.centro-stat strong { color: var(--blue-dark); font-family: var(--font-serif); font-size: 1.45rem; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.centro-stat small { color: #738294; font-size: 0.7rem; line-height: 1.35; }
+.centro-ficha-section { padding-top: 28px; }
+.centro-datos-acciones { display: flex; flex-wrap: wrap; gap: 10px; }
+.centro-boton-maps--outline { background: #ffffff; color: var(--blue-dark); border: 1px solid var(--blue-dark); }
+.centro-boton-maps--outline:hover { background: var(--blue-dark); color: #ffffff; }
+.centro-relacionados-section { padding: 48px 0 16px; background: var(--bg-body); }
+.centro-rel-head { margin-bottom: 22px; }
+.centro-rel-head .section-eyebrow { margin-bottom: 6px; }
+.centro-rel-head h2 { margin: 0 0 6px; font-family: var(--font-serif); font-size: clamp(1.5rem, 2.8vw, 2rem); font-weight: 700; color: var(--blue-dark); letter-spacing: -0.015em; }
+.centro-rel-head p { margin: 0; color: var(--text-muted); font-size: 0.88rem; line-height: 1.65; }
+.centro-rel-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.centro-rel-news h3, .centro-rel-side h3, .centro-rel-videos h3 { margin: 0 0 12px; font-size: 0.95rem; font-weight: 700; color: var(--blue-dark); }
+.centro-rel-news-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.centro-rel-news-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border); border-radius: 8px; background: #ffffff; text-decoration: none; color: inherit; transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease; }
+.centro-rel-news-card:hover { border-color: var(--gray-mid); box-shadow: var(--shadow-sm); transform: translateY(-2px); }
+.centro-rel-news-img { position: relative; aspect-ratio: 16 / 10; background: var(--bg-alt); }
+.centro-rel-news-body { display: flex; flex-direction: column; gap: 7px; padding: 12px 13px 14px; }
+.centro-rel-news-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.centro-rel-tag { padding: 2px 6px; border-radius: 3px; background: var(--red-light); color: var(--red); font-size: 0.58rem; font-weight: 700; letter-spacing: 0.05em; }
+.centro-rel-news-meta small { color: var(--text-muted); font-size: 0.66rem; font-weight: 600; }
+.centro-rel-news-body strong { color: var(--blue-dark); font-size: 0.82rem; line-height: 1.4; }
+.centro-rel-eventos { display: flex; flex-direction: column; gap: 10px; }
+.centro-rel-evento { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid var(--border); border-left: 3px solid var(--blue-mid); border-radius: 6px; background: #ffffff; text-decoration: none; color: inherit; transition: border-color 0.15s ease, background 0.15s ease; }
+.centro-rel-evento:hover { border-color: var(--gray-mid); background: var(--gray-lighter); }
+.centro-rel-evento-fecha { color: var(--blue-mid); font-size: 0.64rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.centro-rel-evento strong { color: var(--blue-dark); font-size: 0.83rem; line-height: 1.4; }
+.centro-rel-evento small { color: var(--text-muted); font-size: 0.72rem; }
+.centro-rel-evento p { margin: 2px 0 0; color: var(--text-muted); font-size: 0.74rem; line-height: 1.5; }
+.centro-rel-empty { margin: 0; color: var(--text-muted); font-size: 0.8rem; line-height: 1.6; }
+.centro-rel-videos { margin-top: 26px; }
+.centro-rel-videos-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.centro-rel-video-card { overflow: hidden; border: 1px solid var(--border); border-radius: 8px; background: #ffffff; padding-bottom: 12px; }
+.centro-rel-video-card video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #0b1f36; object-fit: cover; }
+.centro-rel-video-card strong { display: block; margin: 10px 13px 3px; color: var(--blue-dark); font-size: 0.8rem; line-height: 1.4; }
+.centro-rel-video-card p { margin: 0 13px; color: var(--text-muted); font-size: 0.72rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.centro-cercanos-section { padding: 32px 0 60px; background: var(--bg-body); }
+.centro-cercanos-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.centro-cercano-card { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 8px; background: #ffffff; text-decoration: none; color: inherit; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+.centro-cercano-card:hover { border-color: var(--blue-mid); box-shadow: var(--shadow-sm); }
+.centro-cercano-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.centro-cercano-code { color: var(--text-muted); font-family: Consolas, monospace; font-size: 0.68rem; font-weight: 700; }
+.centro-cercano-km { color: var(--blue-mid); font-size: 0.68rem; font-weight: 700; }
+.centro-cercano-card strong { color: var(--blue-dark); font-size: 0.84rem; line-height: 1.35; }
+.centro-cercano-card small { color: var(--text-muted); font-size: 0.72rem; line-height: 1.4; }
+@media (max-width: 1100px) {
+  .centro-stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .centro-rel-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .centro-hero-acciones .centro-btn { flex: 1 1 calc(50% - 4px); }
+  .centro-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .centro-stat strong { font-size: 1.3rem; }
+  .centro-rel-news-grid, .centro-rel-videos-grid, .centro-cercanos-grid { grid-template-columns: 1fr; }
+  .centro-rel-news-card { flex-direction: row; }
+  .centro-rel-news-img { width: 38%; flex-shrink: 0; aspect-ratio: 4 / 3; }
+}
+
+/* ============================================================
+   MI CENTRO
+   ============================================================ */
+.mi-centro-fab {
+  position: fixed; right: 24px; bottom: 98px; z-index: 6400;
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 0 16px 0 13px;
+  border: 1px solid rgba(255, 255, 255, 0.9); border-radius: 22px;
+  background: #0b2d52; color: #ffffff; font-family: 'Inter', sans-serif;
+  font-size: 0.8rem; font-weight: 700; cursor: pointer;
+  box-shadow: 0 6px 18px rgba(11, 45, 82, 0.24);
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+.mi-centro-fab:hover { background: #1d5183; transform: translateY(-2px); box-shadow: 0 10px 24px rgba(11, 45, 82, 0.3); }
+.mi-centro-fab:focus-visible { outline: 3px solid #86a1bd; outline-offset: 3px; }
+.mi-centro-fab-label { white-space: nowrap; line-height: 1; }
+.mi-centro-fab-dot { width: 8px; height: 8px; margin-left: 1px; border-radius: 50%; background: #a8c3de; border: 1.5px solid #ffffff; }
+.mi-centro-backdrop { position: fixed; inset: 0; z-index: 9997; background: rgba(8, 22, 38, 0.42); }
+.mi-centro-panel {
+  position: fixed; right: 24px; bottom: 154px; z-index: 10000;
+  width: min(430px, calc(100vw - 32px)); max-height: min(78vh, 700px);
+  display: flex; flex-direction: column; overflow: hidden;
+  border: 1px solid var(--border); border-radius: 12px;
+  background: #ffffff; color: var(--text-main); font-family: 'Inter', sans-serif;
+  box-shadow: 0 20px 56px rgba(8, 22, 38, 0.3);
+}
+.mi-centro-panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 16px 18px 14px; background: #0b2d52; color: #ffffff; }
+.mi-centro-panel-kicker { display: block; margin-bottom: 3px; color: #b9cbe0; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; }
+.mi-centro-panel-head h2 { margin: 0; color: #ffffff; font-family: var(--font-serif); font-size: 1.35rem; font-weight: 700; line-height: 1.15; }
+.mi-centro-close { width: 32px; height: 32px; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 7px; background: transparent; color: #ffffff; font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.mi-centro-close:hover { background: rgba(255, 255, 255, 0.12); }
+.mi-centro-panel-body { display: flex; flex-direction: column; gap: 14px; padding: 14px 16px 8px; overflow-y: auto; }
+.mi-centro-msg { margin: 0; padding: 8px 10px; border: 1px solid #d5e0eb; border-radius: 6px; background: #eef3f8; color: var(--blue-dark); font-size: 0.76rem; line-height: 1.45; }
+.mi-centro-intro { margin: 0; color: var(--text-muted); font-size: 0.82rem; line-height: 1.6; }
+.mi-centro-selected { display: flex; flex-direction: column; gap: 5px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; background: #f8f9fb; }
+.mi-centro-selected-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.mi-centro-code { color: var(--blue-mid); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.mi-centro-textbtn { border: 0; background: none; padding: 2px 0; color: var(--blue-mid); font-family: inherit; font-size: 0.72rem; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.mi-centro-textbtn:hover { color: var(--red); }
+.mi-centro-selected strong { color: var(--blue-dark); font-size: 0.9rem; line-height: 1.35; }
+.mi-centro-selected p { margin: 0; color: var(--text-muted); font-size: 0.76rem; line-height: 1.5; }
+.mi-centro-selected-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 5px; }
+.mi-centro-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 0 12px; border: 1px solid var(--border); border-radius: 6px; background: #ffffff; color: var(--blue-dark); font-family: inherit; font-size: 0.76rem; font-weight: 700; text-decoration: none; cursor: pointer; }
+.mi-centro-btn:hover { border-color: var(--blue-mid); background: var(--gray-lighter); }
+.mi-centro-btn--primary { background: var(--blue-dark); border-color: var(--blue-dark); color: #ffffff; }
+.mi-centro-btn--primary:hover { background: #092643; color: #ffffff; }
+.mi-centro-field, .mi-centro-search { display: flex; flex-direction: column; gap: 5px; }
+.mi-centro-field label, .mi-centro-search label { color: var(--text-muted); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.mi-centro-field select { height: 40px; padding: 0 10px; border: 1px solid var(--border); border-radius: 7px; background: #ffffff; color: var(--blue-dark); font-family: inherit; font-size: 0.82rem; font-weight: 600; }
+.mi-centro-search-box { position: relative; display: flex; align-items: center; }
+.mi-centro-search-box svg { position: absolute; left: 11px; color: var(--text-muted); pointer-events: none; }
+.mi-centro-search-box input { width: 100%; height: 40px; padding: 0 34px 0 34px; border: 1px solid var(--border); border-radius: 7px; background: #ffffff; color: var(--text-main); font-family: inherit; font-size: 0.82rem; }
+.mi-centro-field select:focus-visible, .mi-centro-search-box input:focus-visible, .mi-centro-btn:focus-visible, .mi-centro-fab:focus-visible, .mi-centro-mini-btn:focus-visible, .mi-centro-results button:focus-visible, .mi-centro-close:focus-visible, .centro-btn:focus-visible { outline: 2px solid var(--blue-mid); outline-offset: 1px; }
+.mi-centro-results { list-style: none; margin: 6px 0 0; padding: 0; max-height: 210px; overflow: auto; border: 1px solid var(--border); border-radius: 7px; background: #ffffff; }
+.mi-centro-results li + li { border-top: 1px solid var(--border); }
+.mi-centro-results button { display: flex; flex-direction: column; gap: 2px; width: 100%; padding: 9px 11px; border: 0; background: #ffffff; text-align: left; font-family: inherit; cursor: pointer; }
+.mi-centro-results button:hover { background: var(--gray-lighter); }
+.mi-centro-results strong { color: var(--blue-dark); font-size: 0.78rem; line-height: 1.35; }
+.mi-centro-results span { color: var(--text-muted); font-size: 0.69rem; }
+.mi-centro-hint { margin: 0; color: var(--text-muted); font-size: 0.74rem; line-height: 1.5; }
+.mi-centro-error { margin: 0; color: var(--red-dark); font-size: 0.74rem; }
+.mi-centro-favs { padding-top: 12px; border-top: 1px solid var(--border); }
+.mi-centro-favs-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; color: #4f647c; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.mi-centro-fav-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.mi-centro-fav-list li { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 8px 9px; border: 1px solid var(--border); border-radius: 7px; background: #ffffff; }
+.mi-centro-fav-info { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.mi-centro-fav-info strong { color: var(--blue-dark); font-size: 0.74rem; line-height: 1.35; }
+.mi-centro-fav-info span { color: var(--text-muted); font-size: 0.66rem; }
+.mi-centro-fav-actions { display: flex; flex-wrap: wrap; gap: 4px; flex-shrink: 0; }
+.mi-centro-mini-btn { padding: 3px 7px; border: 1px solid var(--border); border-radius: 5px; background: #ffffff; color: var(--blue-dark); font-family: inherit; font-size: 0.66rem; font-weight: 700; text-decoration: none; cursor: pointer; }
+.mi-centro-mini-btn:hover { border-color: var(--blue-mid); background: var(--gray-lighter); }
+.mi-centro-mini-btn--danger { color: var(--red-dark); }
+.mi-centro-clear { align-self: flex-start; border: 0; background: none; padding: 2px 0; color: var(--text-muted); font-family: inherit; font-size: 0.72rem; font-weight: 600; text-decoration: underline; cursor: pointer; }
+.mi-centro-clear:hover { color: var(--red-dark); }
+.mi-centro-privacy { margin: 0; padding: 9px 16px 11px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.69rem; line-height: 1.45; background: #f8f9fb; }
+
+.mi-centro-home { padding: 34px 0; background: #ffffff; border-bottom: 1px solid var(--border); }
+.mi-centro-home-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 18px; }
+.mi-centro-home-head .section-eyebrow { margin-bottom: 6px; }
+.mi-centro-home-head h2 { margin: 0; color: var(--blue-dark); font-family: var(--font-serif); font-size: clamp(1.6rem, 2.8vw, 2rem); font-weight: 700; letter-spacing: -0.015em; }
+.mi-centro-home-config { min-height: 38px; padding: 0 14px; border: 1px solid var(--blue-dark); border-radius: 6px; background: #ffffff; color: var(--blue-dark); font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+.mi-centro-home-config:hover { background: var(--blue-dark); color: #ffffff; }
+.mi-centro-home-grid { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 22px; align-items: start; }
+.mi-centro-home-card { padding: 20px 20px 18px; border: 1px solid var(--border); border-top: 3px solid var(--blue-dark); border-radius: 9px; background: #f8f9fb; }
+.mi-centro-home-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.mi-centro-home-tag { padding: 3px 8px; border-radius: 3px; background: var(--blue-dark); color: #ffffff; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.mi-centro-home-card h3 { margin: 0 0 10px; color: var(--blue-dark); font-size: 1.12rem; font-weight: 700; line-height: 1.35; }
+.mi-centro-home-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.mi-centro-home-chips span { padding: 3px 8px; border: 1px solid var(--border); border-radius: 4px; background: #ffffff; color: #3e4c5d; font-size: 0.7rem; font-weight: 600; }
+.mi-centro-home-desc { margin: 0 0 14px; color: var(--text-muted); font-size: 0.82rem; line-height: 1.6; }
+.mi-centro-home-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.mi-centro-home-stats--distrito { grid-template-columns: repeat(3, 1fr); }
+.mi-centro-home-stats > div { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; background: #ffffff; }
+.mi-centro-home-stats span { color: var(--text-muted); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.mi-centro-home-stats strong { color: var(--blue-dark); font-family: var(--font-serif); font-size: 1.25rem; font-weight: 700; line-height: 1.15; }
+.mi-centro-home-address { display: flex; align-items: flex-start; gap: 6px; margin: 0 0 8px; color: var(--text-muted); font-size: 0.76rem; line-height: 1.5; }
+.mi-centro-home-address svg { flex-shrink: 0; margin-top: 2px; color: var(--blue-mid); }
+.mi-centro-home-contact { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 14px; }
+.mi-centro-home-contact a { color: var(--blue-mid); font-size: 0.75rem; font-weight: 600; text-decoration: none; }
+.mi-centro-home-contact a:hover { text-decoration: underline; }
+.mi-centro-home-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.mi-centro-home-related { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.mi-centro-rel-block { min-width: 0; }
+.mi-centro-rel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+.mi-centro-rel-head h3 { margin: 0; color: var(--blue-dark); font-size: 0.9rem; font-weight: 700; }
+.mi-centro-rel-head a { color: var(--blue-mid); font-size: 0.72rem; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.mi-centro-news-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.mi-centro-news-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border); border-radius: 7px; background: #ffffff; text-decoration: none; color: inherit; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+.mi-centro-news-card:hover { border-color: var(--gray-mid); box-shadow: var(--shadow-sm); }
+.mi-centro-news-img { position: relative; aspect-ratio: 16 / 9; background: var(--bg-alt); }
+.mi-centro-news-body { display: flex; flex-direction: column; gap: 4px; padding: 9px 10px 11px; }
+.mi-centro-news-body span { color: var(--red); font-size: 0.56rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.mi-centro-news-body strong { color: var(--blue-dark); font-size: 0.76rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.mi-centro-news-body small { color: var(--text-muted); font-size: 0.64rem; font-weight: 600; }
+.mi-centro-rel-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.mi-centro-event-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.mi-centro-event-list a { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border: 1px solid var(--border); border-left: 3px solid var(--blue-mid); border-radius: 6px; background: #ffffff; text-decoration: none; color: inherit; }
+.mi-centro-event-date { color: var(--blue-mid); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.mi-centro-event-list strong { color: var(--blue-dark); font-size: 0.76rem; line-height: 1.4; }
+.mi-centro-event-list small { color: var(--text-muted); font-size: 0.68rem; }
+.mi-centro-video-list { display: flex; flex-direction: column; gap: 8px; }
+.mi-centro-video-card { display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px; border: 1px solid var(--border); border-radius: 7px; background: #ffffff; text-align: left; font-family: inherit; cursor: pointer; }
+.mi-centro-video-card:hover { border-color: var(--blue-mid); background: var(--gray-lighter); }
+.mi-centro-video-thumb { position: relative; width: 94px; aspect-ratio: 16 / 10; flex-shrink: 0; border-radius: 4px; overflow: hidden; background: #0b1f36; }
+.mi-centro-video-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mi-centro-video-play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(8, 22, 38, 0.34); color: #ffffff; }
+.mi-centro-video-title { color: var(--blue-dark); font-size: 0.74rem; font-weight: 600; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.mi-centro-rel-empty { margin: 0; color: var(--text-muted); font-size: 0.78rem; line-height: 1.55; }
+.mi-centro-video-overlay { position: fixed; inset: 0; z-index: 100000; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(8, 22, 38, 0.72); }
+.mi-centro-video-modal { width: min(820px, 100%); border-radius: 10px; background: #ffffff; overflow: hidden; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4); }
+.mi-centro-video-modal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; background: #0b2d52; color: #ffffff; }
+.mi-centro-video-modal-head strong { font-size: 0.82rem; line-height: 1.35; }
+.mi-centro-video-modal-head button { width: 30px; height: 30px; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 6px; background: transparent; color: #ffffff; font-size: 1.2rem; cursor: pointer; }
+.mi-centro-video-modal video { display: block; width: 100%; max-height: 75vh; background: #000000; }
+@media (max-width: 980px) {
+  .mi-centro-home-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .mi-centro-home { padding: 26px 0; }
+  .mi-centro-home-head { flex-wrap: wrap; align-items: flex-start; }
+  .mi-centro-news-row { grid-template-columns: 1fr; }
+  .mi-centro-rel-two { grid-template-columns: 1fr; }
+  .mi-centro-fab { right: 16px; bottom: 96px; padding: 0 12px 0 11px; font-size: 0.74rem; min-height: 42px; }
+  .mi-centro-panel { right: 12px; bottom: 146px; width: calc(100vw - 24px); max-height: calc(100vh - 176px); }
+}
+@media (max-width: 480px) {
+  .mi-centro-news-card { flex-direction: row; }
+  .mi-centro-news-img { width: 36%; flex-shrink: 0; aspect-ratio: 4 / 3; }
+  .mi-centro-home-actions .mi-centro-btn { flex: 1 1 calc(50% - 4px); }
+}
+
+/* ============================================================
+   CALENDARIO: EFEMERIDES DOMINICANAS
+   ============================================================ */
+.cal-toolbar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 820px; margin: 0 auto 18px; }
+.cal-filter-btn { display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border: 1px solid var(--border); border-radius: 6px; background: #ffffff; color: var(--text-muted); font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+.cal-filter-btn span { padding: 1px 6px; border-radius: 3px; background: var(--gray-light); color: var(--blue-dark); font-size: 0.68rem; }
+.cal-filter-btn:hover { border-color: var(--blue-mid); color: var(--blue-dark); }
+.cal-filter-btn.active { background: var(--blue-dark); border-color: var(--blue-dark); color: #ffffff; }
+.cal-filter-btn.active span { background: rgba(255, 255, 255, 0.18); color: #ffffff; }
+.cal-filter-btn:focus-visible, .cal-efemeride-card:focus-visible { outline: 2px solid var(--blue-mid); outline-offset: 2px; }
+.cal-event-badge { display: inline-block; margin-bottom: 4px; font-size: 0.6rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.cal-efemerides-mes { max-width: 820px; margin: 20px auto 0; padding: 18px 20px; border: 1px solid var(--border); border-radius: 10px; background: #ffffff; }
+.cal-efemerides-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+.cal-efemerides-head h4 { margin: 0; color: var(--blue-dark); font-family: var(--font-serif); font-size: 1.05rem; font-weight: 700; }
+.cal-efemerides-head span { color: var(--text-muted); font-size: 0.72rem; font-weight: 600; }
+.cal-efemerides-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.cal-efemeride-card { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; background: #ffffff; text-align: left; font-family: inherit; cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease; }
+.cal-efemeride-card:hover { border-color: var(--blue-mid); background: var(--gray-lighter); }
+.cal-efemeride-dia { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; flex-shrink: 0; border: 2px solid var(--blue-mid); border-radius: 6px; color: var(--blue-dark); font-family: var(--font-serif); font-size: 0.95rem; font-weight: 700; }
+.cal-efemeride-info { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.cal-efemeride-info strong { color: var(--blue-dark); font-size: 0.75rem; line-height: 1.35; }
+.cal-efemeride-info small { color: var(--text-muted); font-size: 0.62rem; }
+.cal-modal-badge { display: inline-block; margin: 0 0 10px; padding: 3px 9px; border-radius: 4px; color: #ffffff; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+@media (max-width: 760px) {
+  .cal-efemerides-grid { grid-template-columns: 1fr; }
+  .cal-filter-btn { padding: 6px 10px; font-size: 0.74rem; }
+  .cal-efemerides-mes { padding: 14px; }
+}
+
+@media (max-width: 700px) {
+  .mi-centro-panel { max-height: calc(100vh - 230px); }
+}

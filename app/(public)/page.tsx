@@ -8,6 +8,7 @@ import PlatformsHero from '@/components/landing/PlatformsHero'
 import QuickLinks from '@/components/landing/QuickLinks'
 import AvisoServicios from '@/components/landing/AvisoServicios'
 import CampanaBanner from '@/components/landing/CampanaBanner'
+import MiCentroHome from '@/components/mi-centro/MiCentroHome'
 import FrasesSection from '@/components/landing/FrasesSection'
 import BuscarCentroSection from '@/components/landing/BuscarCentroSection'
 import FeaturedNews from '@/components/FeaturedNews'
@@ -161,6 +162,7 @@ export default function HomePage() {
 
       <HeroSlider stats={data?.config?.stats} noticias={data?.noticias} galeria={data?.galeria} />
       <CampanaBanner campanas={data?.campanas} />
+      <MiCentroHome />
       <CuposSection />
 
       {/* ── FRASES DEL DIRECTOR ── */}

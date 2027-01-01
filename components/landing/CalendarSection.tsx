@@ -1,6 +1,12 @@
 'use client'
 
 import React, { useState, useMemo, useEffect } from 'react'
+import {
+  EFEMERIDES_COLOR,
+  EFEMERIDES_TIPO_LABEL,
+  efemeridesDeAnio,
+  type EfemerideTipo,
+} from '@/data/efemerides'
 
 interface CalEvent {
   id: string
@@ -14,6 +20,8 @@ interface CalEvent {
   todo_el_dia: number
   repeticion?: string
   repeticion_dias?: string
+  esEfemeride?: boolean
+  tipoEfemeride?: EfemerideTipo
 }
 
 interface Evento {
@@ -52,7 +60,7 @@ function dateToKey(y: number, m: number, d: number) {
   return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`
 }
 
-const COLORS = ['#0b2d52', '#b3262e', '#c9973f', '#1d5183', '#16A34A', '#7C3AED', '#E67E22', '#0891B2']
+const COLORS = ['#0b2d52', '#b3262e', '#1d5183', '#2f6f5e', '#5f587a', '#8f1d24', '#3f6e75', '#64748b']
 
 export default function CalendarSection({ calendario, eventos }: CalendarSectionProps) {
   const today = new Date()
@@ -63,6 +71,7 @@ export default function CalendarSection({ calendario, eventos }: CalendarSection
   const [animating, setAnimating] = useState<'left' | 'right' | null>(null)
   const [mounted, setMounted] = useState(false)
   const [events, setEvents] = useState<CalEvent[] | undefined>(calendario)
+  const [filtro, setFiltro] = useState<'todos' | 'efemerides' | 'actividades'>('todos')
 
   useEffect(() => { setMounted(true) }, [])
 
@@ -74,11 +83,35 @@ export default function CalendarSection({ calendario, eventos }: CalendarSection
     }
   }, [calendario])
 
-  const eventData = events || calendario || []
+  const eventData = useMemo(() => events || calendario || [], [events, calendario])
+
+  const efemerides = useMemo<CalEvent[]>(() => (
+    efemeridesDeAnio(currentYear).map((e, index) => ({
+      id: `efemeride-${e.fecha}-${index}`,
+      titulo: e.titulo,
+      descripcion: e.descripcion,
+      fecha_inicio: e.fecha,
+      fecha_fin: e.fecha,
+      hora: '',
+      ubicacion: 'República Dominicana',
+      color: EFEMERIDES_COLOR[e.tipo],
+      todo_el_dia: 1,
+      esEfemeride: true,
+      tipoEfemeride: e.tipo,
+    }))
+  ), [currentYear])
+
+  const todosLosEventos = useMemo(() => [...eventData, ...efemerides], [eventData, efemerides])
+
+  const eventosVisibles = useMemo(() => {
+    if (filtro === 'efemerides') return todosLosEventos.filter(ev => ev.esEfemeride)
+    if (filtro === 'actividades') return todosLosEventos.filter(ev => !ev.esEfemeride)
+    return todosLosEventos
+  }, [todosLosEventos, filtro])
 
   const eventsByDay = useMemo(() => {
     const map = new Map<string, CalEvent[]>()
-    for (const ev of eventData) {
+    for (const ev of eventosVisibles) {
       const start = parseDate(ev.fecha_inicio)
       const isRecurring = ev.repeticion && ev.repeticion !== '' && ev.repeticion_dias
 
@@ -126,7 +159,7 @@ export default function CalendarSection({ calendario, eventos }: CalendarSection
       }
     }
     return map
-  }, [eventData])
+  }, [eventosVisibles])
 
   const { daysInMonth, startOffset, totalCells } = getMonthDays(currentYear, currentMonth)
 
@@ -160,15 +193,21 @@ export default function CalendarSection({ calendario, eventos }: CalendarSection
     ? eventsByDay.get(dateToKey(selectedDay.y, selectedDay.m, selectedDay.d)) || []
     : []
 
-  const totalEventCount = eventData.length
+  const totalEventCount = eventosVisibles.length
+  const totalEfemerides = todosLosEventos.filter(ev => ev.esEfemeride).length
+  const totalActividades = todosLosEventos.length - totalEfemerides
+  const efemeridesMes = useMemo(
+    () => efemerides.filter(ev => parseDate(ev.fecha_inicio).m === currentMonth),
+    [efemerides, currentMonth],
+  )
   const activeMonths = useMemo(() => {
     const s = new Set<string>()
-    for (const ev of eventData) {
+    for (const ev of eventosVisibles) {
       s.add(`${parseDate(ev.fecha_inicio).y}-${parseDate(ev.fecha_inicio).m}`)
       if (ev.fecha_fin) s.add(`${parseDate(ev.fecha_fin).y}-${parseDate(ev.fecha_fin).m}`)
     }
     return s
-  }, [eventData])
+  }, [eventosVisibles])
 
   return (
     <section id="calendario" className="section calendar-section" aria-label="Calendario de actividades">
@@ -181,6 +220,33 @@ export default function CalendarSection({ calendario, eventos }: CalendarSection
           <h2>Calendario de Actividades</h2>
           <p>Consulta las actividades, eventos y fechas importantes de la Regional 15 del MINERD.</p>
           <div className="section-divider"></div>
+        </div>
+
+        <div className="cal-toolbar" role="group" aria-label="Filtrar calendario">
+          <button
+            type="button"
+            className={`cal-filter-btn${filtro === 'todos' ? ' active' : ''}`}
+            onClick={() => setFiltro('todos')}
+            aria-pressed={filtro === 'todos'}
+          >
+            Todo <span>{todosLosEventos.length}</span>
+          </button>
+          <button
+            type="button"
+            className={`cal-filter-btn${filtro === 'efemerides' ? ' active' : ''}`}
+            onClick={() => setFiltro('efemerides')}
+            aria-pressed={filtro === 'efemerides'}
+          >
+            Efemérides <span>{totalEfemerides}</span>
+          </button>
+          <button
+            type="button"
+            className={`cal-filter-btn${filtro === 'actividades' ? ' active' : ''}`}
+            onClick={() => setFiltro('actividades')}
+            aria-pressed={filtro === 'actividades'}
+          >
+            Actividades <span>{totalActividades}</span>
+          </button>
         </div>
 
         <div className="calendar-wrap">
@@ -259,6 +325,11 @@ export default function CalendarSection({ calendario, eventos }: CalendarSection
                     >
                       <div className="cal-event-dot" style={{ background: color }} />
                       <div className="cal-event-item-body">
+                        {ev.esEfemeride && ev.tipoEfemeride && (
+                          <span className="cal-event-badge" style={{ color }}>
+                            {EFEMERIDES_TIPO_LABEL[ev.tipoEfemeride]}
+                          </span>
+                        )}
                         <strong className="cal-event-item-title">{ev.titulo}</strong>
                         {ev.descripcion && <p className="cal-event-item-desc">{ev.descripcion}</p>}
                         <div className="cal-event-item-meta">
@@ -275,13 +346,42 @@ export default function CalendarSection({ calendario, eventos }: CalendarSection
           )}
         </div>
 
+        {efemeridesMes.length > 0 && filtro !== 'actividades' && (
+          <div className="cal-efemerides-mes">
+            <div className="cal-efemerides-head">
+              <h4>Efemérides de {MESES[currentMonth]} {currentYear}</h4>
+              <span>{efemeridesMes.length} fecha{efemeridesMes.length !== 1 ? 's' : ''}</span>
+            </div>
+            <div className="cal-efemerides-grid">
+              {efemeridesMes.map(ev => (
+                <button
+                  type="button"
+                  key={ev.id}
+                  className="cal-efemeride-card"
+                  onClick={() => setModalEvent(ev)}
+                >
+                  <span className="cal-efemeride-dia" style={{ borderColor: ev.color || '#0b2d52' }}>
+                    {parseDate(ev.fecha_inicio).d}
+                  </span>
+                  <span className="cal-efemeride-info">
+                    <strong>{ev.titulo}</strong>
+                    <small>{ev.tipoEfemeride ? EFEMERIDES_TIPO_LABEL[ev.tipoEfemeride] : 'Efeméride'}</small>
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
         {totalEventCount > 0 && (
           <div className="calendar-footer">
             <div className="calendar-footer-inner">
               <span className="calendar-footer-icon">
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="var(--blue-mid)"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
               </span>
-              <span className="calendar-footer-count">{totalEventCount} evento{totalEventCount !== 1 ? 's' : ''} registrado{totalEventCount !== 1 ? 's' : ''}</span>
+              <span className="calendar-footer-count">
+                {totalEfemerides} efeméride{totalEfemerides !== 1 ? 's' : ''} y {totalActividades} actividad{totalActividades !== 1 ? 'es' : ''}
+              </span>
             </div>
           </div>
         )}
@@ -306,7 +406,7 @@ export default function CalendarSection({ calendario, eventos }: CalendarSection
         <div className="cal-modal-overlay" onClick={() => setModalEvent(null)} role="dialog" aria-modal="true" aria-label={modalEvent.titulo}>
           <div className="cal-modal" onClick={(e) => e.stopPropagation()}>
             <button className="cal-modal-close" onClick={() => setModalEvent(null)} aria-label="Cerrar">&times;</button>
-            <div className="cal-modal-header" style={{ background: `linear-gradient(135deg, ${modalEvent.color || '#0b2d52'}, ${modalEvent.color || '#0b2d52'}dd)` }}>
+            <div className="cal-modal-header" style={{ background: modalEvent.color || '#0b2d52' }}>
               <div className="cal-modal-header-icon">
                 <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" opacity="0.15" style={{ position: 'absolute', bottom: -6, right: 0 }}>
                   <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
@@ -315,6 +415,11 @@ export default function CalendarSection({ calendario, eventos }: CalendarSection
               <h3>{modalEvent.titulo}</h3>
             </div>
             <div className="cal-modal-body">
+              {modalEvent.esEfemeride && modalEvent.tipoEfemeride && (
+                <span className="cal-modal-badge" style={{ background: modalEvent.color || '#0b2d52' }}>
+                  {EFEMERIDES_TIPO_LABEL[modalEvent.tipoEfemeride]}
+                </span>
+              )}
               {modalEvent.descripcion && <p className="cal-modal-desc">{modalEvent.descripcion}</p>}
               <div className="cal-modal-meta">
                 {modalEvent.hora && (
