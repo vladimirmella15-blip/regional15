@@ -28,7 +28,7 @@ export const MODULE_GUIDES: ModuleGuideDef[] = [
       },
       {
         title: 'Datos oficiales',
-        text: 'En el Observatorio Educativo puedes consultar la matrícula y los centros por distrito y nivel, con comparativos entre años escolares.',
+        text: 'En el Observatorio Educativo puedes consultar la matrícula y los centros de la Regional 15 por distrito y nivel, con mapa escolar incluido.',
       },
     ],
   },
@@ -88,15 +88,15 @@ export const MODULE_GUIDES: ModuleGuideDef[] = [
     steps: [
       {
         title: 'Filtra por distrito y nivel',
-        text: 'Combina los filtros para actualizar las cifras principales, las gráficas y el comparativo.',
+        text: 'Combina los filtros para actualizar las cifras principales y las gráficas de matrícula.',
       },
       {
-        title: 'Explora las gráficas',
-        text: 'Toca una barra de distrito o de nivel para aplicar ese filtro rápidamente.',
+        title: 'Despliega los centros educativos',
+        text: 'En Estudiantes por distrito, toca un distrito para ver sus centros educativos, buscar por nombre o código y consultar la matrícula por nivel.',
       },
       {
-        title: 'Compara y descarga',
-        text: 'Revisa la evolución entre años escolares y descarga los datos en CSV o comparte la página.',
+        title: 'Explora el mapa escolar',
+        text: 'Desliza hasta el mapa escolar interactivo para ubicar centros, filtrar por distrito o tipo y comparar hasta tres centros.',
       },
     ],
   },

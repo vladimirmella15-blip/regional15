@@ -1,29 +1,17 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import MapaEscolar from '@/components/observatorio/MapaEscolar'
+import { urlCentro } from '@/lib/slug'
+import { normalizar } from '@/lib/texto'
 import {
   NIVELES,
   PERIODO_ACTUAL,
-  PERIODO_BASE,
   type MatriculaCelda,
   type NivelKey,
   type PeriodoMatricula,
 } from '@/lib/matricula'
-
-interface CentrosDistritoResumen {
-  publicos: number
-  privados: number
-  semioficiales: number
-  total: number
-}
-
-interface CentrosResumen {
-  total: number
-  publicos: number
-  privados: number
-  semioficiales: number
-  porDistrito: Record<string, CentrosDistritoResumen>
-}
+import type { CentroObservatorio, CentrosResumen } from '@/lib/observatorio'
 
 interface ObservatorioProps {
   centros: CentrosResumen
@@ -32,13 +20,13 @@ interface ObservatorioProps {
 type DistritoFiltro = 'todos' | '1501' | '1502' | '1503' | '1504' | '1505' | '1506'
 type NivelFiltro = 'todos' | NivelKey
 
-const DISTRITOS: { code: Exclude<DistritoFiltro, 'todos'>; name: string; short: string }[] = [
-  { code: '1501', name: 'Los Alcarrizos', short: 'Los Alcarrizos' },
-  { code: '1502', name: 'Santo Domingo Centro', short: 'Santo Domingo Centro' },
-  { code: '1503', name: 'Santo Domingo Sur-Central', short: 'Santo Domingo Sur-Central' },
-  { code: '1504', name: 'Santo Domingo Noroeste', short: 'Santo Domingo Noroeste' },
-  { code: '1505', name: 'Santo Domingo Oeste / Herrera', short: 'Santo Domingo Oeste' },
-  { code: '1506', name: 'Pedro Brand', short: 'Pedro Brand' },
+const DISTRITOS: { code: Exclude<DistritoFiltro, 'todos'>; name: string }[] = [
+  { code: '1501', name: 'Los Alcarrizos' },
+  { code: '1502', name: 'Santo Domingo Centro' },
+  { code: '1503', name: 'Santo Domingo Sur-Central' },
+  { code: '1504', name: 'Santo Domingo Noroeste' },
+  { code: '1505', name: 'Santo Domingo Oeste / Herrera' },
+  { code: '1506', name: 'Pedro Brand' },
 ]
 
 const NIVEL_NOMBRE: Record<NivelKey, string> = {
@@ -50,12 +38,6 @@ const NIVEL_NOMBRE: Record<NivelKey, string> = {
 
 function fmt(n: number): string {
   return n.toLocaleString('es-DO')
-}
-
-function fmtPct(n: number | null): string {
-  if (n === null || !Number.isFinite(n)) return '-'
-  const signo = n > 0 ? '+' : ''
-  return `${signo}${n.toFixed(1)}%`
 }
 
 function celdaDe(periodo: PeriodoMatricula, distrito: DistritoFiltro, nivel: NivelFiltro): MatriculaCelda {
@@ -75,6 +57,15 @@ function celdaDe(periodo: PeriodoMatricula, distrito: DistritoFiltro, nivel: Niv
   }
 }
 
+function coincideNivel(nivelCentro: string, filtro: NivelFiltro): boolean {
+  if (filtro === 'todos') return true
+  const texto = normalizar(nivelCentro)
+  if (filtro === 'inicial') return texto.includes('inicial')
+  if (filtro === 'primario') return texto.includes('primaria') || texto.includes('primario')
+  if (filtro === 'secundario') return texto.includes('secundaria') || texto.includes('secundario')
+  return texto.includes('adulto')
+}
+
 function csvCell(value: string | number): string {
   const text = String(value)
   return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text
@@ -85,6 +76,8 @@ export default function Observatorio({ centros }: ObservatorioProps) {
   const [nivel, setNivel] = useState<NivelFiltro>('todos')
   const [listo, setListo] = useState(false)
   const [shareMsg, setShareMsg] = useState('')
+  const [distritoAbierto, setDistritoAbierto] = useState<string | null>(null)
+  const [consultaCentro, setConsultaCentro] = useState('')
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
@@ -106,23 +99,16 @@ export default function Observatorio({ centros }: ObservatorioProps) {
 
   const resumen = useMemo(() => {
     const actual = celdaDe(PERIODO_ACTUAL, distrito, nivel)
-    const base = celdaDe(PERIODO_BASE, distrito, nivel)
     const femenino = actual.femenino ?? 0
     const masculino = actual.masculino ?? 0
-    const diferencia = actual.total - base.total
-    const variacion = base.total > 0 ? (diferencia / base.total) * 100 : null
     return {
       total: actual.total,
-      base: base.total,
       femenino,
       masculino,
-      diferencia,
-      variacion,
     }
   }, [distrito, nivel])
 
   const distritoSeleccionado = DISTRITOS.find(d => d.code === distrito)
-  const nivelSeleccionado = NIVELES.find(n => n.key === nivel)
 
   const alcance = distrito === 'todos' && nivel === 'todos'
     ? 'Regional 15'
@@ -150,69 +136,41 @@ export default function Observatorio({ centros }: ObservatorioProps) {
     return { filas, max }
   }, [distrito])
 
-  const comparativo = useMemo(() => {
-    let filas: { label: string; anterior: number; actual: number }[] = []
-
-    if (distrito !== 'todos' && nivel !== 'todos') {
-      const a = celdaDe(PERIODO_BASE, distrito, nivel).total
-      const b = celdaDe(PERIODO_ACTUAL, distrito, nivel).total
-      filas = [{
-        label: `${distritoSeleccionado?.name ?? distrito} - ${NIVEL_NOMBRE[nivel as NivelKey]}`,
-        anterior: a,
-        actual: b,
-      }]
-    } else if (distrito !== 'todos') {
-      filas = NIVELES.map(n => ({
-        label: n.nombre,
-        anterior: celdaDe(PERIODO_BASE, distrito, n.key).total,
-        actual: celdaDe(PERIODO_ACTUAL, distrito, n.key).total,
-      }))
-    } else if (nivel !== 'todos') {
-      filas = DISTRITOS.map(d => ({
-        label: d.name,
-        anterior: celdaDe(PERIODO_BASE, d.code, nivel).total,
-        actual: celdaDe(PERIODO_ACTUAL, d.code, nivel).total,
-      }))
-    } else {
-      filas = DISTRITOS.map(d => ({
-        label: d.name,
-        anterior: celdaDe(PERIODO_BASE, d.code, 'todos').total,
-        actual: celdaDe(PERIODO_ACTUAL, d.code, 'todos').total,
-      }))
-    }
-
-    const conDelta = filas.map(f => {
-      const diferencia = f.actual - f.anterior
-      const variacion = f.anterior > 0 ? (diferencia / f.anterior) * 100 : null
-      return { ...f, diferencia, variacion }
-    })
-    const max = Math.max(...conDelta.flatMap(f => [f.anterior, f.actual]), 1)
-    const totalAnterior = conDelta.reduce((acc, f) => acc + f.anterior, 0)
-    const totalActual = conDelta.reduce((acc, f) => acc + f.actual, 0)
-    return {
-      filas: conDelta,
-      max,
-      totalAnterior,
-      totalActual,
-      diferenciaTotal: totalActual - totalAnterior,
-      variacionTotal: totalAnterior > 0 ? ((totalActual - totalAnterior) / totalAnterior) * 100 : null,
-    }
-  }, [distrito, nivel, distritoSeleccionado])
-
-  const descripcionComparativo = distrito !== 'todos' && nivel !== 'todos'
-    ? `Comparativo del ${alcance} entre ambos años escolares.`
-    : distrito !== 'todos'
-      ? 'Comparativo por nivel educativo en el distrito seleccionado.'
-      : nivel !== 'todos'
-        ? 'Comparativo por distrito en el nivel seleccionado.'
-        : 'Comparativo por distrito educativo entre ambos años escolares.'
+  const centrosVisibles = distrito === 'todos'
+    ? centros.total
+    : centros.porDistrito[distrito]?.total ?? 0
 
   const pctFemenino = resumen.total > 0 ? (resumen.femenino / resumen.total) * 100 : 0
   const pctMasculino = resumen.total > 0 ? (resumen.masculino / resumen.total) * 100 : 0
+  const pctTotalDistrito = pctFemenino + pctMasculino || 1
+
+  const abiertoInfo = DISTRITOS.find(d => d.code === distritoAbierto) ?? null
+  const abiertoMatricula = distritoAbierto ? celdaDe(PERIODO_ACTUAL, distritoAbierto as DistritoFiltro, 'todos') : null
+  const abiertoCentrosResumen = distritoAbierto ? centros.porDistrito[distritoAbierto] : null
+
+  const centrosAbiertos = useMemo(() => {
+    if (!distritoAbierto) return { lista: [] as CentroObservatorio[], totalNivel: 0 }
+    const base = centros.detalle[distritoAbierto] ?? []
+    const porNivel = base.filter(c => coincideNivel(c.nivel, nivel))
+    const q = normalizar(consultaCentro.trim())
+    const lista = q
+      ? porNivel.filter(c => normalizar(c.nombre).includes(q) || c.codigo.includes(q))
+      : porNivel
+    return { lista, totalNivel: porNivel.length }
+  }, [centros, distritoAbierto, nivel, consultaCentro])
 
   const limpiarFiltros = () => {
     setDistrito('todos')
     setNivel('todos')
+  }
+
+  const toggleDistrito = (code: string) => {
+    if (distritoAbierto === code) {
+      setDistritoAbierto(null)
+      return
+    }
+    setDistritoAbierto(code)
+    setConsultaCentro('')
   }
 
   const descargarCsv = () => {
@@ -220,24 +178,22 @@ export default function Observatorio({ centros }: ObservatorioProps) {
     const add = (...cells: (string | number)[]) => lines.push(cells.map(csvCell).join(','))
 
     add('Observatorio Educativo Regional 15')
+    add('Año escolar', PERIODO_ACTUAL.periodo)
     add('Filtro distrito', alcance)
     add('Filtro nivel', nivel === 'todos' ? 'Todos' : NIVEL_NOMBRE[nivel as NivelKey])
     add('')
-    add('Resumen', PERIODO_BASE.periodo, PERIODO_ACTUAL.periodo)
-    add('Matrícula total', resumen.base, resumen.total)
-    add('Diferencia', resumen.diferencia)
-    add('Variación porcentual', resumen.variacion === null ? '' : resumen.variacion.toFixed(2))
+    add('Resumen')
+    add('Matrícula total', resumen.total)
     add('Matrícula femenina', resumen.femenino)
     add('Matrícula masculina', resumen.masculino)
+    add('Centros educativos', centrosVisibles)
+    add('Distritos educativos', DISTRITOS.length)
     add('')
-    add('Matrícula actual por distrito', 'Total', 'Femenino', 'Masculino')
+    add('Matrícula por distrito', 'Total', 'Femenino', 'Masculino')
     barrasDistrito.filas.forEach(f => add(f.name, f.total, f.femenino, f.masculino))
     add('')
-    add('Matrícula actual por nivel', 'Total', 'Femenino', 'Masculino')
+    add('Matrícula por nivel', 'Total', 'Femenino', 'Masculino')
     barrasNivel.filas.forEach(f => add(f.nombre, f.total, f.femenino, f.masculino))
-    add('')
-    add('Comparativo', PERIODO_BASE.periodo, PERIODO_ACTUAL.periodo, 'Diferencia', 'Variación %')
-    comparativo.filas.forEach(f => add(f.label, f.anterior, f.actual, f.diferencia, f.variacion === null ? '' : f.variacion.toFixed(2)))
     add('')
     add('Centros educativos', 'Públicos', 'Privados', 'Semioficiales', 'Total')
     DISTRITOS.forEach(d => {
@@ -281,8 +237,6 @@ export default function Observatorio({ centros }: ObservatorioProps) {
     window.setTimeout(() => setShareMsg(''), 2800)
   }
 
-  const pctTotalDistrito = pctFemenino + pctMasculino || 1
-
   return (
     <main className="page-main obs-page">
       <section className="obs-hero">
@@ -290,8 +244,8 @@ export default function Observatorio({ centros }: ObservatorioProps) {
           <span className="obs-hero-eyebrow">Datos abiertos</span>
           <h1>Observatorio Educativo</h1>
           <p>
-            Consulta la matrícula oficial, la distribución de los centros educativos y la evolución del
-            año escolar en los seis distritos de la Regional 15.
+            Consulta la matrícula oficial del año escolar {PERIODO_ACTUAL.periodo}, la distribución de los centros
+            educativos y el mapa escolar de los seis distritos de la Regional 15.
           </p>
         </div>
       </section>
@@ -367,13 +321,16 @@ export default function Observatorio({ centros }: ObservatorioProps) {
               <span className="obs-kpi-sub">{pctMasculino.toFixed(1)}% del total</span>
             </div>
             <div className="obs-kpi">
-              <span className="obs-kpi-label">Variación vs {PERIODO_BASE.periodo}</span>
-              <strong className={`obs-kpi-value obs-kpi-delta ${resumen.diferencia < 0 ? 'is-down' : resumen.diferencia > 0 ? 'is-up' : ''}`}>
-                {fmtPct(resumen.variacion)}
-              </strong>
+              <span className="obs-kpi-label">Centros educativos</span>
+              <strong className="obs-kpi-value">{fmt(centrosVisibles)}</strong>
               <span className="obs-kpi-sub">
-                {resumen.diferencia > 0 ? '+' : ''}{fmt(resumen.diferencia)} estudiantes
+                {distrito === 'todos' ? 'En los 6 distritos educativos' : `En ${distritoSeleccionado?.name ?? 'el distrito'}`}
               </span>
+            </div>
+            <div className="obs-kpi">
+              <span className="obs-kpi-label">Distritos educativos</span>
+              <strong className="obs-kpi-value">{DISTRITOS.length}</strong>
+              <span className="obs-kpi-sub">Cobertura regional</span>
             </div>
           </div>
 
@@ -497,73 +454,169 @@ export default function Observatorio({ centros }: ObservatorioProps) {
             </div>
           </div>
 
-          <section className="obs-card" aria-labelledby="obs-comparativo-title">
+          <section className="obs-card" aria-labelledby="obs-estudiantes-title">
             <div className="obs-card-head">
               <div>
-                <h2 id="obs-comparativo-title">Evolución {PERIODO_BASE.periodo} vs {PERIODO_ACTUAL.periodo}</h2>
-                <p>{descripcionComparativo}</p>
+                <h2 id="obs-estudiantes-title">Estudiantes por distrito</h2>
+                <p>Toca un distrito para desplegar sus centros educativos y consultar su matrícula por nivel.</p>
               </div>
             </div>
-            <div className="obs-table-wrap">
-              <table className="obs-table obs-table--comparativo">
-                <caption className="obs-sr-only">
-                  Comparativo de matrícula entre {PERIODO_BASE.periodo} y {PERIODO_ACTUAL.periodo}
-                </caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Ámbito</th>
-                    <th scope="col">{PERIODO_BASE.periodo}</th>
-                    <th scope="col">{PERIODO_ACTUAL.periodo}</th>
-                    <th scope="col">Diferencia</th>
-                    <th scope="col">Variación</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {comparativo.filas.map(fila => {
-                    const anchoBase = Math.max((fila.anterior / comparativo.max) * 100, 0)
-                    const anchoActual = Math.max((fila.actual / comparativo.max) * 100, 0)
-                    return (
-                      <tr key={fila.label}>
-                        <th scope="row">
-                          <span className="obs-row-label">{fila.label}</span>
-                          <span className="obs-mini-bars" aria-hidden="true">
-                            <span className="obs-mini-bar base" style={{ width: `${anchoBase}%` }} />
-                            <span className="obs-mini-bar actual" style={{ width: `${anchoActual}%` }} />
+            <div className="obs-accordion">
+              {DISTRITOS.map(d => {
+                const abierto = distritoAbierto === d.code
+                const fila = barrasDistrito.filas.find(f => f.code === d.code)
+                const resumenCentros = centros.porDistrito[d.code] ?? { publicos: 0, privados: 0, semioficiales: 0, total: 0 }
+                const panelId = `obs-centros-panel-${d.code}`
+                const centrosNivel = PERIODO_ACTUAL.porDistritoNivel[d.code] ?? {}
+                return (
+                  <div key={d.code} className={`obs-acc-item${abierto ? ' is-open' : ''}${distrito === d.code ? ' is-selected' : ''}`}>
+                    <button
+                      type="button"
+                      className="obs-acc-head"
+                      onClick={() => toggleDistrito(d.code)}
+                      aria-expanded={abierto}
+                      aria-controls={panelId}
+                    >
+                      <span className="obs-acc-title">
+                        <strong>
+                          <span className="obs-code">{d.code.slice(0, 2)}-{d.code.slice(2)}</span> {d.name}
+                        </strong>
+                        <small>{abierto ? 'Toca para ocultar los centros educativos' : 'Toca para ver los centros educativos'}</small>
+                      </span>
+                      <span className="obs-acc-stats">
+                        <span className="obs-acc-stat">
+                          <span>Estudiantes</span>
+                          <strong>{fmt(fila?.total ?? 0)}</strong>
+                        </span>
+                        <span className="obs-acc-stat">
+                          <span>Centros</span>
+                          <strong>{fmt(resumenCentros.total)}</strong>
+                        </span>
+                        <span className="obs-acc-chevron" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M6 9l6 6 6-6" />
+                          </svg>
+                        </span>
+                      </span>
+                    </button>
+
+                    {abierto && (
+                      <div className="obs-acc-panel" id={panelId}>
+                        <div className="obs-acc-summary">
+                          <div>
+                            <span>Matrícula total</span>
+                            <strong>{fmt(abiertoMatricula?.total ?? 0)}</strong>
+                          </div>
+                          <div>
+                            <span>Femenina</span>
+                            <strong>{fmt(abiertoMatricula?.femenino ?? 0)}</strong>
+                          </div>
+                          <div>
+                            <span>Masculina</span>
+                            <strong>{fmt(abiertoMatricula?.masculino ?? 0)}</strong>
+                          </div>
+                          <div>
+                            <span>Centros educativos</span>
+                            <strong>{fmt(abiertoCentrosResumen?.total ?? centrosAbiertos.totalNivel)}</strong>
+                          </div>
+                        </div>
+
+                        <div className="obs-acc-levels" role="group" aria-label={`Matrícula por nivel en ${d.name}`}>
+                          {NIVELES.map(n => {
+                            const c = centrosNivel[n.key]
+                            const activo = nivel === n.key
+                            return (
+                              <button
+                                key={n.key}
+                                type="button"
+                                className={`obs-level-chip${activo ? ' is-active' : ''}`}
+                                onClick={() => setNivel(activo ? 'todos' : n.key)}
+                                aria-pressed={activo}
+                                title={`Filtrar por nivel ${n.nombre}`}
+                              >
+                                {n.nombre} <strong>{fmt(c?.total ?? 0)}</strong>
+                              </button>
+                            )
+                          })}
+                        </div>
+
+                        <div className="obs-acc-toolbar">
+                          <label className="obs-acc-search">
+                            <span className="obs-sr-only">Buscar centro educativo en {d.name}</span>
+                            <input
+                              type="search"
+                              value={consultaCentro}
+                              onChange={e => setConsultaCentro(e.target.value)}
+                              placeholder="Buscar centro por nombre o código SIGERD"
+                            />
+                          </label>
+                          <span className="obs-acc-count" role="status">
+                            {centrosAbiertos.lista.length} de {centrosAbiertos.totalNivel} centros
+                            {nivel !== 'todos' ? ` de ${NIVEL_NOMBRE[nivel as NivelKey]}` : ''}
                           </span>
-                        </th>
-                        <td>{fmt(fila.anterior)}</td>
-                        <td className="obs-current">{fmt(fila.actual)}</td>
-                        <td className={fila.diferencia < 0 ? 'obs-neg' : fila.diferencia > 0 ? 'obs-pos' : ''}>
-                          {fila.diferencia > 0 ? '+' : ''}{fmt(fila.diferencia)}
-                        </td>
-                        <td className={fila.variacion !== null && fila.variacion < 0 ? 'obs-neg' : fila.variacion !== null && fila.variacion > 0 ? 'obs-pos' : ''}>
-                          {fmtPct(fila.variacion)}
-                        </td>
-                      </tr>
-                    )
-                  })}
-                </tbody>
-                {comparativo.filas.length > 1 && (
-                  <tfoot>
-                    <tr>
-                      <th scope="row">Total</th>
-                      <td>{fmt(comparativo.totalAnterior)}</td>
-                      <td className="obs-current">{fmt(comparativo.totalActual)}</td>
-                      <td className={comparativo.diferenciaTotal < 0 ? 'obs-neg' : comparativo.diferenciaTotal > 0 ? 'obs-pos' : ''}>
-                        {comparativo.diferenciaTotal > 0 ? '+' : ''}{fmt(comparativo.diferenciaTotal)}
-                      </td>
-                      <td className={comparativo.variacionTotal !== null && comparativo.variacionTotal < 0 ? 'obs-neg' : comparativo.variacionTotal !== null && comparativo.variacionTotal > 0 ? 'obs-pos' : ''}>
-                        {fmtPct(comparativo.variacionTotal)}
-                      </td>
-                    </tr>
-                  </tfoot>
-                )}
-              </table>
+                        </div>
+
+                        <div className="obs-acc-table-wrap">
+                          {centrosAbiertos.lista.length === 0 ? (
+                            <p className="obs-acc-empty">
+                              No se encontraron centros educativos con los filtros seleccionados.
+                            </p>
+                          ) : (
+                            <table className="obs-table obs-table--centros">
+                              <caption className="obs-sr-only">Centros educativos de {d.name}</caption>
+                              <thead>
+                                <tr>
+                                  <th scope="col">Código</th>
+                                  <th scope="col">Centro educativo</th>
+                                  <th scope="col">Nivel</th>
+                                  <th scope="col">Tipo</th>
+                                  <th scope="col">Matrícula</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                {centrosAbiertos.lista.map(c => (
+                                  <tr key={c.codigo}>
+                                    <td>{c.codigo}</td>
+                                    <td className="obs-center-cell">
+                                      <a className="obs-center-link" href={urlCentro(c.nombre, c.codigo)}>
+                                        {c.nombre}
+                                      </a>
+                                    </td>
+                                    <td>{c.nivel}</td>
+                                    <td>
+                                      <span className={`obs-tipo obs-tipo--${c.tipo === 'Privado' ? 'privado' : c.tipo === 'Semioficial' ? 'semi' : 'publico'}`}>
+                                        {c.tipo}
+                                      </span>
+                                    </td>
+                                    <td className="obs-current">{fmt(c.matricula)}</td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          )}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )
+              })}
             </div>
-            <div className="obs-legend" aria-hidden="true">
-              <span><i className="obs-legend swatch base" /> {PERIODO_BASE.periodo}</span>
-              <span><i className="obs-legend swatch actual" /> {PERIODO_ACTUAL.periodo}</span>
+          </section>
+
+          <section className="obs-card obs-map-card" aria-labelledby="obs-mapa-title">
+            <div className="obs-card-head">
+              <div>
+                <h2 id="obs-mapa-title">Mapa escolar interactivo</h2>
+                <p>
+                  Ubica los centros educativos de la Regional 15 en el mapa. Busca por nombre o código, filtra por
+                  distrito, nivel o tipo y compara hasta tres centros.
+                </p>
+              </div>
+              <div className="obs-centers-links">
+                <a href="/mapa" className="obs-link-btn">Abrir mapa completo</a>
+              </div>
             </div>
+            <MapaEscolar />
           </section>
 
           <section className="obs-card" aria-labelledby="obs-centros-title">
@@ -654,9 +707,9 @@ export default function Observatorio({ centros }: ObservatorioProps) {
           </section>
 
           <p className="obs-source">
-            <strong>Fuente:</strong> matrícula oficial {PERIODO_ACTUAL.periodo} de la Regional 15 de Educación y padrón
-            MINERD {PERIODO_BASE.periodo}. Centros educativos: listados oficiales de la Regional 15. Las cifras pueden
-            variar según la actualización de los registros oficiales.
+            <strong>Fuente:</strong> matrícula oficial {PERIODO_ACTUAL.periodo} de la Regional 15 de Educación. Centros
+            educativos: listados oficiales de la Regional 15. Las cifras pueden variar según la actualización de los
+            registros oficiales.
           </p>
         </div>
       </section>

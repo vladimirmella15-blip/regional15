@@ -162,7 +162,7 @@ const enlaceDeGoogle = (c: PropsCentro) =>
     [c.nombre, c.codigo, 'República Dominicana'].filter(Boolean).join(' ')
   )}`
 
-export default function MapaCentros() {
+export default function MapaCentros({ syncUrl = true }: { syncUrl?: boolean } = {}) {
   const contenedor = useRef<HTMLDivElement>(null)
   const mapa = useRef<MapLibreMap | null>(null)
   const [todos, setTodos] = useState<CentroFuente[]>([])
@@ -442,7 +442,7 @@ export default function MapaCentros() {
   }
 
   useEffect(() => {
-    if (typeof window === 'undefined') return
+    if (!syncUrl || typeof window === 'undefined') return
     const p = new URLSearchParams(window.location.search)
     const leidos = { ...SIN_FILTROS }
     for (const [corta, larga] of Object.entries(CLAVES)) {
@@ -450,10 +450,10 @@ export default function MapaCentros() {
       if (v) leidos[larga] = v
     }
     setFiltros(leidos)
-  }, [])
+  }, [syncUrl])
 
   useEffect(() => {
-    if (typeof window === 'undefined') return
+    if (!syncUrl || typeof window === 'undefined') return
     const p = new URLSearchParams()
     for (const [corta, larga] of Object.entries(CLAVES)) {
       const v = filtros[larga]
@@ -461,7 +461,7 @@ export default function MapaCentros() {
     }
     const cadena = p.toString()
     window.history.replaceState(null, '', cadena ? `?${cadena}` : window.location.pathname)
-  }, [filtros])
+  }, [filtros, syncUrl])
 
   // --- Crear el mapa una sola vez ---
   useEffect(() => {
