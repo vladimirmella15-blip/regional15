@@ -11848,3 +11848,60 @@ body.acc-align-left .obs-card-head {
 .centro-boton-maps { border-radius: 6px; }
 .centro-Nota { border-left-color: var(--blue-mid); border-radius: 0 6px 6px 0; }
 .mapa-hero-eyebrow { color: rgba(255, 255, 255, 0.78); }
+
+/* ============================================================
+   GUIA INTERACTIVA POR MODULO
+   ============================================================ */
+.module-tour-shade {
+  position: fixed;
+  z-index: 5000;
+  background: rgba(8, 22, 38, 0.58);
+  pointer-events: none;
+}
+.module-tour-spotlight {
+  position: fixed;
+  z-index: 5001;
+  pointer-events: none;
+  border: 2px solid var(--blue-mid);
+  border-radius: 8px;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 0 0 6px rgba(29, 81, 131, 0.28);
+  transition: top 0.12s linear, left 0.12s linear, width 0.12s linear, height 0.12s linear;
+}
+.module-guide.module-guide--tour {
+  position: fixed;
+  z-index: 5002;
+  width: 380px;
+  max-width: calc(100vw - 24px);
+  margin: 0;
+  padding: 15px 17px 12px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--blue-mid);
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 18px 52px rgba(8, 22, 38, 0.32);
+  font-family: 'Inter', sans-serif;
+}
+.module-guide-dots { display: inline-flex; align-items: center; gap: 5px; margin-right: auto; }
+.module-guide-dots span {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d4dce6;
+}
+.module-guide-dots span.is-active { background: var(--blue-mid); }
+.module-guide.module-guide--tour .module-guide-actions { align-items: center; }
+.module-guide.module-guide--tour .module-guide-nav { margin-left: auto; }
+.module-guide-foot {
+  margin: 10px 0 0;
+  color: var(--text-light);
+  font-size: 0.71rem;
+  line-height: 1.45;
+}
+@media (max-width: 700px) {
+  .module-guide.module-guide--tour { width: calc(100vw - 24px); padding: 14px 14px 12px; }
+  .module-tour-spotlight { transition: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .module-tour-spotlight { transition: none; }
+}

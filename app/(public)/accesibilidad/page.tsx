@@ -116,7 +116,7 @@ export default function AccesibilidadPage() {
             la combinación de teclas Alt + A. Si encuentra alguna barrera, escríbanos: su observación nos ayuda a mejorar.
           </p>
 
-          <div className="section" style={{ padding: '40px 0 12px' }}>
+          <div className="section" id="funciones-widget" style={{ padding: '40px 0 12px' }}>
             <h3 className="section-title" style={{ fontSize: '1.35rem', textAlign: 'left' }}>
               Funciones del widget de accesibilidad
             </h3>

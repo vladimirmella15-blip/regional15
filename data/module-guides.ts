@@ -1,6 +1,8 @@
 export interface ModuleGuideStep {
   title: string
   text: string
+  /** Selector del elemento de la pagina que se resalta en este paso. */
+  target?: string
 }
 
 export interface ModuleGuideDef {
@@ -10,8 +12,9 @@ export interface ModuleGuideDef {
   steps: ModuleGuideStep[]
 }
 
-// Guias breves por modulo. Se muestran una sola vez y el usuario puede
-// omitirlas; desde el pie de pagina puede volver a abrir la guia del modulo.
+// Guias interactivas por modulo. Cada paso resalta y desplaza la vista al
+// elemento indicado. Se muestran una sola vez y el usuario puede omitirlas;
+// desde el pie de pagina puede volver a abrir la guia del modulo.
 export const MODULE_GUIDES: ModuleGuideDef[] = [
   {
     id: 'inicio',
@@ -20,15 +23,18 @@ export const MODULE_GUIDES: ModuleGuideDef[] = [
     steps: [
       {
         title: 'Contenido reciente',
-        text: 'En la portada encontrarás las noticias, fotos y videos más recientes de la Regional 15.',
+        text: 'Aquí se muestran las noticias, fotos y videos más recientes de la Regional 15.',
+        target: '.hero-art',
       },
       {
         title: 'Busca tu centro o servicio',
-        text: 'Usa los accesos rápidos para explorar el mapa de centros, consultar cupos, buscar un centro o solicitar servicios.',
+        text: 'Usa estos accesos rápidos para explorar el mapa, consultar cupos, buscar un centro o solicitar servicios.',
+        target: '.quick-links',
       },
       {
         title: 'Datos oficiales',
-        text: 'En el Observatorio Educativo puedes consultar la matrícula y los centros de la Regional 15 por distrito y nivel, con mapa escolar incluido.',
+        text: 'Desde esta tarjeta entras al Observatorio Educativo, con matrícula, centros por distrito y mapa escolar.',
+        target: '.quick-card[href="/estadisticas"]',
       },
     ],
   },
@@ -39,15 +45,18 @@ export const MODULE_GUIDES: ModuleGuideDef[] = [
     steps: [
       {
         title: 'Filtra el mapa',
-        text: 'Usa los filtros de distrito, nivel, tipo o matrícula para mostrar solo los centros que te interesan.',
+        text: 'Usa estos controles para buscar por nombre o código y filtrar por distrito, nivel, tipo, matrícula o turno.',
+        target: '.mapa-controles',
       },
       {
-        title: 'Busca o toca un punto',
-        text: 'Escribe un nombre, sector o código SIGERD, o toca un punto del mapa para ver la ficha del centro.',
+        title: 'Explora los puntos',
+        text: 'Aquí está el mapa: toca un punto para ver la ficha del centro o selecciona varios para compararlos.',
+        target: '.mapa-lienzo',
       },
       {
-        title: 'Cerca de ti y compartir',
-        text: 'Activa Cerca de mí para ordenar los centros por distancia o comparte el mapa con los filtros aplicados.',
+        title: 'Cerca de ti',
+        text: 'Con este botón puedes ordenar los centros por distancia a tu ubicación actual.',
+        target: '.mapa-cerca-btn',
       },
     ],
   },
@@ -58,11 +67,13 @@ export const MODULE_GUIDES: ModuleGuideDef[] = [
     steps: [
       {
         title: 'Busca o combina filtros',
-        text: 'Escribe el nombre, código SIGERD o sector y combina distrito, tipo, estado y orden de los resultados.',
+        text: 'Escribe el nombre, código SIGERD o sector y combina distrito, tipo, estado y orden en estos filtros.',
+        target: '.buscar-centro-filtros',
       },
       {
         title: 'Revisa cada centro',
         text: 'Cada tarjeta muestra la matrícula y las secciones oficiales 2026-2027; abre la ficha para ver más detalles.',
+        target: '.buscar-centro-grid',
       },
     ],
   },
@@ -73,11 +84,13 @@ export const MODULE_GUIDES: ModuleGuideDef[] = [
     steps: [
       {
         title: 'Últimas noticias',
-        text: 'Las noticias más recientes aparecen primero en el listado.',
+        text: 'Las noticias más recientes aparecen primero en esta cuadrícula.',
+        target: '.noticias-grid',
       },
       {
         title: 'Abre y comparte',
-        text: 'Entra a cada noticia para leerla completa y usa el botón Compartir para enviarla por WhatsApp o copiar el enlace.',
+        text: 'Toca cualquier tarjeta para leer la noticia completa y usar el botón Compartir.',
+        target: '.news-card-v3',
       },
     ],
   },
@@ -88,15 +101,18 @@ export const MODULE_GUIDES: ModuleGuideDef[] = [
     steps: [
       {
         title: 'Filtra por distrito y nivel',
-        text: 'Combina los filtros para actualizar las cifras principales y las gráficas de matrícula.',
+        text: 'Usa estos filtros para actualizar las cifras principales y las gráficas de matrícula.',
+        target: '.obs-filters',
       },
       {
         title: 'Despliega los centros educativos',
-        text: 'En Estudiantes por distrito, toca un distrito para ver sus centros educativos, buscar por nombre o código y consultar la matrícula por nivel.',
+        text: 'En Estudiantes por distrito, toca un distrito para ver sus centros educativos y buscar por nombre o código.',
+        target: '.obs-acc-item',
       },
       {
         title: 'Explora el mapa escolar',
-        text: 'Desliza hasta el mapa escolar interactivo para ubicar centros, filtrar por distrito o tipo y comparar hasta tres centros.',
+        text: 'Aquí está el mapa escolar interactivo para ubicar centros, filtrar por distrito o tipo y comparar hasta tres centros.',
+        target: '.obs-map-card .mapa-lienzo',
       },
     ],
   },
@@ -106,16 +122,19 @@ export const MODULE_GUIDES: ModuleGuideDef[] = [
     module: 'Accesibilidad',
     steps: [
       {
-        title: 'Perfiles rápidos',
-        text: 'En el botón flotante de accesibilidad puedes activar perfiles para baja visión, lectura fácil o movimiento reducido.',
+        title: 'Abre las opciones',
+        text: 'Este botón flotante abre el panel de accesibilidad en cualquier página del portal.',
+        target: '.accw-float',
       },
       {
-        title: 'Ajustes personalizados',
-        text: 'Combina opciones de contraste, texto, lectura, movimiento y navegación según tus necesidades.',
+        title: 'Perfiles y ajustes',
+        text: 'En el panel encontrarás perfiles rápidos, ajustes de contraste, lectura, movimiento y navegación.',
+        target: '#funciones-widget',
       },
       {
-        title: 'Lectura en voz alta',
-        text: 'Escucha la página y ajusta la velocidad de la voz. También puedes abrir el panel con Alt + A.',
+        title: 'Atajo de teclado',
+        text: 'Recuerda que también puedes abrir o cerrar el panel con la combinación Alt + A.',
+        target: '.accw-float',
       },
     ],
   },
@@ -126,15 +145,18 @@ export const MODULE_GUIDES: ModuleGuideDef[] = [
     steps: [
       {
         title: 'Mira el video',
-        text: 'En la sección de cupos puedes ver los videos informativos con las flechas laterales.',
+        text: 'Usa las flechas para recorrer los videos informativos sobre cupos y el año escolar.',
+        target: '.cupos-video-wrap',
       },
       {
         title: 'Consulta la información',
-        text: 'Revisa los detalles y las garantías del proceso de cupos escolares.',
+        text: 'Aquí se muestran los detalles y las garantías del proceso de cupos escolares.',
+        target: '.cupos-content',
       },
       {
         title: 'Solicita tu cupo',
-        text: 'Pulsa el botón Solicitar mi cupo para abrir el formulario de solicitud.',
+        text: 'Pulsa este botón para abrir el formulario de solicitud de cupo.',
+        target: '.cupos-btn',
       },
     ],
   },
@@ -145,11 +167,13 @@ export const MODULE_GUIDES: ModuleGuideDef[] = [
     steps: [
       {
         title: 'Explora servicios y áreas',
-        text: 'Navega por los servicios educativos y las áreas administrativas disponibles.',
+        text: 'Cada tarjeta presenta un servicio educativo o un área administrativa disponible.',
+        target: 'main > section:nth-of-type(2) .anchor-card',
       },
       {
-        title: 'Encuentra lo que necesitas',
-        text: 'Cada tarjeta indica el servicio, cómo contactarte y los enlaces relacionados.',
+        title: 'Contáctanos',
+        text: 'Si necesitas orientación sobre un servicio, usa este botón para ir al formulario de contacto.',
+        target: 'main a.hero-btn-primary',
       },
     ],
   },
@@ -160,11 +184,13 @@ export const MODULE_GUIDES: ModuleGuideDef[] = [
     steps: [
       {
         title: 'Programas destacados',
-        text: 'Conoce PRECE, la Gala Regional de Artes, ExpoFeria y los programas educativos de la Regional 15.',
+        text: 'Aquí se presentan PRECE, la Gala Regional de Artes, ExpoFeria y los demás programas educativos.',
+        target: '.anchor-card',
       },
       {
-        title: 'Enlaces e información',
-        text: 'Accede a las plataformas institucionales o solicita más información desde el botón de contacto.',
+        title: 'Solicita información',
+        text: 'Usa este botón para comunicarte con la Regional 15 si deseas más información sobre un programa.',
+        target: 'main a.hero-btn-primary',
       },
     ],
   },
@@ -175,11 +201,13 @@ export const MODULE_GUIDES: ModuleGuideDef[] = [
     steps: [
       {
         title: 'Actividades y logros',
-        text: 'Consulta las iniciativas y los eventos institucionales más recientes de la Regional 15.',
+        text: 'Aquí se listan las iniciativas y los eventos institucionales más recientes.',
+        target: '.eventos-page-grid',
       },
       {
         title: 'Revisa cada evento',
-        text: 'Usa las tarjetas para conocer la fecha y la descripción de cada actividad.',
+        text: 'Cada tarjeta muestra el tipo de actividad, la fecha y una descripción del evento.',
+        target: '.event-card-v2',
       },
     ],
   },
@@ -191,10 +219,12 @@ export const MODULE_GUIDES: ModuleGuideDef[] = [
       {
         title: 'Navega por mes',
         text: 'Usa las flechas para cambiar de mes o el botón Hoy para volver a la fecha actual.',
+        target: '#calendario .calendar-wrap',
       },
       {
         title: 'Consulta los eventos',
-        text: 'Selecciona un día para ver sus actividades y revisa abajo los próximos eventos.',
+        text: 'Selecciona un día del calendario para ver las actividades programadas.',
+        target: '#calendario .calendar-grid',
       },
     ],
   },
@@ -205,11 +235,13 @@ export const MODULE_GUIDES: ModuleGuideDef[] = [
     steps: [
       {
         title: 'Recorre la galería',
-        text: 'Explora las fotos y los videos de las actividades de la Regional 15.',
+        text: 'Aquí se reúnen las fotos y los videos de las actividades de la Regional 15.',
+        target: '.galeria-page-grid',
       },
       {
         title: 'Amplía una imagen',
-        text: 'Toca una imagen para verla en grande y usa las flechas para avanzar o cerrar.',
+        text: 'Toca cualquier imagen para verla en grande y usa las flechas del visor para avanzar.',
+        target: '.galeria-page-card',
       },
     ],
   },
@@ -220,11 +252,13 @@ export const MODULE_GUIDES: ModuleGuideDef[] = [
     steps: [
       {
         title: 'Datos y ubicación',
-        text: 'Encuentra los teléfonos, el correo y la dirección de la Regional 15.',
+        text: 'Aquí encuentras los teléfonos, el correo, la dirección y el horario de atención.',
+        target: '.contact-info',
       },
       {
         title: 'Escríbenos',
-        text: 'Usa el formulario para enviar tus consultas o solicitudes.',
+        text: 'Usa este formulario para enviar tus consultas o solicitudes.',
+        target: '#contact-form',
       },
     ],
   },
@@ -234,12 +268,14 @@ export const MODULE_GUIDES: ModuleGuideDef[] = [
     module: 'Transparencia',
     steps: [
       {
-        title: 'Acceso a la información',
-        text: 'Consulta los documentos y enlaces oficiales del portal de transparencia.',
+        title: 'Aviso de mantenimiento',
+        text: 'En esta sección se informa el estado de los informes y del POA de la Regional 15.',
+        target: '.transp-mantenimiento',
       },
       {
-        title: 'Solicitudes',
-        text: 'Usa el Portal MINERD, SAIP o escribe a contacto@regional15.edu.do para solicitar información pública.',
+        title: 'Solicitudes de información',
+        text: 'Desde este acceso puedes ir al portal SAIP para solicitar información pública.',
+        target: 'a[href="https://saip.gob.do/"]',
       },
     ],
   },
@@ -250,11 +286,13 @@ export const MODULE_GUIDES: ModuleGuideDef[] = [
     steps: [
       {
         title: 'Los seis distritos',
-        text: 'Conoce los seis distritos educativos que conforman la Regional 15.',
+        text: 'Aquí se muestran los seis distritos educativos que conforman la Regional 15.',
+        target: '.org-children',
       },
       {
-        title: 'Datos por distrito',
-        text: 'Revisa la información de centros y matrícula correspondiente a cada distrito.',
+        title: 'Consulta sus centros',
+        text: 'Usa el botón de cada distrito para abrir su información y el listado de centros educativos.',
+        target: '.org-btn',
       },
     ],
   },
@@ -265,11 +303,13 @@ export const MODULE_GUIDES: ModuleGuideDef[] = [
     steps: [
       {
         title: 'Semblanza',
-        text: 'Conoce la trayectoria profesional del director regional, Eddy Chávez Placencio.',
+        text: 'Esta sección presenta la trayectoria y los datos del director regional, Eddy Chávez Placencio.',
+        target: '.director-section',
       },
       {
-        title: 'Mensajes y frases',
-        text: 'Revisa sus mensajes y frases institucionales.',
+        title: 'Trayectoria y mensajes',
+        text: 'Explora aquí la trayectoria profesional completa y los mensajes institucionales.',
+        target: '.tabs-header',
       },
     ],
   },
@@ -280,11 +320,13 @@ export const MODULE_GUIDES: ModuleGuideDef[] = [
     steps: [
       {
         title: 'Quiénes somos',
-        text: 'Conoce la misión, la visión y los valores de la Regional 15.',
+        text: 'Aquí se presentan la misión, la visión y los valores de la Regional 15.',
+        target: 'main > section:nth-of-type(2)',
       },
       {
-        title: 'Estructura y programas',
-        text: 'Revisa el organigrama, la dirección regional y las iniciativas educativas.',
+        title: 'Dirección regional',
+        text: 'En esta sección se destaca la dirección regional y su equipo.',
+        target: 'main > section:nth-of-type(3)',
       },
     ],
   },
@@ -295,11 +337,13 @@ export const MODULE_GUIDES: ModuleGuideDef[] = [
     steps: [
       {
         title: 'Documentos por categoría',
-        text: 'Explora los catálogos, manuales y documentos institucionales disponibles.',
+        text: 'Aquí se agrupan los catálogos, manuales y documentos institucionales disponibles.',
+        target: '.badge-grid',
       },
       {
         title: 'Abrir un documento',
-        text: 'Toca un documento para verlo o descargarlo.',
+        text: 'Toca cualquier tarjeta para abrir el visor del documento o descargarlo.',
+        target: '.catalogo-card',
       },
     ],
   },
@@ -310,11 +354,13 @@ export const MODULE_GUIDES: ModuleGuideDef[] = [
     steps: [
       {
         title: 'Huertos y jornadas',
-        text: 'Conoce el programa de educación ambiental y los huertos escolares de la Regional 15.',
+        text: 'Esta sección presenta el compromiso ambiental y los huertos escolares de la Regional 15.',
+        target: 'main > section:nth-of-type(2)',
       },
       {
         title: 'Videos y galería',
-        text: 'Mira los videos, la galería de huertos y los reconocimientos recibidos.',
+        text: 'Aquí puedes ver los videos, la galería de huertos y los reconocimientos recibidos.',
+        target: '.video-player-container',
       },
     ],
   },

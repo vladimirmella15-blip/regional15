@@ -634,7 +634,7 @@ export default function AccessibilityWidget() {
       )}
 
       <style>{`
-        .accw-backdrop { position: fixed; inset: 0; z-index: 1000; background: transparent; }
+        .accw-backdrop { position: fixed; inset: 0; z-index: 6000; background: transparent; }
         .accw-mask {
           position: fixed; top: 0; left: 0; right: 0; z-index: 2147483000;
           height: 88px; pointer-events: none;
@@ -643,7 +643,7 @@ export default function AccessibilityWidget() {
           border-bottom: 2px solid rgba(0,0,0,0.45);
         }
         .accw-float {
-          position: fixed; left: 25px; bottom: 100px; z-index: 1003;
+          position: fixed; left: 25px; bottom: 100px; z-index: 6003;
           height: 56px; min-width: 56px; padding: 0 18px 0 11px;
           border: 2px solid rgba(255,255,255,0.92);
           border-radius: 28px; cursor: pointer;
@@ -676,7 +676,7 @@ export default function AccessibilityWidget() {
           line-height: 1;
         }
         .accw-panel {
-          position: fixed; left: 20px; bottom: 168px; z-index: 1002;
+          position: fixed; left: 20px; bottom: 168px; z-index: 6002;
           width: min(372px, calc(100vw - 24px)); max-height: min(640px, calc(100vh - 200px));
           background: #fff; color: #0f172a; border-radius: 14px;
           border: 1px solid #dfe4eb;
